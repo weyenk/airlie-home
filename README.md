@@ -1,5 +1,12 @@
 # HomePad
 
+<p align="center">
+  <a href="https://ksha23.github.io/homepad/"><b>Website</b></a> ·
+  <a href="#install-on-an-ipad">Install</a> ·
+  <a href="#develop">Develop</a> ·
+  <a href="docs/ARCHITECTURE.md">Architecture</a>
+</p>
+
 HomePad turns an iPad into an always-on home display in the spirit of Apple HomeView (announced October 2026). It does everything HomeView does on the iPads you already own, and goes further:
 
 - Any AI provider, from Apple Intelligence on device to Claude, ChatGPT, Gemini, Grok, Meta Muse and local models.
@@ -263,7 +270,10 @@ make run            # build and launch in the iPad simulator
 make test           # unit tests for every package
 make ui-test        # UI tests that tap and drag real controls in the simulator
 make readme-images  # recapture the screenshots in this README (SIM=<simulator name>)
+make site-images    # remake the website's images from those screens (needs cwebp)
 ```
+
+The website, [ksha23.github.io/homepad](https://ksha23.github.io/homepad/), is plain HTML, CSS and JavaScript in `site/`, with no build step. `.github/workflows/pages.yml` publishes it to GitHub Pages whenever `site/` changes on `main`. Preview it with `python3 -m http.server -d site`.
 
 Debug launch arguments open any screen directly, for example `-HomePadOpenApp <id>`, `-HomePadShowFace <id>` and `-HomePadProximity far|mid|near`. Each package README lists its own.
 

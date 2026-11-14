@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>HomePad</title>
+  <meta name="description" content="HomePad turns an iPad into an always-on home display, in the spirit of HomeView. Faces, a Home Screen for each person, an assistant with any AI, HomeKit and Home Assistant.">
+  <meta property="og:title" content="HomePad">
+  <meta property="og:description" content="The home display you already own. HomePad turns an iPad into an always-on home display.">
+  <meta property="og:image" content="https://ksha23.github.io/homepad/images/og.jpg">
+  <meta property="og:url" content="https://ksha23.github.io/homepad/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="images/icon-64.png">
+  <link rel="apple-touch-icon" href="images/icon-180.png">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#overview">Skip to content</a>
+
+  <nav class="localnav" aria-label="HomePad">
+    <div class="localnav-inner">
+      <a class="localnav-title" href="#top">
+        <img src="images/icon-64.png" alt="" width="22" height="22">
+        HomePad
+      </a>
+      <div class="localnav-links">
+        <a href="#faces">Faces</a>
+        <a href="#distance">Distance</a>
+        <a href="#people">People</a>
+        <a href="#presence">Presence</a>
+        <a href="#privacy">Privacy</a>
+        <a class="localnav-cta" href="https://github.com/ksha23/homepad">View on GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero" id="overview">
+      <div class="hero-copy">
+        <p class="eyebrow reveal-load">HomePad</p>
+        <h1 class="hero-title reveal-load">The home display<br>you already own.</h1>
+        <p class="hero-sub reveal-load">HomePad turns an iPad into an always-on home display in the spirit of HomeView, and goes further.</p>
+        <div class="hero-actions reveal-load">
+          <a class="button" href="https://github.com/ksha23/homepad">View on GitHub</a>
+          <a class="link-arrow" href="#start">Install it</a>
+        </div>
+      </div>
+      <div class="hero-device reveal-load">
+        <div class="ipad ipad-hero">
+          <div class="ipad-screen">
+            <img src="images/face-photos.webp" alt="The Photos face on an iPad: a large 9:41 drawn behind a cactus at sunset" width="2200" height="1650" fetchpriority="high">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Highlights -->
+    <section class="highlights" aria-label="Highlights">
+      <ul class="highlight-row">
+        <li class="highlight" data-reveal>
+          <span class="highlight-glyph" aria-hidden="true">✦</span>
+          <h3>Any AI</h3>
+          <p>Apple Intelligence on device, Claude, ChatGPT, Gemini, local models and more.</p>
+        </li>
+        <li class="highlight" data-reveal>
+          <span class="highlight-glyph" aria-hidden="true">⌂</span>
+          <h3>HomeKit and Home Assistant</h3>
+          <p>One Home app for both, side by side.</p>
+        </li>
+        <li class="highlight" data-reveal>
+          <span class="highlight-glyph" aria-hidden="true">◐</span>
+          <h3>Sees in the dark</h3>
+          <p>Presence sensing with the Face ID camera.</p>
+        </li>
+        <li class="highlight" data-reveal>
+          <span class="highlight-glyph" aria-hidden="true">▣</span>
+          <h3>A real kiosk</h3>
+          <p>Always on, always in front, with burn-in care.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Faces: the iPad holds still while the faces change as you scroll -->
+    <section class="scrolly faces" id="faces" data-scrolly="faces" style="--count: 8">
+      <div class="stage">
+        <div class="stage-copy">
+          <p class="eyebrow">Faces</p>
+          <h2 class="section-title">Fifteen faces.<br>One for every room.</h2>
+        </div>
+        <div class="ipad ipad-stage">
+          <div class="ipad-screen">
+            <img class="face-shot is-active" src="images/face-modular.webp" alt="The Modular face: date, clock, weather and today's events" width="1600" height="1200">
+            <img class="face-shot" src="images/face-weather.webp" alt="The Weather face: an animated sky with the hourly forecast" width="1600" height="1200" loading="lazy">
+            <img class="face-shot" src="images/face-flow.webp" alt="The Flow face: generative color behind the time" width="1600" height="1200" loading="lazy">
+            <img class="face-shot" src="images/face-home.webp" alt="The Home face: thermostat, cameras, locks, lights and scenes" width="1600" height="1200" loading="lazy">
+            <img class="face-shot" src="images/face-cameras.webp" alt="The Cameras face: four live camera feeds" width="1600" height="1200" loading="lazy">
+            <img class="face-shot" src="images/face-critters.webp" alt="The Critters face: Sprig the sprout beside the date" width="1600" height="1200" loading="lazy">
+            <img class="face-shot" src="images/face-fade.webp" alt="The Fade face: a sundial clock" width="1600" height="1200" loading="lazy">
+            <img class="face-shot" src="images/face-modular-widgets.webp" alt="The Modular face with weather, calendar and Home widgets" width="1600" height="1200" loading="lazy">
+          </div>
+        </div>
+        <div class="face-captions" aria-live="polite">
+          <p class="face-caption is-active"><strong>Modular.</strong> Date, clock, weather and today's events.</p>
+          <p class="face-caption"><strong>Weather.</strong> An animated sky for the conditions and time of day.</p>
+          <p class="face-caption"><strong>Flow.</strong> Generative color that moves toward you as you approach.</p>
+          <p class="face-caption"><strong>Home.</strong> Favorite accessories, cameras, scenes and Intercom.</p>
+          <p class="face-caption"><strong>Cameras.</strong> Live video from up to nine cameras.</p>
+          <p class="face-caption"><strong>Critters.</strong> Sprig, a sprout who reads, naps and cheers when a timer finishes.</p>
+          <p class="face-caption"><strong>Fade.</strong> A sundial that tells the time of day.</p>
+          <p class="face-caption"><strong>Widgets.</strong> Put widgets on any face and arrange them on the face itself.</p>
+        </div>
+        <div class="face-dots" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- Distance: across the room becomes up close as you scroll -->
+    <section class="scrolly distance" id="distance" data-scrolly="distance">
+      <div class="stage">
+        <div class="stage-copy">
+          <p class="eyebrow">It knows how far away you are</p>
+          <h2 class="section-title">A glance from across the room.<br>Detail when you walk up.</h2>
+        </div>
+        <div class="ipad ipad-stage">
+          <div class="ipad-screen">
+            <img class="far" src="images/weather-far.webp" alt="Weather from across the room: a large temperature" width="1600" height="1200" loading="lazy">
+            <img class="near" src="images/weather-near.webp" alt="Weather up close: the hourly and ten-day forecast and conditions" width="1600" height="1200" loading="lazy">
+          </div>
+        </div>
+        <div class="distance-meter" aria-hidden="true">
+          <div class="distance-track">
+            <span class="distance-person"></span>
+            <span class="distance-device"></span>
+          </div>
+          <p class="distance-readout"><span class="distance-value">3.0</span> m away</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band light" aria-label="Sized for walking up">
+      <div class="band-copy" data-reveal>
+        <p class="lead">Every face moves on the same curve as you approach. The big fact glides aside, and the detail fades in once it has made room. Every control is at least <span class="counter" data-to="64">64</span> points, sized for someone walking up to the iPad, not sitting at it.</p>
+      </div>
+    </section>
+
+    <!-- Night -->
+    <section class="night" aria-labelledby="night-title">
+      <div class="night-copy" data-reveal>
+        <p class="eyebrow red">Night</p>
+        <h2 class="section-title" id="night-title"><span class="gradient-red">Red at night.</span></h2>
+        <p class="lead">In a dark room or at night, everything turns a dim red, so HomePad never lights up a bedroom. When nobody has been around for a while, the screen sleeps.</p>
+      </div>
+      <div class="night-pair">
+        <div class="ipad ipad-small" data-reveal>
+          <div class="ipad-screen"><img src="images/face-night.webp" alt="The Night face: a dim red clock" width="1600" height="1200" loading="lazy"></div>
+        </div>
+        <div class="ipad ipad-small" data-reveal style="--delay: 150ms">
+          <div class="ipad-screen"><img src="images/home-night.webp" alt="The Home Screen in red night mode" width="1600" height="1200" loading="lazy"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Day and night: the sky follows the scroll -->
+    <section class="scrolly sky" data-scrolly="sky" aria-labelledby="sky-title">
+      <div class="stage">
+        <div class="sky-scene" aria-hidden="true">
+          <div class="sky-arc"><span class="sky-sun"></span><span class="sky-moon"></span></div>
+          <div class="sky-stars"></div>
+        </div>
+        <div class="sky-copy">
+          <h2 class="section-title" id="sky-title">Light by day.<br>Dark by night.</h2>
+          <p class="lead">With Automatic appearance, HomePad turns light at sunrise and dark at sunset, right on time. It sets the brightness from the room's light, and one move of the brightness slider teaches it how bright you like it.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- People -->
+    <section class="people light" id="people" aria-labelledby="people-title">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">People</p>
+        <h2 class="section-title" id="people-title">A Home Screen<br>for everyone.</h2>
+        <p class="lead">Up to six people, each with their own Home Screen, wallpaper, accent color, face and assistant. HomePad recognizes who is there, on the iPad itself, and keeps personal things hidden until it does.</p>
+      </div>
+      <div class="people-stack">
+        <div class="ipad ipad-wide" data-reveal>
+          <div class="ipad-screen"><img src="images/home-screen.webp" alt="A personal Home Screen with widgets and apps, greeting Alex" width="1600" height="1200" loading="lazy"></div>
+        </div>
+        <div class="ipad ipad-float" data-reveal style="--delay: 200ms">
+          <div class="ipad-screen"><img src="images/people.webp" alt="The People menu with Alex, Sam, Jordan and Guest" width="1600" height="1200" loading="lazy"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Everything else, as a grid -->
+    <section class="bento-section light" aria-labelledby="bento-title">
+      <div class="section-head" data-reveal>
+        <h2 class="section-title" id="bento-title">Everything your home needs.<br>Right where you live.</h2>
+      </div>
+      <div class="bento">
+        <article class="tile tile-wide tile-dark" data-reveal>
+          <div class="tile-copy">
+            <h3>An assistant with any AI.</h3>
+            <p>Say “Hey HomePad”. Apple Intelligence on device, Claude, ChatGPT, Gemini, Grok, Meta Muse and local models. If one fails, the next one answers.</p>
+          </div>
+          <img src="images/assistant-answer.webp" alt="An assistant answer with its key facts in bold" width="1600" height="1200" loading="lazy">
+        </article>
+        <article class="tile tile-stat" data-reveal>
+          <p class="stat"><span class="counter" data-to="15">15</span></p>
+          <p class="stat-label">faces, from Photos to a sundial</p>
+        </article>
+        <article class="tile tile-tall tile-dark" data-reveal>
+          <div class="tile-copy">
+            <h3>HomeKit and Home Assistant.</h3>
+            <p>One Home app for both, with cameras, scenes, rooms and full-screen controls you can work from a step back.</p>
+          </div>
+          <img src="images/home-app.webp" alt="The Home app with cameras, favorites and rooms" width="1600" height="1200" loading="lazy">
+        </article>
+        <article class="tile tile-dark" data-reveal>
+          <div class="tile-copy">
+            <h3>Music, everywhere.</h3>
+            <p>Apple Music and radio, with AirPlay 2 to HomePods and Sonos.</p>
+          </div>
+          <img src="images/now-playing.webp" alt="Now Playing with Kitchen Radio" width="1600" height="1200" loading="lazy">
+        </article>
+        <article class="tile tile-stat tile-gradient" data-reveal>
+          <p class="stat">Up to <span class="counter" data-to="6">6</span></p>
+          <p class="stat-label">people, each with their own everything</p>
+        </article>
+        <article class="tile tile-dark" data-reveal>
+          <div class="tile-copy">
+            <h3>Cook with it.</h3>
+            <p>Recipes become clean cards, and cooking mode shows one big step at a time.</p>
+          </div>
+          <img src="images/cooking.webp" alt="Cooking mode with one step and a timer button" width="1600" height="1200" loading="lazy">
+        </article>
+        <article class="tile tile-dark" data-reveal>
+          <div class="tile-copy">
+            <h3>Someone's at the door.</h3>
+            <p>The doorbell screen pops up with talk and Unlock Front Door.</p>
+          </div>
+          <img src="images/doorbell.webp" alt="The doorbell screen with the front door camera" width="1600" height="1200" loading="lazy">
+        </article>
+        <article class="tile tile-wide tile-dark" data-reveal>
+          <div class="tile-copy">
+            <h3>Control Center, like iPadOS.</h3>
+            <p>Pull down from the top-right corner for brightness, volume, privacy switches, night mode and tiles from every part of HomePad. Rearrange it in edit mode.</p>
+          </div>
+          <img src="images/control-center.webp" alt="Control Center with Now Playing, sliders and Home tiles" width="1600" height="1200" loading="lazy">
+        </article>
+        <article class="tile tile-text" data-reveal>
+          <h3>Across your devices.</h3>
+          <p>The same app is a companion remote on iPhone and Mac, and there is an Apple Watch intercom. Messages come through your Mac, as each person's own Apple ID.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Presence -->
+    <section class="presence" id="presence" aria-labelledby="presence-title">
+      <canvas class="dots" aria-hidden="true"></canvas>
+      <div class="presence-copy" data-reveal>
+        <p class="eyebrow violet">Face ID camera</p>
+        <h2 class="section-title" id="presence-title">It knows you're there.<br><span class="gradient-violet">Even in the dark.</span></h2>
+        <p class="lead">On iPads with Face ID, HomePad uses the infrared TrueDepth camera to tell whether someone is there, how far away they are and whether they are looking. Hold up an open palm to stop a ringing timer. It also listens for smoke alarms, doorbells, knocks and breaking glass.</p>
+      </div>
+    </section>
+
+    <!-- Privacy -->
+    <section class="privacy light" id="privacy" aria-labelledby="privacy-title">
+      <div class="privacy-grid">
+        <div class="privacy-copy" data-reveal>
+          <svg class="lock" viewBox="0 0 64 64" aria-hidden="true">
+            <defs>
+              <linearGradient id="lock-fill" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#2997ff"/>
+                <stop offset="1" stop-color="#7d5cff"/>
+              </linearGradient>
+            </defs>
+            <path d="M20 28v-7a12 12 0 0 1 24 0v7" fill="none" stroke="url(#lock-fill)" stroke-width="5" stroke-linecap="round"/>
+            <rect x="12" y="27" width="40" height="30" rx="8" fill="url(#lock-fill)"/>
+            <circle cx="32" cy="40" r="4" fill="#fff"/>
+            <rect x="30" y="41" width="4" height="8" rx="2" fill="#fff"/>
+          </svg>
+          <h2 class="section-title" id="privacy-title">What it sees<br>stays on the iPad.</h2>
+          <p class="lead">Face recognition, speech recognition and presence sensing run on the iPad. Face templates never leave it and are not backed up. Doors, garages and alarms always ask first, and guests cannot unlock anything without confirming on screen.</p>
+        </div>
+        <div class="ipad ipad-small" data-reveal style="--delay: 150ms">
+          <div class="ipad-screen"><img src="images/gate.webp" alt="Recognition Required to Open Assistant, with Continue and Use Face ID" width="1600" height="1200" loading="lazy"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Get started -->
+    <section class="start" id="start" aria-labelledby="start-title">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Source available</p>
+        <h2 class="section-title" id="start-title">Make your iPad<br>a HomePad.</h2>
+      </div>
+      <ol class="steps">
+        <li class="step" data-reveal>
+          <span class="step-number">1</span>
+          <h3>Get the code</h3>
+          <code>git clone https://github.com/ksha23/homepad</code>
+        </li>
+        <li class="step" data-reveal style="--delay: 100ms">
+          <span class="step-number">2</span>
+          <h3>Build and install</h3>
+          <p>With Xcode 27 and an iPad on iPadOS 26 or later.</p>
+          <code>make device DEVICE=&lt;identifier&gt;</code>
+        </li>
+        <li class="step" data-reveal style="--delay: 200ms">
+          <span class="step-number">3</span>
+          <h3>Keep it in front</h3>
+          <p>Turn on Guided Access, or Single App Mode on a supervised iPad, and keep it on power.</p>
+        </li>
+      </ol>
+      <div class="start-actions" data-reveal>
+        <a class="button" href="https://github.com/ksha23/homepad">View on GitHub</a>
+        <a class="link-arrow" href="https://github.com/ksha23/homepad#install-on-an-ipad">Read the install guide</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <p class="footer-brand"><img src="images/icon-64.png" alt="" width="20" height="20"> HomePad</p>
+      <p>HomePad is an independent, source-available project. It is not made, endorsed or supported by Apple. Apple, iPad, iPadOS, HomeKit, HomePod, AirPlay, Face ID and HomeView are trademarks of Apple Inc. Other names are trademarks of their owners.</p>
+      <p>Licensed under the <a href="https://github.com/ksha23/homepad/blob/main/LICENSE.md">PolyForm Noncommercial License 1.0.0</a>. Screens show a demo household.</p>
+    </div>
+  </footer>
+</body>
+</html>

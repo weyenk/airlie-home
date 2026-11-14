@@ -7,7 +7,7 @@ SCHEME := HomePad
 DEVICE_CONFIG ?= Release
 PACKAGES := HomePadCore HomePadUI HomePadShell HomePadFaces HomePadAssistant HomePadSmartHome HomePadAudio HomePadPresence HomePadKitchen HomePadPersonal HomePadConnect HomePadCameraLab
 
-.PHONY: help project build run test ui-test core-test devices device device-build device-install archive readme-images clean
+.PHONY: help project build run test ui-test core-test devices device device-build device-install archive readme-images site-images clean
 
 help:
 	@echo "make project        Regenerate HomePad.xcodeproj from project.yml (needs xcodegen)"
@@ -20,6 +20,7 @@ help:
 	@echo "make device-install Install the last device build (DEVICE=<id>)"
 	@echo "make ui-test        Run the UI tests (taps and drags on real controls) in the simulator ($(SIM))"
 	@echo "make readme-images  Capture simulator screenshots ($(SIM)) and compose docs/images (needs Pillow)"
+	@echo "make site-images    Make the website's images from the README screens (needs cwebp)"
 	@echo "make clean          Remove build output"
 
 project:
@@ -67,6 +68,9 @@ archive: project
 
 readme-images: build
 	HOMEPAD_SIM="$(SIM)" python3 scripts/readme_images.py
+
+site-images:
+	scripts/site_images.sh
 
 clean:
 	rm -rf .build
