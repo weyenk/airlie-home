@@ -32,24 +32,24 @@ struct BrightnessLevels: Codable, Equatable, Sendable {
         }
     }
 
-    /// The brightness to ramp to for a kiosk state.
+    /// The brightness to ramp to for a kiosk state, with HomePad's own levels.
     /// - Parameters:
     ///   - state: Current kiosk state.
-    ///   - ambientLight: Room light from the presence sensors, if known.
-    ///   - adaptToRoomLight: Scale with room light (darker rooms get a dimmer screen).
+    ///   - roomLux: The room's light with HomePad's auto-brightness, nil with
+    ///     fixed levels. In use and on the face the screen then takes
+    ///     `AutoBrightnessCurve`'s level, and with nobody nearby the same level
+    ///     scaled by Nobody Nearby over In Use. Night and sleep keep their own.
+    ///   - autoLevel: The curve's baseline (`ShellSettings.autoBrightnessLevel`).
     ///   - cap: Upper limit, lowered when the iPad runs hot.
-    ///   - ambientLux: Smoothed room light in lux, if a camera can measure it.
-    func target(for state: KioskState, ambientLight: AmbientLight?, ambientLux: Double? = nil,
-                adaptToRoomLight: Bool, cap: Double = 1) -> Double {
+    func target(for state: KioskState, roomLux: Double?, autoLevel: Double = 1, cap: Double = 1) -> Double {
         var level = self[state.condition]
-        if adaptToRoomLight, let ambientLux, state.condition != .night, state.condition != .sleeping {
-            // Continuous auto-brightness like iOS: follow the room on a log curve,
-            // keeping each condition's level relative to Active (ambient a bit
-            // dimmer, dimmed much dimmer).
-            let relative = active > 0 ? self[state.condition] / active : 1
-            level = Self.autoBrightness(lux: ambientLux) * relative
-        } else if adaptToRoomLight, state.condition != .sleeping, let ambientLight {
-            level *= Self.roomLightFactor(ambientLight)
+        if let roomLux {
+            let auto = AutoBrightnessCurve.level(lux: roomLux, baseline: autoLevel)
+            switch state.condition {
+            case .active, .ambient: level = auto
+            case .dimmed: level = auto * dimmedShare
+            case .night, .sleeping: break
+            }
         }
         if state.condition == .night && state.isInteracting {
             // Someone is using the screen at night: a little brighter, still gentle.
@@ -58,20 +58,8 @@ struct BrightnessLevels: Codable, Equatable, Sendable {
         return min(max(level, 0), cap, 1)
     }
 
-    /// Screen brightness for a room's light on a log curve, close to iOS
-    /// auto-brightness: about 6 percent in the dark, 30 at 10 lux (a dim lamp),
-    /// 53 at 100 lux (a lit living room), 77 at 1,000 lux and full in daylight.
-    static func autoBrightness(lux: Double) -> Double {
-        let x = log10(max(lux, 0) + 1)
-        return min(1, max(0.06, 0.06 + 0.235 * x))
-    }
-
-    static func roomLightFactor(_ light: AmbientLight) -> Double {
-        switch light {
-        case .dark: 0.6
-        case .dim: 0.8
-        case .normal: 1
-        case .bright: 1.25
-        }
+    /// Nobody Nearby relative to In Use, for the auto-brightness modes.
+    var dimmedShare: Double {
+        active > 0 ? dimmed / active : 0.25
     }
 }

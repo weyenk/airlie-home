@@ -11,17 +11,18 @@ enum ShellSettings {
     /// Night mode right now, regardless of schedule or room light (Control Center toggle).
     static let nightModeForced = SettingKey<Bool>("shell.kiosk.nightModeForced", default: false)
     static let brightnessLevels = SettingKey<BrightnessLevels>("shell.kiosk.brightness", default: .standard)
-    /// Nudge brightness up in bright rooms and down in dark ones.
-    static let adaptToRoomLight = SettingKey<Bool>("shell.kiosk.adaptToRoomLight", default: true)
-    /// Let iPadOS auto-brightness drive the screen while it is in use or showing
-    /// the face. HomePad then only dims for nobody nearby, night and sleep.
-    static let followSystemBrightness = SettingKey<Bool>("shell.kiosk.followSystemBrightness", default: true)
+    /// Who sets the brightness for the room's light: HomePad, iPadOS, or nobody (fixed levels).
+    static let autoBrightness = SettingKey<AutoBrightnessChoice>("shell.kiosk.autoBrightness", default: .homePad)
+    /// HomePad's auto-brightness curve raised or lowered: the baseline that
+    /// `AutoBrightnessCurve`'s shares apply to. 1 is Microsoft's standard curve.
+    /// The brightness slider sets it while HomePad's auto-brightness is on.
+    static let autoBrightnessLevel = SettingKey<Double>("shell.kiosk.autoBrightnessLevel", default: 1)
     static let burnInProtection = SettingKey<Bool>("shell.kiosk.burnInProtection", default: true)
     /// Largest burn-in shift in points.
     static let burnInAmplitude = SettingKey<Double>("shell.kiosk.burnInAmplitude", default: 8)
     static let chargingWarning = SettingKey<Bool>("shell.kiosk.chargingWarning", default: true)
     static let textSize = SettingKey<TextSizeChoice>("shell.display.textSize", default: .system)
-    /// Light, dark, or the iPad's own. Dark by default, the look HomePad was made in.
+    /// Light, dark, or automatic (light by day, dark at night). Dark by default, the look HomePad was made in.
     static let appearance = SettingKey<AppearanceChoice>("shell.display.appearance", default: .dark)
     /// The close button top right in every app. Off: a swipe up from the bottom edge closes apps.
     static let showsCloseButton = SettingKey<Bool>("shell.display.showsCloseButton", default: false)

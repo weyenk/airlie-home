@@ -215,3 +215,42 @@ import Testing
         #expect(AmbientLightMath.roomLux(brightnessValue: nil, arkitAmbientIntensity: 1000, secondsSinceFirstFrame: 5) == 250)
     }
 }
+
+@Suite struct RoomLightEstimateTests {
+    private let start = Date(timeIntervalSince1970: 1_000_000)
+
+    /// Readings every 0.1 s for `seconds`, returning the last estimate.
+    private func feed(_ estimate: inout RoomLightEstimate, _ lux: Double, from: TimeInterval, seconds: TimeInterval,
+                      proximity: ProximityLevel) -> Double {
+        var result = estimate.lux ?? 0
+        for step in 0...Int(seconds * 10) {
+            result = estimate.note(lux, at: start.addingTimeInterval(from + Double(step) / 10), proximity: proximity)
+        }
+        return result
+    }
+
+    @Test func aCloseFaceDoesNotMoveIt() {
+        var estimate = RoomLightEstimate()
+        _ = feed(&estimate, 104, from: 0, seconds: 10, proximity: .far)
+        // Face tracking exposes for a face at 0.5 m and reads a third of the room.
+        let held = feed(&estimate, 33, from: 10, seconds: 60, proximity: .near)
+        #expect(abs(held - 104) < 0.5)
+        // Across the room the same readings settle in.
+        let settled = feed(&estimate, 33, from: 70, seconds: 30, proximity: .far)
+        #expect(abs(settled - 33) < 1.5)
+    }
+
+    @Test func aLightSwitchedOffIsTakenWithinSeconds() {
+        var estimate = RoomLightEstimate()
+        _ = feed(&estimate, 104, from: 0, seconds: 10, proximity: .near)
+        #expect(abs(feed(&estimate, 1, from: 10, seconds: 1.5, proximity: .near) - 104) < 0.5)
+        #expect(feed(&estimate, 1, from: 11.6, seconds: 0.5, proximity: .near) == 1)
+    }
+
+    @Test func aHandOverTheCameraForAMomentIsIgnored() {
+        var estimate = RoomLightEstimate()
+        _ = feed(&estimate, 300, from: 0, seconds: 5, proximity: .near)
+        _ = feed(&estimate, 2, from: 5, seconds: 1.5, proximity: .near)
+        #expect(feed(&estimate, 300, from: 6.6, seconds: 3, proximity: .near) == 300)
+    }
+}

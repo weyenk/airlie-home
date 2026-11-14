@@ -194,6 +194,12 @@ import Testing
         #expect(reconciled.tileIDs == ["b", "c"])
     }
 
+    @Test func aNewTileGoesWhereTheDefaultOrderPutsIt() {
+        let layout = ControlCenterLayout.makeDefault(availableIDs: ["media", "brightness", "volume", "camera", "module", "mirror"])
+        let reconciled = layout.reconciled(withAvailableIDs: ["media", "brightness", "volume", "auto", "camera", "module", "look", "mirror"])
+        #expect(reconciled.tileIDs == ["media", "brightness", "volume", "auto", "camera", "module", "look", "mirror"])
+    }
+
     @Test func removesAndAddsAtTheEnd() {
         var layout = ControlCenterLayout.makeDefault(availableIDs: ["a", "b", "c"])
         layout.remove("a")

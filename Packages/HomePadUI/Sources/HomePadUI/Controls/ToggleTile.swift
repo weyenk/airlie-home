@@ -95,7 +95,7 @@ public struct ToggleTile: View {
 
     /// The label under a round toggle or `RoundControlButton`: body text, the
     /// smallest that carries information on a walk-up surface.
-    static let roundLabelFont: Font = .body.weight(.medium)
+    public static let roundLabelFont: Font = .body.weight(.medium)
 
     private var wideLabel: some View {
         HStack(spacing: Theme.Spacing.s) {

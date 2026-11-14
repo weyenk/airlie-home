@@ -80,14 +80,66 @@ enum AmbientLightMath {
         return pow(10, last + (current - last) * alpha) - 1
     }
 
-    /// Seconds to settle on a new light level. A face close to the camera fills
-    /// the frame and reflects the screen's own light, so its readings say more
-    /// about the screen than the room and move the estimate only slowly.
-    static func timeConstant(for proximity: ProximityLevel) -> TimeInterval {
+    /// Seconds to settle on a new light level, or nil to hold it. A face
+    /// close to the camera fills the frame. Face tracking then exposes for the
+    /// face, which read 25 to 67 lux in a room the front camera read at 104
+    /// (11-inch, Nov 13), and the face reflects the screen's own light. So with
+    /// someone that close only a light switched on or off moves the estimate
+    /// (`RoomLightEstimate`), and it settles on the room once they step back.
+    static func timeConstant(for proximity: ProximityLevel) -> TimeInterval? {
         switch proximity {
-        case .near: 45
+        case .near: nil
         case .mid: 20
         case .far, .nobody: 8
         }
+    }
+}
+
+/// The room's light for auto-brightness, from each frame's reading.
+///
+/// Small changes settle slowly (`AmbientLightMath.timeConstant(for:)`), and not
+/// at all while someone is close. A light switched on or off is taken at once:
+/// readings at least `switchRatio` brighter or darker than the estimate for
+/// `switchSeconds` replace it with their median, as iPadOS follows a lamp
+/// within seconds. A hand over the camera for a moment does not count.
+struct RoomLightEstimate: Sendable {
+    static let switchRatio = 5.0
+    static let switchSeconds: TimeInterval = 2
+    /// After a gap this long, the next reading starts the estimate afresh.
+    static let staleAfter: TimeInterval = 5 * 60
+
+    private(set) var lux: Double?
+    private var lastReading: Date?
+    /// Readings past `switchRatio` from the estimate, all the same way, and since when.
+    private var switched: (since: Date, brighter: Bool, readings: [Double])?
+
+    /// Notes one frame's reading and returns the new estimate.
+    mutating func note(_ reading: Double, at now: Date, proximity: ProximityLevel) -> Double {
+        let elapsed = lastReading.map { now.timeIntervalSince($0) } ?? .infinity
+        lastReading = now
+        guard let current = lux, elapsed < Self.staleAfter else {
+            lux = max(reading, 0)
+            switched = nil
+            return lux ?? 0
+        }
+        let ratio = (max(reading, 0) + 1) / (current + 1)
+        guard ratio < Self.switchRatio, ratio > 1 / Self.switchRatio else {
+            let brighter = ratio > 1
+            if switched == nil || switched?.brighter != brighter {
+                switched = (now, brighter, [])
+            }
+            switched?.readings.append(reading)
+            if let switched, now.timeIntervalSince(switched.since) >= Self.switchSeconds {
+                let sorted = switched.readings.sorted()
+                lux = sorted[sorted.count / 2]
+                self.switched = nil
+            }
+            return lux ?? current
+        }
+        switched = nil
+        guard let timeConstant = AmbientLightMath.timeConstant(for: proximity) else { return current }
+        let smoothed = AmbientLightMath.smoothed(lux: reading, previous: current, elapsed: elapsed, timeConstant: timeConstant)
+        lux = smoothed
+        return smoothed
     }
 }

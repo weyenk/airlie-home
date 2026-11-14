@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// Light or dark for the whole app, in Kiosk & Display. `.automatic` follows
-/// the iPad's own setting. The solid widget cards (Calendar, Reminders,
+/// Light or dark for the whole app, in Kiosk & Display. `.automatic` is light
+/// from sunrise to sunset and dark at night (`Daylight`), switched by HomePad. The solid widget cards (Calendar, Reminders,
 /// Timers) are white in light and black in dark, and black at night either way.
 enum AppearanceChoice: String, Codable, CaseIterable, Identifiable, Sendable {
     case automatic, light, dark
@@ -10,22 +10,22 @@ enum AppearanceChoice: String, Codable, CaseIterable, Identifiable, Sendable {
 
     var title: String {
         switch self {
-        case .automatic: "Match iPad"
+        case .automatic: "Automatic"
         case .light: "Light"
         case .dark: "Dark"
         }
     }
 
-    /// The color scheme to ask for, or nil to follow the system.
-    var colorScheme: ColorScheme? {
+    /// The color scheme to ask for, with the sun up or not.
+    func colorScheme(isDaylight: Bool) -> ColorScheme {
         switch self {
-        case .automatic: nil
+        case .automatic: isDaylight ? .light : .dark
         case .light: .light
         case .dark: .dark
         }
     }
 
-    /// Cycles between dark mode, light mode, and matching the iPad system appearance.
+    /// Cycles between dark mode, light mode, and automatic.
     var next: AppearanceChoice {
         switch self {
         case .dark: .light
@@ -37,7 +37,7 @@ enum AppearanceChoice: String, Codable, CaseIterable, Identifiable, Sendable {
     /// Short label for compact controls such as Control Center.
     var shortTitle: String {
         switch self {
-        case .automatic: "System"
+        case .automatic: "Auto"
         case .light: "Light"
         case .dark: "Dark"
         }
@@ -46,7 +46,7 @@ enum AppearanceChoice: String, Codable, CaseIterable, Identifiable, Sendable {
     /// SF Symbol representing this appearance state.
     var systemImage: String {
         switch self {
-        case .automatic: "arrow.triangle.2.circlepath"
+        case .automatic: "sun.horizon.fill"
         case .light: "sun.max.fill"
         case .dark: "circle.lefthalf.filled"
         }

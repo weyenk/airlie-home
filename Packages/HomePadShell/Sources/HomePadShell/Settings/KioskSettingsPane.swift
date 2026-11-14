@@ -57,25 +57,55 @@ struct KioskSettingsPane: View {
 
     private var brightnessSection: some View {
         Section {
-            Toggle("Use iPad Auto-Brightness", isOn: settings.binding(ShellSettings.followSystemBrightness))
-            if settings[ShellSettings.followSystemBrightness] {
+            LabeledContent("Auto-Brightness") {
+                Picker("Auto-Brightness", selection: settings.binding(ShellSettings.autoBrightness)) {
+                    ForEach(AutoBrightnessChoice.allCases) { Text($0.title).tag($0) }
+                }
+                .pickerStyle(.segmented)
+                .frame(maxWidth: 320)
+            }
+            switch settings[ShellSettings.autoBrightness] {
+            case .homePad:
+                autoLevelSlider
                 brightnessSlider("Nobody Nearby", condition: .dimmed)
                 brightnessSlider("Night", condition: .night)
-            } else {
+            case .iPad:
+                brightnessSlider("Nobody Nearby", condition: .dimmed)
+                brightnessSlider("Night", condition: .night)
+            case .off:
                 brightnessSlider("In Use", condition: .active)
                 brightnessSlider("Face", condition: .ambient)
                 brightnessSlider("Nobody Nearby", condition: .dimmed)
                 brightnessSlider("Night", condition: .night)
                 brightnessSlider("Sleeping", condition: .sleeping)
-                Toggle("Match Room Light", isOn: settings.binding(ShellSettings.adaptToRoomLight))
             }
         } header: {
             Text("Brightness")
         } footer: {
-            if settings[ShellSettings.followSystemBrightness] {
+            switch settings[ShellSettings.autoBrightness] {
+            case .homePad:
+                Text("HomePad measures the room's light with the front camera and sets the brightness for it, from dim in a dark room to full in daylight. Level raises or lowers that at every light level, and so does the brightness slider in Control Center. Turn off Auto-Brightness in Settings, Accessibility, Display & Text Size, so the iPad does not change it too.")
+            case .iPad:
                 Text("The iPad's own light sensor sets the brightness while someone is using HomePad or looking at the face. HomePad only dims the screen when nobody is nearby, at night and while sleeping, then hands it back. Turn on Auto-Brightness in Settings, Accessibility, Display & Text Size.")
-            } else {
-                Text("HomePad sets the brightness itself, changing slowly between these levels. Match Room Light uses the front camera to make the screen brighter in a sunny room and dimmer in a dark one.")
+            case .off:
+                Text("HomePad keeps these levels, changing slowly between them.")
+            }
+        }
+    }
+
+    /// The auto-brightness curve's level: 100% is the standard curve.
+    private var autoLevelSlider: some View {
+        let binding = settings.binding(ShellSettings.autoBrightnessLevel)
+        return LabeledContent {
+            Slider(value: binding, in: AutoBrightnessCurve.baselines)
+                .frame(maxWidth: 320)
+        } label: {
+            HStack {
+                Text("Level")
+                Spacer()
+                Text(binding.wrappedValue, format: .percent.precision(.fractionLength(0)))
+                    .monospacedDigit()
+                    .foregroundStyle(.secondary)
             }
         }
     }
@@ -104,7 +134,7 @@ struct KioskSettingsPane: View {
         } header: {
             Text("Display")
         } footer: {
-            Text("Swipe up from the bottom edge to close an app. Show Close Buttons adds a close button to the top right of every app as well. Burn-in protection slowly moves the face a few points so the OLED screens on recent iPad Pro models never show the same pixels for hours.")
+            Text("Automatic appearance is light from sunrise to sunset and dark at night, at the weather's location. Swipe up from the bottom edge to close an app. Show Close Buttons adds a close button to the top right of every app as well. Burn-in protection slowly moves the face a few points so the OLED screens on recent iPad Pro models never show the same pixels for hours.")
         }
     }
 

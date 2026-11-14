@@ -55,6 +55,8 @@ struct ControlCenterTileView: View {
                        isOn: settings.binding(CoreSettings.quietHoursEnabled), onTint: .indigo)
         case .appearance:
             AppearanceControlTile()
+        case .autoBrightness:
+            AutoBrightnessControlTile()
         case .mirror:
             RoundControlButton("Mirror", systemImage: control.systemImage,
                                isEnabled: registry.app(KnownAppID.mirror) != nil) {

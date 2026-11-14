@@ -47,6 +47,7 @@ struct PresenceFusion: Sendable {
     private(set) var bodyScale = 1.0
     /// When a frame last measured the room's light.
     private(set) var lastLuxAt: Date?
+    private var roomLight = RoomLightEstimate()
     private var lastVoiceDetection: Date?
 
     /// Last time a camera saw a person. Drives the duty cycle.
@@ -56,11 +57,7 @@ struct PresenceFusion: Sendable {
         let now = observation.timestamp
         if let lux = observation.ambientLux {
             snapshot.ambientLight = AmbientLightMath.level(lux: lux, current: snapshot.ambientLight)
-            let elapsed = lastLuxAt.map { now.timeIntervalSince($0) } ?? 0
-            snapshot.ambientLux = AmbientLightMath.smoothed(
-                lux: lux, previous: snapshot.ambientLux, elapsed: elapsed,
-                timeConstant: AmbientLightMath.timeConstant(for: snapshot.proximity)
-            )
+            snapshot.ambientLux = roomLight.note(lux, at: now, proximity: snapshot.proximity)
             lastLuxAt = now
         }
         if observation.motion || observation.voiceActivity || observation.detectsPerson {
@@ -95,6 +92,7 @@ struct PresenceFusion: Sendable {
         let activity = snapshot.lastActivity
         snapshot = PresenceSnapshot(ambientLight: light, lastActivity: activity)
         smoother.reset()
+        roomLight = RoomLightEstimate()
         lastCameraDetection = nil
         lastCameraFrame = nil
         unconfirmedSighting = nil

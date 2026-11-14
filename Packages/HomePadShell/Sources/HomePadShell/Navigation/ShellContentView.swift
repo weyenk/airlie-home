@@ -199,9 +199,10 @@ struct ShellContentView: View {
     }
 
     /// The appearance setting, but dark at night: night mode tints the screen
-    /// red, and a white page would turn into a bright red one. Nil follows the iPad.
-    private var colorScheme: ColorScheme? {
-        coordinator.kiosk.condition == .night ? .dark : services.settings[ShellSettings.appearance].colorScheme
+    /// red, and a white page would turn into a bright red one.
+    private var colorScheme: ColorScheme {
+        coordinator.kiosk.condition == .night ? .dark
+            : services.settings[ShellSettings.appearance].colorScheme(isDaylight: coordinator.kiosk.isDaylight)
     }
 
     /// The Home Screen (or an app over it) is active and its wallpaper is the frosted face.

@@ -36,12 +36,12 @@ final class KioskHarness {
     var idleTimerDisabled: Bool?
     var interactionEndedCount = 0
 
-    /// - Parameter followsSystemBrightness: false (the default here) tests HomePad's own
-    ///   brightness levels. The app's default hands active and ambient to iPadOS.
-    init(start: Date = TestDates.date(hour: 12), followsSystemBrightness: Bool = false) {
+    /// - Parameter autoBrightness: `.off` (the default here) tests HomePad's fixed
+    ///   levels. The app's default is HomePad's auto-brightness.
+    init(start: Date = TestDates.date(hour: 12), autoBrightness: AutoBrightnessChoice = .off) {
         let defaults = UserDefaults(suiteName: "homepad.shell.tests.\(UUID().uuidString)")!
         services = AppServices(settings: SettingsStore(defaults: defaults))
-        services.settings[ShellSettings.followSystemBrightness] = followsSystemBrightness
+        services.settings[ShellSettings.autoBrightness] = autoBrightness
         clock = TestClock(start)
         var presenceProvider: () -> PresenceSnapshot = { .empty }
         var idleSetter: (Bool) -> Void = { _ in }
@@ -53,6 +53,7 @@ final class KioskHarness {
             setIdleTimerDisabled: { idleSetter($0) },
             brightenDuration: 0,
             darkenDuration: 0,
+            roomLightDuration: 0,
             tickInterval: .seconds(3600)
         )
         controller = KioskController(services: services, dependencies: dependencies)
@@ -70,8 +71,8 @@ final class KioskHarness {
     }
 
     /// Someone at a distance bucket, seen right now.
-    func someone(_ proximity: ProximityLevel, looking: Bool = false, light: AmbientLight? = nil) -> PresenceSnapshot {
+    func someone(_ proximity: ProximityLevel, looking: Bool = false, light: AmbientLight? = nil, lux: Double? = nil) -> PresenceSnapshot {
         PresenceSnapshot(isSomeonePresent: true, peopleCount: 1, proximity: proximity, isLookingAtScreen: looking,
-                         ambientLight: light, source: .trueDepth, lastActivity: clock.now)
+                         ambientLight: light, source: .trueDepth, lastActivity: clock.now, ambientLux: lux)
     }
 }

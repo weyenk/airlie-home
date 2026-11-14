@@ -11,8 +11,9 @@ public struct ShellRootView: View {
 
     public init() {}
 
-    private var colorScheme: ColorScheme? {
-        coordinator?.kiosk.condition == .night ? .dark : services.settings[ShellSettings.appearance].colorScheme
+    private var colorScheme: ColorScheme {
+        coordinator?.kiosk.condition == .night ? .dark
+            : services.settings[ShellSettings.appearance].colorScheme(isDaylight: coordinator?.kiosk.isDaylight ?? true)
     }
 
     public var body: some View {

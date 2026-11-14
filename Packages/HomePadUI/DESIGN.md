@@ -7,7 +7,7 @@ The reference is Apple HomeView (October 2026): dark, glassy, big type you can r
 ## Principles
 
 1. **Glanceable first.** The face and the Home Screen are read from three meters away. Use big numerals and short labels. Put detail behind proximity (`ProximityAdaptive`) or a tap.
-2. **Dark first, light too.** Dark is the default and the look HomePad was made in: black pages, dark wallpapers and content on Liquid Glass. Settings > Kiosk & Display > Appearance also offers Light and Match iPad, and every screen follows it. Night is always dark. See [Light and dark](#light-and-dark).
+2. **Dark first, light too.** Dark is the default and the look HomePad was made in: black pages, dark wallpapers and content on Liquid Glass. Settings > Kiosk & Display > Appearance also offers Light and Automatic (light by day, dark at night), and every screen follows it. Night is always dark. See [Light and dark](#light-and-dark).
 3. **One accent at a time.** Each household member picks one accent color from a fixed palette. Use semantic tints (`Theme.tint(for:)`) for accessory kinds. Never invent new colors.
 4. **Calm motion.** Things fade, settle and drift. Nothing bounces hard or snaps.
 5. **Night is red.** In a dark room the whole display goes red and dim. Every surface must survive that tint.
@@ -304,7 +304,7 @@ When the room is dark or the night schedule applies, `\.displayCondition` is `.n
 
 ## Light and dark
 
-Settings > Kiosk & Display > Appearance picks Dark (the default), Light or Match iPad (`ShellSettings.appearance`). The shell applies it once, with `.preferredColorScheme` in `ShellContentView`, and night is always dark, since night mode's red tint would turn a white page bright red. Every screen follows it.
+Settings > Kiosk & Display > Appearance picks Dark (the default), Light or Automatic, light from sunrise to sunset and dark at night (`ShellSettings.appearance`). The shell applies it once, with `.preferredColorScheme` in `ShellContentView`, and night is always dark, since night mode's red tint would turn a white page bright red. Every screen follows it.
 
 - **Pages** are `Color.screenBackground`: black in Dark, white in Light. The shell draws it behind every app, so most apps need no background of their own. Settings uses `Color.groupedBackground`, and sheets take it in Light, so a form's white rows stand out as in iPadOS. A raised row or card where glass does not fit is `Color.raisedBackground`, a row outside a list on a grouped page or sheet is `Color.groupedRow`, and a border or divider is `Color.hairline`.
 - **Text** is `.primary`, `.secondary` and `.tertiary`, never `.white` or `.white.opacity(x)`. Strokes and fills on pages are `.primary.opacity(x)`, which keeps Dark exactly as it was. Where that reads too heavy in Light, take a smaller opacity there, as the Settings sidebar's highlight does. Controls on glass follow the surface they sit on instead (see Controls on glass).

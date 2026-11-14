@@ -2,8 +2,9 @@ import HomePadCore
 import HomePadUI
 import SwiftUI
 
-/// Control Center button that switches between dark mode, light mode, and matching the iPad system appearance.
-/// Tapping cycles between Dark -> Light -> System -> Dark, with a context menu to choose directly.
+/// Control Center button that switches between dark mode, light mode, and automatic
+/// (light by day, dark at night). Tapping cycles Dark -> Light -> Auto -> Dark, with a
+/// context menu to choose directly.
 struct AppearanceControlTile: View {
     @Environment(SettingsStore.self) private var settings
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -29,7 +30,7 @@ struct AppearanceControlTile: View {
                     .contentTransition(.symbolEffect(.replace))
                     .symbolEffect(.bounce.down, options: .nonRepeating, value: reduceMotion ? "" : choice.rawValue)
                 Text(choice.shortTitle)
-                    .font(.footnote.weight(.medium))
+                    .font(ToggleTile.roundLabelFont)
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
             }
@@ -37,7 +38,7 @@ struct AppearanceControlTile: View {
         .buttonStyle(.pressable)
         .accessibilityLabel("Appearance")
         .accessibilityValue(choice.title)
-        .accessibilityHint("Switches between dark mode, light mode, and match iPad")
+        .accessibilityHint("Switches between dark mode, light mode, and automatic")
         .sensoryFeedback(.selection, trigger: choice)
         .contextMenu {
             Button {
@@ -53,7 +54,7 @@ struct AppearanceControlTile: View {
             Button {
                 settings[ShellSettings.appearance] = .automatic
             } label: {
-                Label("Match iPad (Follow System)", systemImage: "arrow.triangle.2.circlepath")
+                Label("Automatic (Light by Day)", systemImage: AppearanceChoice.automatic.systemImage)
             }
         }
     }

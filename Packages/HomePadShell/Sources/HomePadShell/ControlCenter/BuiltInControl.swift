@@ -4,6 +4,7 @@ enum BuiltInControl: String, CaseIterable, Identifiable {
     case media = "shell.media"
     case brightness = "shell.brightness"
     case volume = "shell.volume"
+    case autoBrightness = "shell.autoBrightness"
     case camera = "shell.camera"
     case microphone = "shell.microphone"
     case nightMode = "shell.nightMode"
@@ -23,6 +24,7 @@ enum BuiltInControl: String, CaseIterable, Identifiable {
         case .nightMode: "Night Mode"
         case .quietHours: "Quiet Hours"
         case .appearance: "Appearance"
+        case .autoBrightness: "Auto-Brightness"
         case .mirror: "Mirror"
         }
     }
@@ -37,6 +39,7 @@ enum BuiltInControl: String, CaseIterable, Identifiable {
         case .nightMode: "moon.fill"
         case .quietHours: "bell.slash.fill"
         case .appearance: "circle.lefthalf.filled"
+        case .autoBrightness: "sun.max.circle"
         case .mirror: "person.crop.square"
         }
     }
@@ -45,7 +48,7 @@ enum BuiltInControl: String, CaseIterable, Identifiable {
         switch self {
         case .media: GridSpan(columns: 2, rows: 2)
         case .brightness, .volume: GridSpan(columns: 1, rows: 2)
-        case .camera, .microphone, .nightMode, .quietHours, .appearance, .mirror: .one
+        case .autoBrightness, .camera, .microphone, .nightMode, .quietHours, .appearance, .mirror: .one
         }
     }
 

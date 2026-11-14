@@ -31,6 +31,8 @@ final class BrightnessRamp {
     private let control: any ScreenBrightnessControl
     private var task: Task<Void, Never>?
     private(set) var target: Double?
+    /// A ramp is under way.
+    private var isRamping = false
     private var savedUserBrightness: Double?
 
     init(control: any ScreenBrightnessControl) {
@@ -48,6 +50,7 @@ final class BrightnessRamp {
     /// Puts the user's brightness back (when HomePad goes to the background).
     func restoreUserBrightness() {
         task?.cancel()
+        isRamping = false
         target = nil
         if let savedUserBrightness { control.brightness = savedUserBrightness }
     }
@@ -60,9 +63,11 @@ final class BrightnessRamp {
         target = value
         let start = control.brightness
         guard duration > 0, abs(start - value) > 0.005 else {
+            isRamping = false
             control.brightness = value
             return
         }
+        isRamping = true
         let steps = max(1, Int(duration * 30))
         task = Task { [weak self] in
             for step in 1...steps {
@@ -72,6 +77,15 @@ final class BrightnessRamp {
                 let eased = t * t * (3 - 2 * t)
                 self.control.brightness = start + (value - start) * eased
             }
+            self?.isRamping = false
         }
+    }
+
+    /// Ramps back to the last target when something else moved the brightness
+    /// since: iPadOS auto-brightness left on, or the iPad's own Control Center.
+    func holdTarget(duration: TimeInterval) {
+        guard !isRamping, let goal = target, abs(control.brightness - goal) > 0.03 else { return }
+        target = nil
+        ramp(to: goal, duration: duration)
     }
 }

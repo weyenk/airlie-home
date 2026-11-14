@@ -339,7 +339,7 @@ import Testing
     }
 
     @Test func followingTheSystemOnlyDimsAndThenHandsBack() {
-        let kiosk = KioskHarness(followsSystemBrightness: true)
+        let kiosk = KioskHarness(autoBrightness: .iPad)
         let levels = BrightnessLevels.standard
         kiosk.controller.start()
         // In use: iPadOS auto-brightness keeps its own level.
@@ -370,6 +370,62 @@ import Testing
         #expect(kiosk.brightness.brightness == 0.33)
         kiosk.advance(31)
         #expect(kiosk.brightness.brightness == BrightnessLevels.standard.ambient)
+    }
+
+    @Test func homePadAutoBrightnessFollowsTheRoomAndLearnsFromTheSlider() {
+        let kiosk = KioskHarness(autoBrightness: .homePad)
+        kiosk.presence = kiosk.someone(.near, lux: 100)
+        kiosk.controller.start()
+        let curve = (AutoBrightnessCurve.level(lux: 100) * 100).rounded() / 100
+        #expect(kiosk.brightness.brightness == curve)
+        // Lowered by hand and let go: the curve moves down with it.
+        kiosk.controller.setManualBrightness(0.4)
+        kiosk.controller.finishManualBrightness()
+        kiosk.advance(61)
+        #expect(abs(kiosk.brightness.brightness - 0.4) < 0.011)
+        // A darker room is lower than the standard curve by the same share.
+        kiosk.presence = kiosk.someone(.near, lux: 5)
+        kiosk.controller.handle(.wake)
+        let share = 0.4 / AutoBrightnessCurve.level(lux: 100)
+        #expect(abs(kiosk.brightness.brightness - AutoBrightnessCurve.level(lux: 5) * share) < 0.011)
+    }
+
+    @Test func homePadAutoBrightnessKeepsTheScreenUntilTheFirstReading() {
+        let kiosk = KioskHarness(autoBrightness: .homePad)
+        kiosk.presence = kiosk.someone(.near)
+        kiosk.controller.start()
+        // No reading yet: the screen stays where it was, not at the fixed In Use level.
+        #expect(kiosk.brightness.brightness == 0.42)
+        kiosk.advance(5)
+        #expect(kiosk.brightness.brightness == 0.42)
+        // The first reading goes straight to its level.
+        kiosk.presence = kiosk.someone(.near, lux: 100)
+        kiosk.advance(1)
+        #expect(kiosk.brightness.brightness == (AutoBrightnessCurve.level(lux: 100) * 100).rounded() / 100)
+        // The camera stops (Mirror): the last reading still counts.
+        kiosk.presence = kiosk.someone(.near)
+        kiosk.controller.handle(.wake)
+        kiosk.advance(61)
+        #expect(kiosk.brightness.brightness == (AutoBrightnessCurve.level(lux: 100) * 100).rounded() / 100)
+    }
+
+    @Test func homePadAutoBrightnessWithoutACameraFallsBackToFixedLevels() {
+        let kiosk = KioskHarness(autoBrightness: .homePad)
+        kiosk.presence = kiosk.someone(.near)
+        kiosk.controller.start()
+        kiosk.advance(21)
+        #expect(kiosk.brightness.brightness == BrightnessLevels.standard.active)
+    }
+
+    @Test func homePadAutoBrightnessUndoesChangesFromOutside() {
+        let kiosk = KioskHarness(autoBrightness: .homePad)
+        kiosk.presence = kiosk.someone(.near, lux: 100)
+        kiosk.controller.start()
+        let level = kiosk.brightness.brightness
+        // iPadOS auto-brightness, left on, moves it.
+        kiosk.brightness.brightness = 0.9
+        kiosk.advance(1)
+        #expect(kiosk.brightness.brightness == level)
     }
 
     @Test func heatCapsBrightness() {

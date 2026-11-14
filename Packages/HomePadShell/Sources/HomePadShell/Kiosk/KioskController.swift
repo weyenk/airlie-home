@@ -24,6 +24,8 @@ final class KioskController {
     private(set) var faceProximity: ProximityLevel = .far
     /// Offset to apply to ambient content (burn-in protection).
     private(set) var burnInOffset: CGSize = .zero
+    /// The sun is up where HomePad is, for the Automatic appearance (`Daylight`).
+    private(set) var isDaylight = true
     private(set) var isRunning = false
     let health: DeviceHealthMonitor
 
@@ -139,6 +141,12 @@ final class KioskController {
         brightness.setManual(value, condition: state.condition)
     }
 
+    /// The brightness slider was let go: HomePad's auto-brightness learns the level picked.
+    func finishManualBrightness() {
+        brightness.learnManual(state: state, presence: dependencies.presence?() ?? services.presence.snapshot,
+                               settings: services.settings)
+    }
+
     /// Sleeps the screen now, as a request from Home Assistant asks. Unlike the
     /// sleep timer, someone already in front of the iPad does not keep it awake.
     /// It wakes on a touch, a wake event, a screen holding itself awake, or
@@ -185,6 +193,8 @@ final class KioskController {
 
         updateProximity(snapshot, now: now, tuning: tuning)
         updateBurnIn(now)
+        let day = Daylight.isDay(at: now, weather: services.weather.current, calendar: tuning.calendar)
+        if day != isDaylight { isDaylight = day }
         brightness.update(for: state, presence: snapshot, settings: services.settings, cap: health.brightnessCap)
         reactToHeat()
         dependencies.setIdleTimerDisabled(services.settings[ShellSettings.keepScreenOn])
@@ -269,7 +279,7 @@ final class KioskController {
     }
 
     /// With `-HomePadPresenceTrace YES`, why the face thinks someone is near.
-    private static let trace = DebugTrace(file: "kiosk-trace.txt", argument: "HomePadPresenceTrace")
+    static let trace = DebugTrace(file: "kiosk-trace.txt", argument: "HomePadPresenceTrace")
 
     private func updateBurnIn(_ now: Date) {
         let enabled = services.settings[ShellSettings.burnInProtection] && !state.isInteracting

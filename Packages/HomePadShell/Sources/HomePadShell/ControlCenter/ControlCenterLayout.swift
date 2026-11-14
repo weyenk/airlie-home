@@ -11,12 +11,23 @@ struct ControlCenterLayout: Codable, Equatable, Sendable {
         ControlCenterLayout(tileIDs: availableIDs, knownIDs: Set(availableIDs))
     }
 
-    /// The layout with newly available tiles appended.
+    /// The layout with newly available tiles added where the default order puts
+    /// them: right after the nearest tile before them in `ids` that is showing,
+    /// or first when there is none. Appended at the end, a new built-in landed
+    /// after every module tile, far from the tiles it belongs with (the
+    /// Auto-Brightness choice beside the brightness slider).
     func reconciled(withAvailableIDs ids: [String]) -> ControlCenterLayout {
         let newIDs = ids.filter { !knownIDs.contains($0) }
         guard !newIDs.isEmpty else { return self }
         var copy = self
-        copy.tileIDs.append(contentsOf: newIDs)
+        for id in newIDs {
+            let before = ids[..<(ids.firstIndex(of: id) ?? ids.endIndex)]
+            if let anchor = before.last(where: copy.tileIDs.contains), let index = copy.tileIDs.firstIndex(of: anchor) {
+                copy.tileIDs.insert(id, at: index + 1)
+            } else {
+                copy.tileIDs.insert(id, at: 0)
+            }
+        }
         copy.knownIDs.formUnion(newIDs)
         return copy
     }

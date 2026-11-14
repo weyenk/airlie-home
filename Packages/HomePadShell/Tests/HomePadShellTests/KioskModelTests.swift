@@ -59,25 +59,24 @@ import Testing
 }
 
 @Suite struct BrightnessLevelsTests {
-    @Test func roomLightScalesExceptWhileSleeping() {
+    @Test func roomLightChangesInUseButNotNight() {
         let levels = BrightnessLevels.standard
         let ambient = KioskState(condition: .ambient, isInteracting: false, isNight: false)
-        #expect(levels.target(for: ambient, ambientLight: .dark, adaptToRoomLight: true) < levels.ambient)
-        #expect(levels.target(for: ambient, ambientLight: .bright, adaptToRoomLight: true) > levels.ambient)
-        #expect(levels.target(for: ambient, ambientLight: .dark, adaptToRoomLight: false) == levels.ambient)
+        let night = KioskState(condition: .night, isInteracting: false, isNight: true)
+        #expect(levels.target(for: ambient, roomLux: 2) < levels.target(for: ambient, roomLux: 500))
+        #expect(levels.target(for: night, roomLux: 2) == levels.target(for: night, roomLux: 500))
     }
 
     @Test func nightIsBrighterWhileSomeoneUsesTheScreen() {
         let levels = BrightnessLevels.standard
         let resting = KioskState(condition: .night, isInteracting: false, isNight: true)
         let using = KioskState(condition: .night, isInteracting: true, isNight: true)
-        #expect(levels.target(for: using, ambientLight: nil, adaptToRoomLight: true)
-                > levels.target(for: resting, ambientLight: nil, adaptToRoomLight: true))
+        #expect(levels.target(for: using, roomLux: nil) > levels.target(for: resting, roomLux: nil))
     }
 
     @Test func capLimitsTheTarget() {
         let active = KioskState(condition: .active, isInteracting: true, isNight: false)
-        #expect(BrightnessLevels.standard.target(for: active, ambientLight: .bright, adaptToRoomLight: true, cap: 0.3) == 0.3)
+        #expect(BrightnessLevels.standard.target(for: active, roomLux: 5_000, cap: 0.3) == 0.3)
     }
 }
 
