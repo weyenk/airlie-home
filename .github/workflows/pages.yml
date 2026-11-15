@@ -27,6 +27,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      # Pages lets browsers and its CDN keep each file for 10 minutes, so a new
+      # page could load the last deploy's stylesheet and script, which breaks
+      # the scroll sections. The commit in their links makes each deploy load its own.
+      - name: Version the stylesheet and script
+        run: |
+          sed -i -E "s/(href=\"styles\.css|src=\"main\.js)\"/\1?v=${GITHUB_SHA::8}\"/" site/index.html
+          grep -q "styles.css?v=" site/index.html
+          grep -q "main.js?v=" site/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
