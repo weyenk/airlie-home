@@ -14,7 +14,7 @@ cwebp -quiet -q 80 -resize 2200 0 "$shots/face-photos.png" -o "$out/face-photos.
 
 for name in \
     face-modular face-weather face-flow face-home face-cameras face-critters face-fade face-modular-widgets \
-    weather-far weather-near face-night home-night home-screen people gate \
+    weather-far weather-near face-night home-night home-light home-dark home-screen people gate \
     assistant-answer home-app now-playing cooking doorbell control-center; do
   cwebp -quiet -q 78 -resize 1600 0 "$shots/$name.png" -o "$out/$name.webp"
 done

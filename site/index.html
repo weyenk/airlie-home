@@ -163,17 +163,27 @@
       </div>
     </section>
 
-    <!-- Day and night: the sky follows the scroll -->
-    <section class="scrolly sky" data-scrolly="sky" aria-labelledby="sky-title">
+    <!-- Day and night: the Home Screen turns dark at sunset as you scroll -->
+    <section class="scrolly sky" id="appearance" data-scrolly="sky" aria-labelledby="sky-title">
       <div class="stage">
-        <div class="sky-scene" aria-hidden="true">
-          <div class="sky-arc"><span class="sky-sun"></span><span class="sky-moon"></span></div>
-          <div class="sky-stars"></div>
+        <div class="stage-copy sky-copy">
+          <p class="eyebrow">Automatic appearance</p>
+          <h2 class="section-title" id="sky-title"><span class="nowrap">Light by day.</span> <span class="nowrap">Dark by night.</span></h2>
+          <p class="sky-lead">HomePad turns light at sunrise and dark at sunset. It sets the brightness from the room's light, and one move of the slider teaches it how bright you like it.</p>
         </div>
-        <div class="sky-copy">
-          <h2 class="section-title" id="sky-title">Light by day.<br>Dark by night.</h2>
-          <p class="lead">With Automatic appearance, HomePad turns light at sunrise and dark at sunset, right on time. It sets the brightness from the room's light, and one move of the brightness slider teaches it how bright you like it.</p>
+        <div class="ipad ipad-stage sky-ipad">
+          <div class="ipad-screen">
+            <img class="sky-day" src="images/home-light.webp" alt="The Home Screen in light appearance in the morning: Good Morning, Alex" width="1600" height="1200" loading="lazy">
+            <img class="sky-night" src="images/home-dark.webp" alt="The same Home Screen in dark appearance in the evening: Good Evening, Alex" width="1600" height="1200" loading="lazy">
+            <span class="sky-edge" aria-hidden="true"></span>
+          </div>
         </div>
+        <p class="sky-readout" aria-hidden="true">
+          <svg class="sky-icon sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.8v3M12 19.2v3M1.8 12h3M19.2 12h3M4.8 4.8l2.1 2.1M17.1 17.1l2.1 2.1M4.8 19.2l2.1-2.1M17.1 6.9l2.1-2.1"/></svg>
+          <svg class="sky-icon moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+          <span class="sky-time">9:41 AM</span>
+          <span class="sky-mode">Light</span>
+        </p>
       </div>
     </section>
 

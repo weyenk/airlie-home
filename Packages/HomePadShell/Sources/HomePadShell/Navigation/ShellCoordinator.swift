@@ -218,6 +218,7 @@ final class ShellCoordinator {
             if options.recognized { household.recognize(member.id) } else { household.select(member.id) }
         }
         kiosk.pinnedCondition = options.condition
+        if let appearance = options.appearance { services.settings[ShellSettings.appearance] = appearance }
         kiosk.pinnedProximity = options.proximity
         if options.pinsNavigation { kiosk.returnsToAmbient = false }
         if options.simulateUnplugged {

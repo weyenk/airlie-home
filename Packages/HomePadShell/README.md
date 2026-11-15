@@ -210,6 +210,7 @@ All of these keep working for other modules' screenshots. Any navigation argumen
 | `-HomePadSettingsPane <paneID>` | Settings on a pane |
 | `-HomePadShowOnboarding YES`, `-HomePadOnboardingStep 0-5` | onboarding |
 | `-HomePadCondition active\|ambient\|dimmed\|night\|sleeping` | pin the display condition |
+| `-HomePadAppearance automatic\|light\|dark` | set the Appearance setting |
 | `-HomePadMember <name>`, `-HomePadRecognized YES` | pick or recognize a member |
 | `-HomePadSimulateUnplugged YES` | the not-charging warning |
 | `-HomePadDemoContent YES` | placeholder apps, widgets, tiles, three people and a song, filling only IDs no module registered |

@@ -61,6 +61,8 @@ const distance = document.querySelector('[data-scrolly="distance"]');
 const distanceValue = distance ? distance.querySelector(".distance-value") : null;
 
 const sky = document.querySelector('[data-scrolly="sky"]');
+const skyTime = sky ? sky.querySelector(".sky-time") : null;
+const skyMode = sky ? sky.querySelector(".sky-mode") : null;
 
 function updateFaces() {
   if (!faces) return;
@@ -88,20 +90,18 @@ function updateDistance() {
 function updateSky() {
   if (!sky) return;
   const p = progress(sky);
-  // The sun sets on the right over the first half, and the moon rises on the
-  // left over the second. Both keep to the sides, clear of the words.
-  const sun = clamp(p / 0.55);
-  const moon = clamp((p - 0.45) / 0.55);
-  const at = (angle) => ({ x: 50 + 44 * Math.cos(angle), y: 100 - 62 * Math.sin(angle) });
-  const sunAt = at(Math.PI * 0.25 * (1 - sun) - 0.15 * sun);
-  const moonAt = at(Math.PI * (1 + 0.05 * (1 - moon)) - Math.PI * 0.25 * moon);
-  const night = smooth(clamp((p - 0.3) / 0.4));
-  sky.style.setProperty("--sun-x", `${sunAt.x}%`);
-  sky.style.setProperty("--sun-y", `${sunAt.y}%`);
-  sky.style.setProperty("--moon-x", `${moonAt.x}%`);
-  sky.style.setProperty("--moon-y", `${moonAt.y}%`);
-  sky.style.setProperty("--night", night.toFixed(3));
-  sky.classList.toggle("is-night", night > 0.5);
+  // Hold the morning, wipe to night over the middle, then hold the night.
+  const dusk = smooth(clamp((p - 0.2) / 0.6));
+  const isNight = dusk > 0.5;
+  sky.style.setProperty("--dusk", dusk.toFixed(4));
+  sky.classList.toggle("is-night", isNight);
+  // The clock runs with the wipe, from 9:41 in the morning to 9:41 at night,
+  // the two moments in the screenshots.
+  const minutes = 9 * 60 + 41 + Math.round(dusk * 12 * 60);
+  const hour = Math.floor(minutes / 60);
+  const minute = String(minutes % 60).padStart(2, "0");
+  skyTime.textContent = `${((hour + 11) % 12) + 1}:${minute} ${hour < 12 ? "AM" : "PM"}`;
+  skyMode.textContent = isNight ? "Dark" : "Light";
 }
 
 function updateHero() {

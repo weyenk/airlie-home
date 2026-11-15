@@ -26,6 +26,7 @@ import HomePadCore
 /// | `-HomePadSettingsPane <paneID>` | Settings, opened on a pane |
 /// | `-HomePadShowOnboarding YES` | the first-launch onboarding |
 /// | `-HomePadCondition active\|ambient\|dimmed\|night\|sleeping` | pin the display condition |
+/// | `-HomePadAppearance automatic\|light\|dark` | set the Appearance setting |
 /// | `-HomePadMember <name>` | select a household member by name |
 /// | `-HomePadRecognized YES` | treat that member as recognized |
 /// | `-HomePadSimulateUnplugged YES` | pretend the iPad is on battery |
@@ -52,6 +53,7 @@ struct LaunchOptions {
     var settingsPane: String?
     var showOnboarding = false
     var condition: DisplayCondition?
+    var appearance: AppearanceChoice?
     var memberName: String?
     var recognized = false
     var simulateUnplugged = false
@@ -91,6 +93,7 @@ struct LaunchOptions {
         options.settingsPane = defaults.string(forKey: "HomePadSettingsPane")
         options.showOnboarding = defaults.bool(forKey: "HomePadShowOnboarding")
         options.condition = defaults.string(forKey: "HomePadCondition").flatMap(DisplayCondition.init(rawValue:))
+        options.appearance = defaults.string(forKey: "HomePadAppearance").flatMap(AppearanceChoice.init(rawValue:))
         options.memberName = defaults.string(forKey: "HomePadMember")
         options.recognized = defaults.bool(forKey: "HomePadRecognized")
         options.simulateUnplugged = defaults.bool(forKey: "HomePadSimulateUnplugged")
