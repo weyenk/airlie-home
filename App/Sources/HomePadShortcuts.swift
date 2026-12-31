@@ -11,7 +11,7 @@ struct HomePadShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: AskHomePadIntent(),
             phrases: ["Ask \(.applicationName)", "Ask \(.applicationName) a question"],
-            shortTitle: "Ask HomePad", systemImageName: "sparkles"
+            shortTitle: "Ask Airlie Home", systemImageName: "sparkles"
         )
         AppShortcut(
             intent: AnnounceIntent(),

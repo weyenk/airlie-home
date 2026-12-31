@@ -2,7 +2,7 @@ import HomePadUI
 import RoomPlan
 import SwiftUI
 
-/// RoomPlan's live scanning view inside HomePad chrome: a rounded viewport,
+/// RoomPlan's live scanning view inside Airlie Home chrome: a rounded viewport,
 /// big glass controls and one instruction at a time.
 struct RoomScanScreen: View {
     static let owner = "cameralab.floorplan"

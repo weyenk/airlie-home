@@ -8,8 +8,8 @@ enum ScannedItem: Equatable {
     case text(String)
 }
 
-/// VisionKit's `DataScannerViewController` (Live Text) in HomePad chrome:
-/// rounded corners, a "Scanning" badge, and HomePad overlays on top.
+/// VisionKit's `DataScannerViewController` (Live Text) in Airlie Home chrome:
+/// rounded corners, a "Scanning" badge, and Airlie Home overlays on top.
 /// Barcodes are reported as they appear. Text is reported when tapped. Like
 /// `CameraViewport`, it stays dark in Light, overlays included.
 struct LiveScannerView<Overlay: View>: View {

@@ -3,7 +3,7 @@ import HomePadCore
 import Network
 import Observation
 
-/// The local-network link between HomePads and their companion iPhones and Macs.
+/// The local-network link between Airlie Homes and their companion iPhones and Macs.
 ///
 /// - Discovery: Bonjour `_homepad._tcp` (NWListener advertises, NWBrowser finds).
 /// - Security: devices share a household key, set up once with a 6-digit code.
@@ -52,11 +52,11 @@ public final class PeerLink {
 
     /// Peers in our household.
     public var members: [PeerDevice] { peers.filter { $0.isMember(of: household) } }
-    /// HomePads in our household, the usual targets for intercom and sharing.
+    /// Airlie Homes in our household, the usual targets for intercom and sharing.
     public var homePads: [PeerDevice] { members.filter { $0.kind == .homePad } }
     /// Paired iPhones and Macs.
     public var companions: [PeerDevice] { members.filter { $0.kind.isCompanion } }
-    /// HomePads nearby that show a pairing code right now.
+    /// Airlie Homes nearby that show a pairing code right now.
     public var pairableHomePads: [PeerDevice] {
         peers.filter { $0.isAcceptingPairing && !$0.isMember(of: household) }
     }
@@ -139,7 +139,7 @@ public final class PeerLink {
         }
     }
 
-    /// Sends to one household member, or to every reachable HomePad when
+    /// Sends to one household member, or to every reachable Airlie Home when
     /// `peerID` is nil: the choice behind sharing, intercom and the companion
     /// remote. Returns the IDs that got it. One peer throws when it fails, a
     /// broadcast logs failures and returns fewer IDs.
@@ -238,7 +238,7 @@ public final class PeerLink {
 
     /// Whether a new session replaces an open one with the same device.
     ///
-    /// When both devices dial each other at once, as when a HomePad sends to a
+    /// When both devices dial each other at once, as when an Airlie Home sends to a
     /// phone that is connecting to it, each side sees two sessions, in either
     /// order. Both keep the one the device with the lower ID dialed, so they
     /// never each keep a different one and send into a connection the other

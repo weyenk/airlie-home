@@ -2,7 +2,7 @@ import HomePadCore
 import SwiftUI
 
 /// A floating Liquid Glass card for something that just happened: an
-/// intercom message, a shared photo, a sound HomePad heard, a speaker
+/// intercom message, a shared photo, a sound Airlie Home heard, a speaker
 /// suggestion. It has a tinted icon, a title, a detail line, optional
 /// content and trailing actions (`GlassIconButton`s or a `GlassCapsuleButton`).
 ///

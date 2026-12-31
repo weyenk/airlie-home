@@ -1,13 +1,13 @@
-# HomePad design system
+# Airlie Home design system
 
-HomePadUI is the one visual language every HomePad module shares. A person should never be able to tell where one module ends and another begins. This document says what the tokens and components are, when to use each, and what to avoid.
+HomePadUI is the one visual language every Airlie Home module shares. A person should never be able to tell where one module ends and another begins. This document says what the tokens and components are, when to use each, and what to avoid.
 
-The reference is Apple HomeView (October 2026): dark, glassy, big type you can read from across a room, generous spacing and calm motion. HomePad also runs in Light (see [Light and dark](#light-and-dark)). HomePad runs on 11-inch and 13-inch iPads, in landscape and portrait, so it scales the same language up.
+The reference is Apple HomeView (October 2026): dark, glassy, big type you can read from across a room, generous spacing and calm motion. Airlie Home also runs in Light (see [Light and dark](#light-and-dark)). Airlie Home runs on 11-inch and 13-inch iPads, in landscape and portrait, so it scales the same language up.
 
 ## Principles
 
 1. **Glanceable first.** The face and the Home Screen are read from three meters away. Use big numerals and short labels. Put detail behind proximity (`ProximityAdaptive`) or a tap.
-2. **Dark first, light too.** Dark is the default and the look HomePad was made in: black pages, dark wallpapers and content on Liquid Glass. Settings > Kiosk & Display > Appearance also offers Light and Automatic (light by day, dark at night), and every screen follows it. Night is always dark. See [Light and dark](#light-and-dark).
+2. **Dark first, light too.** Dark is the default and the look Airlie Home was made in: black pages, dark wallpapers and content on Liquid Glass. Settings > Kiosk & Display > Appearance also offers Light and Automatic (light by day, dark at night), and every screen follows it. Night is always dark. See [Light and dark](#light-and-dark).
 3. **One accent at a time.** Each household member picks one accent color from a fixed palette. Use semantic tints (`Theme.tint(for:)`) for accessory kinds. Never invent new colors.
 4. **Calm motion.** Things fade, settle and drift. Nothing bounces hard or snaps.
 5. **Night is red.** In a dark room the whole display goes red and dim. Every surface must survive that tint.
@@ -32,7 +32,7 @@ All tokens live on `Theme` and `Font`. Use them instead of literals.
 
 ### Corner radius (`Theme.Radius`)
 
-Like iPadOS 26, HomePad rounds things with a few radii, the same in every package. Each kind of element always takes its own step, a shape nested in another is concentric with it, and every corner is continuous (`style: .continuous`, Apple's squircle). Never type a number for a radius: pick the step for what the shape is.
+Like iPadOS 26, Airlie Home rounds things with a few radii, the same in every package. Each kind of element always takes its own step, a shape nested in another is concentric with it, and every corner is continuous (`style: .continuous`, Apple's squircle). Never type a number for a radius: pick the step for what the shape is.
 
 | Step | Token | Points | Where it is used |
 |---|---|---|---|
@@ -44,7 +44,7 @@ Like iPadOS 26, HomePad rounds things with a few radii, the same in every packag
 | Nested | `concentric(in:inset:)` | outer less inset, at least `thumbnail` | A shape in a container's corner with some other padding, such as a photo in a `GlassBanner` or an event in a week column |
 | App icon | `icon(_:)` | 26% of the edge | `AppIcon` and `SettingsIcon` |
 
-Sheets, alerts and popovers keep the system's corners. HomePad does not draw them.
+Sheets, alerts and popovers keep the system's corners. Airlie Home does not draw them.
 
 #### The concentric rule
 
@@ -62,7 +62,7 @@ The rule holds while the inset is under `Spacing.l`. At `Spacing.l` or more, out
 
 #### What keeps its own corners
 
-- Shapes that must match something outside HomePad: `icon(_:)` and the `AppIcon` mask, the zoom between an app's icon and its window (`AppZoomGeometry`), whose window corners match the iPad's display corners, and system sheets.
+- Shapes that must match something outside Airlie Home: `icon(_:)` and the `AppIcon` mask, the zoom between an app's icon and its window (`AppZoomGeometry`), whose window corners match the iPad's display corners, and system sheets.
 - Circles and capsules.
 - Drawings that are not interface (face backdrops and shapes, clock digits, critters, demo camera frames, demo photos) use their own numbers.
 
@@ -84,7 +84,7 @@ The rule holds while the inset is under `Spacing.l`. At `Spacing.l` or more, out
 
 ### Typography
 
-Use Dynamic Type styles so the Kiosk & Display text size setting and the iPad's own setting both apply. HomePad offers four curated sizes (Match iPad, Large, Extra Large, Huge).
+Use Dynamic Type styles so the Kiosk & Display text size setting and the iPad's own setting both apply. Airlie Home offers four curated sizes (Match iPad, Large, Extra Large, Huge).
 
 | Style | Definition | Use |
 |---|---|---|
@@ -115,7 +115,7 @@ Big display numerals (clock times, dates, temperatures on faces) use proportiona
 
 - **Liquid Glass** (`.glassEffect`) for anything floating: panels, pills, round controls, toolbars. `GlassPanel`, `GlassBanner`, `GlassIconButton`, `ToggleTile`, `RoundControlButton`, `RemoveBadge`, `PageDots`, `GlassPill`, `StatusBadge` and `StatusBanner` all use it.
 - `.buttonStyle(.glass)` for secondary buttons and `.buttonStyle(.glassProminent)` for the one primary action on a screen. `GlassCapsuleButton` and `glassButtonStyle(isProminent:tint:)` pick between them. A round icon button is always a `GlassIconButton`, and `isProminent` (the app's accent) or a `tint` makes it the primary action.
-- `\.appAccent` is the app's own color, the tint of its icon (Calendar red, World Clock indigo). The shell sets it from `AppDescriptor.tint` for every app it hosts, so apps need no call of their own. `.appAccent(_:)` overrides it for a surface that needs another color. Settings keeps HomePad's accent, since its icon is gray. Prominent buttons fill with it, so a header's primary action matches its app instead of a bright green that every app shares.
+- `\.appAccent` is the app's own color, the tint of its icon (Calendar red, World Clock indigo). The shell sets it from `AppDescriptor.tint` for every app it hosts, so apps need no call of their own. `.appAccent(_:)` overrides it for a surface that needs another color. Settings keeps Airlie Home's accent, since its icon is gray. Prominent buttons fill with it, so a header's primary action matches its app instead of a bright green that every app shares.
 - `GlassTile` (ultra thin material with a hairline border) for content tiles that fill a grid cell, such as widgets and accessory tiles.
 - Full-screen backdrops behind panels use `.ultraThinMaterial` with a 30% overlay of the page color (`Color.screenBackground`), so they are dark in Dark and light in Light. Control Center's stays dark in both.
 
@@ -145,7 +145,7 @@ Sources are grouped by concern under `Sources/HomePadUI/`: `Tokens`, `Chrome`, `
 
 | Component | What it is | Use it for | Notes |
 |---|---|---|---|
-| `AppScreen` | The header row and the content | Every full-screen app | Leave `onClose` nil inside HomePad. The shell supplies `\.closeApp`, and `AppScreen` shows the close button top right and tells the shell not to draw its own. Put actions in `accessory` and a view picker in `titleAccessory`, as described in [Headers](#headers). `onBack` adds a back button for a pushed screen |
+| `AppScreen` | The header row and the content | Every full-screen app | Leave `onClose` nil inside Airlie Home. The shell supplies `\.closeApp`, and `AppScreen` shows the close button top right and tells the shell not to draw its own. Put actions in `accessory` and a view picker in `titleAccessory`, as described in [Headers](#headers). `onBack` adds a back button for a pushed screen |
 | `AppHeader` | Back button, big title, title accessory, toolbar, close button | A screen pushed inside an app that lays out its own content (Camera Lab tools), a full-bleed screen with its title elsewhere (the recipe card), or an app with its own chrome (Settings, Now Playing) | `AppScreen` draws it for you. `onBack` adds the back button. An empty title draws only the buttons |
 | `DetailHeader` | Title and status on the leading side, toolbar and close button on the trailing side, optional detail centered under them | A full-screen detail inside an app: an accessory, a camera, cooking mode | Lays out like `AppHeader`. Closing returns to the app. It tells the shell it draws its own close button, so a detail never shows two |
 | `SheetScreen` | The sheet header above the sheet's content | Every sheet and modal form: a composer, an editor, a picker, a gallery | The first trailing closure is the toolbar with the one prominent action (Post, Add, Save), the second the content. With one closure there is no toolbar. The content reaches the sheet's edges, so a `List` or `Form` keeps its own insets, on the sheet's background like the header. In Light that background is `Color.groupedBackground`, so a form's white rows stand out. Closing dismisses the sheet unless `onClose` is set. See [Headers](#headers) |
@@ -250,7 +250,7 @@ Sources are grouped by concern under `Sources/HomePadUI/`: `Tokens`, `Chrome`, `
 |---|---|---|---|
 | `WidgetGallery` | The iPadOS widget gallery: every widget as a big live preview, then a page per widget to swipe through its sizes and Add Widget | Adding widgets anywhere: the Home Screen and a face's Widgets page | Present it page-sized (`.presentationSizing(.page)`). It has its own navigation and a sheet header on each page, with a back button on a widget's page. `tileSize` draws previews at the size the widget will have where it goes. `unavailableReason` keeps Add Widget off for a size with no room and says why |
 | `WidgetPreview` | A live widget drawn at its real size and scaled to fit a box, never larger | Previews of widgets outside the place they sit | Sets `\.isThumbnail` and turns off touches |
-| `EditWidgetSheet` | Edit Widget, as on iPadOS: the widget's own settings page (`WidgetDescriptor(…, settings:)`) beside a live preview with those settings, under the sheet header with only the close button | A placed widget's settings: a tap on it in Home Screen edit mode, Edit Widget under a face editor's preview | Present it page-sized. Wide (landscape) the preview takes the leading 40 percent, narrow it sits above. Changes apply as they are made. A settings page is a `List` or `Form`, with a `GlassSearchField` first when it is long, and it offers only what the person at the screen may see. `onBack` and `onClose` let Edit Stack push it as a page. While this HomePad shares its setup with another, Same on All HomePads sits under the preview (`SameOnAllHomePadsSwitch`): a `Color.groupedRow` row with the switch and a footnote. It changes only the settings binding, so every host gets it |
+| `EditWidgetSheet` | Edit Widget, as on iPadOS: the widget's own settings page (`WidgetDescriptor(…, settings:)`) beside a live preview with those settings, under the sheet header with only the close button | A placed widget's settings: a tap on it in Home Screen edit mode, Edit Widget under a face editor's preview | Present it page-sized. Wide (landscape) the preview takes the leading 40 percent, narrow it sits above. Changes apply as they are made. A settings page is a `List` or `Form`, with a `GlassSearchField` first when it is long, and it offers only what the person at the screen may see. `onBack` and `onClose` let Edit Stack push it as a page. While this Airlie Home shares its setup with another, Same on All Airlie Homes sits under the preview (`SameOnAllHomePadsSwitch`): a `Color.groupedRow` row with the switch and a footnote. It changes only the settings binding, so every host gets it |
 | `WidgetStackView`, `WidgetStackItem` | A widget stack, as an iPadOS Smart Stack: one widget at a time, a vertical swipe to flip, page dots beside it while it moves, and Smart Rotate | A `WidgetStack` on the Home Screen or a face | See [Smart Stacks](#smart-stacks). Draw it unclipped, since it rounds itself and draws its dots outside its frame. `isInteractive: false` in edit modes and previews holds it still |
 | `EditStackSheet` | Edit Stack, as on iPadOS: the stack's widgets with previews, to drag into order, remove or open in Edit Widget, the Smart Rotate switch, and the widgets that can join | A tap on a stack in Home Screen edit mode, Edit Stack under a face editor's preview | Present it page-sized. Changes apply as they are made. The place holding the stack turns it back into a widget when one is left, and the sheet closes |
 | `SmartStackOffer` | The Smart Stack in `WidgetGallery`, first, as on iPadOS | Both galleries | Its widgets for each size come from `WidgetStack.suggested`. A size with fewer than two is not offered. Its preview is the first widget with the stack's dots |
@@ -270,9 +270,9 @@ A widget stack holds up to ten widgets of one size in one place on the Home Scre
 - **Flipping.** A vertical swipe flips to the next or the one before, with paging, and small page dots show beside the trailing edge while it moves and a moment after. It is a vertical paging scroll view, as the pages are horizontal ones (see [Gestures](#gestures)). A tap acts on the widget on top: its own buttons, or its app, which zooms out of the stack. The Home Screen's label under a stack names the widget on top.
 - **Making one.** On the Home Screen, hold a widget over another of its size in edit mode: the others hold still while it is over that widget, after a moment it grows a little, and letting go stacks them with the dropped widget on top. Passing over moves things aside as before. Both widget galleries offer a Smart Stack first, prefilled for its size (`WidgetStack.suggested`). A tap on a stack in edit mode, or Edit Stack under a face editor's preview, opens Edit Stack (`EditStackSheet`).
 - **Smart Rotate.** A widget says how relevant it is with `WidgetDescriptor(…, relevance:)`, a hook that returns a `WidgetRelevance` (a score and an optional time it holds until) from a `WidgetRelevanceContext` (the time, its settings and the services). The stack calls it inside a view, so a hook that reads `@Observable` models is asked again when they change, and again at the time an answer gives. Use the steps, so modules compare fairly: `.needsLook` (1, a doorbell ring, an open door, a weather alert), `.timely` (0.75, a timer running, an event within half an hour or under way, rain on the way), `.ongoing` (0.5, music playing), and `.notYet(until:)` for nothing now but something later.
-- **The rules.** The stack rests on the person's widget: the one they last flipped to, or its first. It turns to the most relevant widget when that is more relevant than theirs, and back once it passes. A relevance with a time stays until then even when its hook stops saying it, such as the camera after the doorbell's banner closed. A flip by hand holds for `WidgetStackRotation.manualHold` (10 minutes) before Smart Rotate turns the stack again. Each stack can turn Smart Rotate off in Edit Stack. What a stack remembers lives in `AppServices.widgetStacks` while HomePad runs, so the same stack drawn twice shows the same widget, and after a restart a stack rests on its first widget.
+- **The rules.** The stack rests on the person's widget: the one they last flipped to, or its first. It turns to the most relevant widget when that is more relevant than theirs, and back once it passes. A relevance with a time stays until then even when its hook stops saying it, such as the camera after the doorbell's banner closed. A flip by hand holds for `WidgetStackRotation.manualHold` (10 minutes) before Smart Rotate turns the stack again. Each stack can turn Smart Rotate off in Edit Stack. What a stack remembers lives in `AppServices.widgetStacks` while Airlie Home runs, so the same stack drawn twice shows the same widget, and after a restart a stack rests on its first widget.
 - **Who sees what.** Personal widgets in a stack follow the widget rules: left out for guests, drawn locked for a member picked by hand, and never turned to while locked. A stack with nothing to show is left out like a hidden widget.
-- **Saving.** A stack saves as a widget of its first widget's ID with its widgets beside it, so a HomePad from before stacks shows that widget. A stack with one widget left becomes that widget, keeping its settings.
+- **Saving.** A stack saves as a widget of its first widget's ID with its widgets beside it, so an Airlie Home from before stacks shows that widget. A stack with one widget left becomes that widget, keeping its settings.
 
 ### System views
 
@@ -296,7 +296,7 @@ A widget stack holds up to ten widgets of one size in one place on the Home Scre
 - `\.faceNowPlayingRoom`: the part of `faceInsets.top` the timer and Now Playing pills take while the face shows one, otherwise zero. A face's widgets keep their cells whether or not music plays, so the widget grid is laid out from the insets without it.
 - `\.closeApp`: closes the current app (go Home). Nil outside apps.
 - `\.homeBar`: the home bar's tap and swipe (`HomeBarActions`), for `coverHomeBar()`. Nil outside apps.
-- `\.appAccent`: the app's own color, set by the shell from the app's icon tint. Prominent buttons fill with it. HomePad's accent color outside apps.
+- `\.appAccent`: the app's own color, set by the shell from the app's icon tint. Prominent buttons fill with it. Airlie Home's accent color outside apps.
 
 ## Night mode
 
@@ -324,7 +324,7 @@ A control inside a glass widget that has nothing lit to show (an accessory that 
 - **The fill is Apple's kind of fill.** It is white or black at an opacity (`ControlFill`), like `systemFill`: a translucent gray that darkens a light surface and lightens a dark one. iOS draws a control on a white surface in Light that way, and Control Center draws its modules lighter than its dark glass. Being translucent, it keeps the glass and its blur showing through the row.
 - **It follows the tile's surface, not a list.** `glassBackdrop(_:)` passes the backdrop's tone along with its scheme (`\.glassBackdropTone`). `GlassTile` works out what its own surface looks like over it (`GlassSurface`, from the look of the glass and whether the backdrop is already blurred) and hands that to its content (`\.tileSurfaceTone`). Outside a tile (Control Center, a popover, a detail page) the control takes glass over the page color.
 - **The rule.** A surface darker than `BackdropTone.midpoint` gets a lighter fill and a brighter one a darker fill. The opacity is the faintest that reaches `ControlFill.minimumContrast` (1.4 to 1 in WCAG terms) against the surface, and never under `ControlFill.faintest`, the white at 12 percent that dark glass always had. So dark glass keeps its rows, light glass gets gray rows at about 15 percent black, and dark glass over a bright face in Dark gets darker rows, which also give its white text more contrast. At night glass is taken as dark over black, so the red rows do not change.
-- **Why 1.4.** It is what the rows on dark glass already reached (1.42 to 1.47 measured), so Light reads like Dark. Apple's `systemFill` on white is about 1.28, and HomePad is read from a few steps away. The rows on light glass were at 1.0 to 1.08.
+- **Why 1.4.** It is what the rows on dark glass already reached (1.42 to 1.47 measured), so Light reads like Dark. Apple's `systemFill` on white is about 1.28, and Airlie Home is read from a few steps away. The rows on light glass were at 1.0 to 1.08.
 - **Why not the alternatives.** White rows on a toned down surface would gray every light widget, including those with no controls, and need nearly opaque white rows that hide the blur. A hairline edge is too thin to read from across the room, and Liquid Glass already draws a rim of its own.
 - **The glass model.** `GlassSurface` was measured from `GlassTile` in the iPadOS 27 simulator over flat face backgrounds and wallpapers, and agrees with a device screenshot over a photo: light glass pulls its backdrop about 65 percent of the way to white (60 percent on a blurred backdrop), and dark glass about 61 percent of the way to a gray of sRGB 0.27 (35 percent on a blurred backdrop). Measure again if `GlassTile`'s layers change.
 - The level fill (`levelFill`) draws over the control's fill, and its text stays black over the color and `.primary` past it.
@@ -342,7 +342,7 @@ The change is one continuous move on `Theme.Motion.proximity`: the big fact glan
 
 ## Walk-up sizes
 
-HomePad hangs on a wall or stands on a counter. People use it standing at arm's length, 50 to 70 cm away, often in passing, and read it from a few steps back. An iPad in the hand is about 35 cm away, so anything sized for the hand reads about half as large here. These are the floors at the default text size (Match iPad, where Body is 17 points). The larger curated text sizes scale them up.
+Airlie Home hangs on a wall or stands on a counter. People use it standing at arm's length, 50 to 70 cm away, often in passing, and read it from a few steps back. An iPad in the hand is about 35 cm away, so anything sized for the hand reads about half as large here. These are the floors at the default text size (Match iPad, where Body is 17 points). The larger curated text sizes scale them up.
 
 Where the numbers come from:
 
@@ -402,7 +402,7 @@ Shoot every change on the 11-inch in landscape (1210 by 834) and at the Extra La
 
 ## Gestures
 
-HomePad keeps its gestures few, and each means the same everywhere. A new one needs Kyle's go-ahead.
+Airlie Home keeps its gestures few, and each means the same everywhere. A new one needs Kyle's go-ahead.
 
 | Gesture | Where | Does |
 |---|---|---|

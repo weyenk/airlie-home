@@ -4,8 +4,8 @@ import UIKit
 
 /// Photo sync, the Personal module's background task.
 ///
-/// HomePad cannot make iCloud Photos download anything. iOS's own photo
-/// service does that on its own schedule. What HomePad can do is notice the
+/// Airlie Home cannot make iCloud Photos download anything. iOS's own photo
+/// service does that on its own schedule. What Airlie Home can do is notice the
 /// moment new photos land in the library, read the albums again and prepare
 /// the pictures Photos opens on, so it shows them at once instead of reading
 /// everything while someone waits.
@@ -18,7 +18,7 @@ extension PhotoLibraryService {
     }
 
     /// Reads the albums and starts watching the library at launch, on the
-    /// iPad that shows HomePad, instead of the first time Photos opens.
+    /// iPad that shows Airlie Home, instead of the first time Photos opens.
     func startSyncing() {
         authorization = PHPhotoLibrary.authorizationStatus(for: .readWrite)
         guard !isUsingDemoData, canShowPhotos, !householdSources.isEmpty else { return }
@@ -33,7 +33,7 @@ extension PhotoLibraryService {
         if isUsingDemoData { return .skipped("Demo photos stand in for this iPad's library.") }
         authorization = PHPhotoLibrary.authorizationStatus(for: .readWrite)
         guard canShowPhotos else {
-            return .skipped(isDenied ? "Photos access is off for HomePad." : "Photos access has not been allowed yet.")
+            return .skipped(isDenied ? "Photos access is off for Airlie Home." : "Photos access has not been allowed yet.")
         }
         guard !householdSources.isEmpty else { return .skipped("Nobody is set up in People yet, so nobody may see photos.") }
         await reloadAndWait(priority: BackgroundWork.priority)
@@ -76,7 +76,7 @@ extension PhotoLibraryService {
         return assets.count
     }
 
-    /// The screen HomePad shows on, nil while it has none (a background launch).
+    /// The screen Airlie Home shows on, nil while it has none (a background launch).
     private static var screenSize: CGSize? {
         UIApplication.shared.connectedScenes.compactMap { ($0 as? UIWindowScene)?.screen.bounds.size }.first
     }

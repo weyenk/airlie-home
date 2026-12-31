@@ -2,12 +2,12 @@ import Foundation
 import HomePadCore
 import Observation
 
-/// HomePad's timer service. Replaces Core's in-memory one.
+/// Airlie Home's timer service. Replaces Core's in-memory one.
 ///
 /// - Timers persist across launches (end dates are stored, so time keeps running).
 /// - Several named timers run at once, each can pause, resume and take +1 minute.
 /// - A finished timer posts `.timerFinished`, and the overlay rings in the app.
-/// - AlarmKit rings for it when HomePad is in the background.
+/// - AlarmKit rings for it when Airlie Home is in the background.
 /// - A Live Activity and the Home Screen widget mirror running timers.
 @MainActor
 @Observable
@@ -15,7 +15,7 @@ public final class KitchenTimerService: TimerService {
     /// Every timer, in the order they were started.
     public private(set) var timers: [HomeTimer]
 
-    /// Timers that ended longer ago than this while HomePad was closed are dropped
+    /// Timers that ended longer ago than this while Airlie Home was closed are dropped
     /// at launch instead of ringing.
     static let staleAfter: TimeInterval = 60 * 60
 

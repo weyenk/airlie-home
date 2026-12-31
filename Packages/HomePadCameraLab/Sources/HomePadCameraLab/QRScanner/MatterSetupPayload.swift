@@ -1,7 +1,7 @@
 import Foundation
 
 /// A decoded Matter onboarding QR code (`MT:...`), shown so the setup code can
-/// be read out or typed into the Home app. HomePad does not pair it.
+/// be read out or typed into the Home app. Airlie Home does not pair it.
 struct MatterSetupPayload: Equatable {
     var version: Int
     var vendorID: Int

@@ -2,7 +2,7 @@ import Foundation
 @preconcurrency import HomeKit
 import HomePadCore
 
-/// Maps HomeKit services to HomePad kinds, capabilities and state.
+/// Maps HomeKit services to Airlie Home kinds, capabilities and state.
 /// Pure, so it is tested with plain dictionaries instead of real accessories.
 enum HomeKitServiceMapper {
     static func kind(forServiceType type: String) -> AccessoryKind? {

@@ -2,7 +2,7 @@ import HomePadCore
 import HomePadUI
 import SwiftUI
 
-/// On a HomePad: "Let Kyle's iPhone unlock Kyle's apps?" when a phone or Mac
+/// On an Airlie Home: "Let Kyle's iPhone unlock Kyle's apps?" when a phone or Mac
 /// asks to approve for a member. Allow needs that member recognized here, or
 /// the iPad owner's Face ID or passcode. It goes away on its own after two
 /// minutes, and the phone is told.

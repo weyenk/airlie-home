@@ -1,7 +1,7 @@
 import Foundation
 
 /// A `homepad://` URL, parsed. Shortcuts, widgets, Handoff, NFC tags and other
-/// apps use these to drive a HomePad.
+/// apps use these to drive an Airlie Home.
 ///
 ///     homepad://app/<id>                  open an app ("timers", "intercom", "board")
 ///     homepad://face/<id>                 show a face

@@ -3,7 +3,7 @@ import Foundation
 import HomePadCore
 import Observation
 
-/// On a HomePad: a phone or Mac allowed to approve unlocks for one member.
+/// On an Airlie Home: a phone or Mac allowed to approve unlocks for one member.
 struct LinkedDevice: Codable, Equatable, Identifiable, Sendable {
     /// The device's peer link ID.
     var id: String
@@ -15,7 +15,7 @@ struct LinkedDevice: Codable, Equatable, Identifiable, Sendable {
     /// The `RemoteProtocol` version it spoke when it linked.
     var remoteVersion: Int
     var linkedAt: Date
-    /// The IDs this HomePad knew the member by before it joined a household's
+    /// The IDs this Airlie Home knew the member by before it joined a household's
     /// setup, oldest first. The device carries over what it keeps for them.
     var formerMemberIDs: [UUID]? = nil
 
@@ -30,7 +30,7 @@ struct LinkedDevice: Codable, Equatable, Identifiable, Sendable {
     var canApprove: Bool { remoteVersion >= RemoteProtocol.personalDevices }
 }
 
-/// On a HomePad: the linked devices, kept in this HomePad's settings. Public
+/// On an Airlie Home: the linked devices, kept in this Airlie Home's settings. Public
 /// keys only, no secrets. Each device approves for one member at most.
 @MainActor
 @Observable

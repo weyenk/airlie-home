@@ -11,10 +11,10 @@ enum ConnectTools {
     private static func announce(_ runtime: ConnectRuntime) -> AssistantTool {
         AssistantTool(
             name: "intercom_announce",
-            description: "Speak a short announcement on other HomePads in the house, for example \"Dinner is ready\". Optionally only in one room.",
+            description: "Speak a short announcement on other Airlie Homes in the house, for example \"Dinner is ready\". Optionally only in one room.",
             parameters: Schema.object([
                 "text": Schema.string("What to announce."),
-                "room": Schema.string("Room of the HomePad to announce on, for example Kitchen. Omit for every room."),
+                "room": Schema.string("Room of the Airlie Home to announce on, for example Kitchen. Omit for every room."),
             ], required: ["text"])
         ) { [weak runtime] arguments in
             guard let runtime, let text = arguments["text"]?.stringValue else { return "Nothing to announce." }
@@ -50,7 +50,7 @@ enum ConnectTools {
         AssistantTool(
             name: "run_shortcut",
             description: "Run one of the household's saved Apple Shortcuts by name.",
-            parameters: Schema.object(["name": Schema.string("The shortcut name exactly as saved in HomePad's Shortcuts app.")], required: ["name"])
+            parameters: Schema.object(["name": Schema.string("The shortcut name exactly as saved in Airlie Home's Shortcuts app.")], required: ["name"])
         ) { [weak runtime] arguments in
             guard let runtime, let name = arguments["name"]?.stringValue else { return "Which shortcut?" }
             return await runtime.shortcuts.run(name) ? "Running \(name)." : (runtime.shortcuts.lastError ?? "Could not run \(name).")

@@ -8,16 +8,16 @@ import Observation
 ///
 /// Why `ApplicationMusicPlayer` and not `SystemMusicPlayer`:
 /// - It runs its own audio session and its own long-form AirPlay route, apart
-///   from HomePad's. It plays to the HomePods picked in AirPlay, several at once,
-///   while HomePad keeps the microphone on, so HomePad claims no session for it
+///   from Airlie Home's. It plays to the HomePods picked in AirPlay, several at once,
+///   while Airlie Home keeps the microphone on, so Airlie Home claims no session for it
 ///   (`AudioMediaService.prepareToPlay`). `MusicAirPlayVolume` sets the volume
 ///   of those speakers.
-/// - HomePad's queue never disturbs the Music app's own queue on this iPad.
-/// - HomePad gets full queue control (insert, reorder, transitions on iOS 18+).
-/// The trade-offs: playback stops if HomePad is terminated, the Music app does
-/// not show HomePad's queue, and some library-only content behaves like it does
+/// - Airlie Home's queue never disturbs the Music app's own queue on this iPad.
+/// - Airlie Home gets full queue control (insert, reorder, transitions on iOS 18+).
+/// The trade-offs: playback stops if Airlie Home is terminated, the Music app does
+/// not show Airlie Home's queue, and some library-only content behaves like it does
 /// in third-party apps rather than in the Music app. `SystemMusicPlayer` would
-/// instead drive the Music app's player, which survives HomePad quitting but
+/// instead drive the Music app's player, which survives Airlie Home quitting but
 /// takes over the Music app's queue.
 ///
 /// Covers live in `AppleMusicPlayer+Covers.swift`. The saved place and the

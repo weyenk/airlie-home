@@ -72,7 +72,7 @@ targets:
     info:
       path: App/Info.plist
       properties:
-        CFBundleDisplayName: HomePad
+        CFBundleDisplayName: Airlie Home
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         ITSAppUsesNonExemptEncryption: false
@@ -178,7 +178,7 @@ targets:
     info:
       path: Extensions/HomePadWidgets/Info.plist
       properties:
-        CFBundleDisplayName: HomePad Widgets
+        CFBundleDisplayName: Airlie Home Widgets
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         NSExtension:
@@ -206,7 +206,7 @@ targets:
     info:
       path: Extensions/HomePadShare/Info.plist
       properties:
-        CFBundleDisplayName: Send to HomePad
+        CFBundleDisplayName: Send to Airlie Home
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         NSExtension:
@@ -238,7 +238,7 @@ targets:
     info:
       path: Watch/Info.plist
       properties:
-        CFBundleDisplayName: HomePad
+        CFBundleDisplayName: Airlie Home
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         WKApplication: true

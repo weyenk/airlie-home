@@ -2,7 +2,7 @@ import SwiftUI
 
 /// A round analog clock for any time zone, light by day and dark by night
 /// like Apple's World Clock. It uses the same `ClockHands` and `DialTicks`
-/// as the analog faces, so every clock in HomePad matches.
+/// as the analog faces, so every clock in Airlie Home matches.
 ///
 ///     AnalogClock(date: now, timeZone: tokyo, isDaytime: false)
 ///     AnalogClock(date: now, dial: .numerals, colors: .init(face: .black, ink: .red, accent: .red))

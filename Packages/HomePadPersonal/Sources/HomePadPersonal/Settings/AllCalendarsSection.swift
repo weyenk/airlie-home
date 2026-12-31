@@ -3,7 +3,7 @@ import HomePadUI
 import SwiftUI
 
 /// Every calendar on this iPad: its account, who it belongs to and whether it
-/// shows right now, so a calendar missing from HomePad can be found and fixed here.
+/// shows right now, so a calendar missing from Airlie Home can be found and fixed here.
 struct AllCalendarsSection: View {
     @Environment(HouseholdCalendarService.self) private var calendar
 
@@ -12,7 +12,7 @@ struct AllCalendarsSection: View {
             let sources = calendar.allEventCalendars
             Section {
                 if sources.isEmpty {
-                    Text("iPadOS shares no calendars with HomePad. Add an account or a subscribed calendar in the Settings app, under Apps, Calendar, Calendar Accounts.")
+                    Text("iPadOS shares no calendars with Airlie Home. Add an account or a subscribed calendar in the Settings app, under Apps, Calendar, Calendar Accounts.")
                         .foregroundStyle(.secondary)
                 }
                 ForEach(sources) { source in
@@ -24,7 +24,7 @@ struct AllCalendarsSection: View {
                 if calendar.isUsingDemoData {
                     Text("Show Demo Data is on, so demo calendars stand in for this iPad's own. Turn it off below to see the real ones.")
                 } else {
-                    Text("Every calendar iPadOS shares with HomePad, with its account. A calendar missing from this list is not on this iPad yet. Automatic shares holiday and Family calendars and treats the rest as Calendars Nobody Chose, so calendars added later show up without any setup.")
+                    Text("Every calendar iPadOS shares with Airlie Home, with its account. A calendar missing from this list is not on this iPad yet. Automatic shares holiday and Family calendars and treats the rest as Calendars Nobody Chose, so calendars added later show up without any setup.")
                 }
             }
         }

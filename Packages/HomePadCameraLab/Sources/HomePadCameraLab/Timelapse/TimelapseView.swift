@@ -77,7 +77,7 @@ struct TimelapseView: View {
             GlassTile {
                 EmptyStateView(
                     "Watch Something Change",
-                    message: "Point the back camera at a plant, the pantry or a window, pick an interval, and start. HomePad saves a frame each time.",
+                    message: "Point the back camera at a plant, the pantry or a window, pick an interval, and start. Airlie Home saves a frame each time.",
                     systemImage: "timelapse"
                 )
             }

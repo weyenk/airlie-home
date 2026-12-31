@@ -9,7 +9,7 @@ enum PhotoAlbumLibrary {
 
         var errorDescription: String? {
             switch self {
-            case .accessDenied: "Allow HomePad to add to Photos in Settings to save timelapse frames."
+            case .accessDenied: "Allow Airlie Home to add to Photos in Settings to save timelapse frames."
             case .albumUnavailable: "Could not create the timelapse album in Photos."
             }
         }

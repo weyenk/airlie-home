@@ -17,7 +17,7 @@ final class ClipRecorder {
 
         var errorDescription: String? {
             switch self {
-            case .permissionDenied: "HomePad needs microphone access for intercom. Turn it on in Settings."
+            case .permissionDenied: "Airlie Home needs microphone access for intercom. Turn it on in Settings."
             case .microphoneUnavailable(let reason): reason
             }
         }

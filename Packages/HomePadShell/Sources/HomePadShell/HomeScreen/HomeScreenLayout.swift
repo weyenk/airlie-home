@@ -261,7 +261,7 @@ extension HomeScreenLayout {
     func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(pages, forKey: .pages)
-        // Sorted, so one layout always encodes the same and HomePads sharing it see no change where there is none.
+        // Sorted, so one layout always encodes the same and Airlie Homes sharing it see no change where there is none.
         try container.encode(knownAppIDs.sorted(), forKey: .knownAppIDs)
         // Null rather than left out, so a removed mini widget does not come back as the default.
         if let miniWidget {

@@ -4,12 +4,12 @@ import Observation
 
 /// Speaks answer sentences one after another as they stream in, and can be
 /// stopped at once. The Apple voice has its own system audio session. The
-/// Natural and cloud voices play through HomePad's, so they claim `.playback`.
+/// Natural and cloud voices play through Airlie Home's, so they claim `.playback`.
 @MainActor
 @Observable
 final class SpeechController {
     private(set) var isSpeaking = false
-    /// The sentence being spoken, used to ignore HomePad's own voice when listening for "stop".
+    /// The sentence being spoken, used to ignore Airlie Home's own voice when listening for "stop".
     private(set) var currentSentence = ""
 
     @ObservationIgnored private var queue: [String] = []
@@ -131,7 +131,7 @@ final class SpeechController {
                 audioSession.claim(.playback, owner: Self.owner)
                 claimed = true
             }
-            AssistantTrace.trace.log("speaking with \(output === system ? "the Apple voice" : "HomePad's audio"): \"\(sentence)\"")
+            AssistantTrace.trace.log("speaking with \(output === system ? "the Apple voice" : "Airlie Home's audio"): \"\(sentence)\"")
             active = output
             do {
                 try await output.speak(sentence)

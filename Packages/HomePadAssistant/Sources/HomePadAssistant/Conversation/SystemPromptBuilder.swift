@@ -20,7 +20,7 @@ struct PromptContext: Sendable {
     var compact: Bool
     /// What is on screen (`ScreenContextReader`), so "this" and "these" mean something.
     var screen: String?
-    /// The answer shows in HomePad's big type, which bolds the key facts, as on HomeView.
+    /// The answer shows in Airlie Home's big type, which bolds the key facts, as on HomeView.
     var marksKeyFacts: Bool
 
     init(
@@ -54,7 +54,7 @@ enum SystemPromptBuilder {
     static func build(_ context: PromptContext) -> String {
         var sections: [String] = [
             """
-            You are HomePad, the voice assistant on a smart home display in someone's home. \
+            You are Airlie Home, the voice assistant on a smart home display in someone's home. \
             \(style(marksKeyFacts: context.marksKeyFacts)) \(context.personality.instruction)
             """,
             """
@@ -83,7 +83,7 @@ enum SystemPromptBuilder {
     }
 
     /// Plain sentences, with the few facts that answer the question in bold when
-    /// the answer shows in HomePad's own big type. Speech drops the marks.
+    /// the answer shows in Airlie Home's own big type. Speech drops the marks.
     private static func style(marksKeyFacts: Bool) -> String {
         guard marksKeyFacts else {
             return "Answers are read aloud and shown in large type, so use plain sentences without markdown, lists or emoji unless asked."

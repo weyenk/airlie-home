@@ -117,7 +117,7 @@ extension AudioMediaService: MediaSeeking {
 
     // MARK: Spoken requests
 
-    /// How loud HomePad's own players stay while the assistant listens and answers.
+    /// How loud Airlie Home's own players stay while the assistant listens and answers.
     static let voiceDuckLevel = 0.2
 
     /// Lowers this iPad's music while the assistant listens and answers, the way a
@@ -129,7 +129,7 @@ extension AudioMediaService: MediaSeeking {
     /// system volume instead was unsafe: the route could change mid-request, and
     /// putting the volume back set the HomePods to the iPad speaker's 80%. So
     /// Apple's player plays on.
-    /// Radio and sleep sounds play in HomePad and fade.
+    /// Radio and sleep sounds play in Airlie Home and fade.
     public func duckForVoice() {
         AppleMusicTrace.note("duck for voice: playing \(activeSource?.isPlaying ?? false)")
         guard !isDuckedForVoice, focus == .local, let source = activeSource, source.isPlaying,
@@ -138,7 +138,7 @@ extension AudioMediaService: MediaSeeking {
         isDuckedForVoice = true
     }
 
-    /// Brings HomePad's own players back to full volume after a spoken request.
+    /// Brings Airlie Home's own players back to full volume after a spoken request.
     /// A sleep timer that is fading keeps its own level.
     public func restoreAfterVoice() async {
         AppleMusicTrace.note("restore after voice: ducked \(isDuckedForVoice), playing \(activeSource?.isPlaying ?? false)")

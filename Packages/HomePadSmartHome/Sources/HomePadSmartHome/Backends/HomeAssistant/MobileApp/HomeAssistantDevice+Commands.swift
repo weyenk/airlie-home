@@ -28,7 +28,7 @@ extension HomeAssistantDevice {
         case .showCamera(let entityID):
             let id = BackendID.make(.homeAssistant, entityID)
             guard smartHome.camera(id) != nil else {
-                return log.info("kiosk_show_camera: \(entityID, privacy: .public) is not a camera HomePad shows")
+                return log.info("kiosk_show_camera: \(entityID, privacy: .public) is not a cameran Airlie Home shows")
             }
             smartHome.showCamera(id)
         case .hideCamera:
@@ -101,9 +101,9 @@ extension HomeAssistantDevice {
 
     // MARK: Removing
 
-    /// Deletes this HomePad's device from Home Assistant, when the token is an
+    /// Deletes this Airlie Home's device from Home Assistant, when the token is an
     /// administrator's, and forgets the registration. The device ID stays, so
-    /// adding the HomePad again replaces anything Home Assistant kept.
+    /// adding the Airlie Home again replaces anything Home Assistant kept.
     func removeFromHomeAssistant() async {
         let name = registration?.deviceName ?? deviceName
         let configuration = backend.configuration
@@ -119,7 +119,7 @@ extension HomeAssistantDevice {
                 try await transport.deleteConfigEntry(entryID, on: configuration)
                 message = "Removed \(name) from Home Assistant."
             } else {
-                message = "Home Assistant has no device for this HomePad."
+                message = "Home Assistant has no device for this Airlie Home."
             }
         } catch {
             message = "\(error.localizedDescription) Delete \(name) in Home Assistant under Settings, Devices & services, Mobile App."

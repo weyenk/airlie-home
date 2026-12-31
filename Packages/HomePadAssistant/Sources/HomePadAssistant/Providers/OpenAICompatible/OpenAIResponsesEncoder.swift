@@ -29,7 +29,7 @@ struct OpenAIResponsesEncoder {
     }
 
     /// Function tools are strict by default in this API, which would force every
-    /// property to be required. HomePad tools have optional properties, so strict is off.
+    /// property to be required. Airlie Home tools have optional properties, so strict is off.
     static func tool(_ spec: ToolSpec) -> JSONValue {
         [
             "type": "function",

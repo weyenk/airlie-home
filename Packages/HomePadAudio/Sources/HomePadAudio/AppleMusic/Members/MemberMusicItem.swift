@@ -64,7 +64,7 @@ struct MemberMusicItem: Codable, Hashable, Identifiable, Sendable {
 }
 
 extension MemberMusicItem {
-    /// Reads one API resource. Nil for kinds HomePad does not play here, such
+    /// Reads one API resource. Nil for kinds Airlie Home does not play here, such
     /// as music videos, and for resources without a name.
     init?(_ resource: APIResource) {
         guard let attributes = resource.attributes, let name = attributes.name, !name.isEmpty else { return nil }
@@ -106,7 +106,7 @@ extension MemberMusicItem {
         )
     }
 
-    /// Reads a list, skipping what HomePad cannot show.
+    /// Reads a list, skipping what Airlie Home cannot show.
     static func list(_ resources: [APIResource]) -> [MemberMusicItem] {
         resources.compactMap(MemberMusicItem.init)
     }
@@ -118,7 +118,7 @@ struct MemberMusicShelf: Codable, Equatable, Identifiable, Sendable {
     var items: [MemberMusicItem]
     var id: String { title }
 
-    /// Reads one `personal-recommendation` resource. Nil when it has nothing HomePad can show.
+    /// Reads one `personal-recommendation` resource. Nil when it has nothing Airlie Home can show.
     init?(_ resource: APIResource) {
         let items = MemberMusicItem.list(resource.relationships?.contents?.data ?? [])
         guard !items.isEmpty else { return nil }

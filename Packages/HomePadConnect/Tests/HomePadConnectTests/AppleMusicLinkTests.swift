@@ -4,7 +4,7 @@ import HomePadCore
 import Testing
 @testable import HomePadConnect
 
-/// A HomePad and Kyle's iPhone joined in memory for Apple Music, after the
+/// An Airlie Home and Kyle's iPhone joined in memory for Apple Music, after the
 /// iPhone linked to Kyle. Every message crosses `MessageCodec` and carries
 /// the session it came on, like a sealed session.
 @MainActor
@@ -98,7 +98,7 @@ final class MusicLoop {
         for _ in 0..<60 { await Task.yield() }
     }
 
-    /// Links the phone to Kyle, with Kyle at the HomePad. The phone keeps the HomePad's key.
+    /// Links the phone to Kyle, with Kyle at the Airlie Home. The phone keeps the Airlie Home's key.
     func linkToKyle() async throws {
         await approvals.requestState(of: pad.id)
         await settle()
@@ -130,7 +130,7 @@ final class FakeMusicTokens: MusicUserTokenSource {
 @MainActor
 @Suite("Apple Music handoff")
 struct AppleMusicHandoffTests {
-    @Test("The token goes to the linked HomePad, filed under the phone's own member")
+    @Test("The token goes to the linked Airlie Home, filed under the phone's own member")
     func handsTheTokenToTheRightMember() async throws {
         let loop = MusicLoop()
         try await loop.linkToKyle()
@@ -142,16 +142,16 @@ struct AppleMusicHandoffTests {
         #expect(loop.links.links[loop.kyle.id]?.deviceID == loop.phoneDevice.id)
         #expect(loop.sharing.isSharing(with: loop.pad.id))
         #expect(loop.sharing.states[loop.pad.id]?.isLinked == true)
-        // The token went once, after the HomePad's proof, and never in the HomePad's own messages.
+        // The token went once, after the Airlie Home's proof, and never in the Airlie Home's own messages.
         #expect(loop.sentToPad(.musicToken).count == 1)
         #expect(!loop.toPhoneLog.contains { "\($0.body)".contains("kyle-token") })
     }
 
-    @Test("A HomePad that cannot sign with the key the phone kept gets no token")
+    @Test("An Airlie Home that cannot sign with the key the phone kept gets no token")
     func keepsTheTokenFromAHomePadThatCannotProveItself() async throws {
         let loop = MusicLoop()
         try await loop.linkToKyle()
-        // The phone kept another key, as when a household device answered as the HomePad at link time.
+        // The phone kept another key, as when a household device answered as the Airlie Home at link time.
         var keys = loop.phoneServices.settings[PhoneVisitServer.homePadKeysKey]
         keys[loop.pad.id] = P256.Signing.PrivateKey().publicKey.rawRepresentation
         loop.phoneServices.settings[PhoneVisitServer.homePadKeysKey] = keys
@@ -171,7 +171,7 @@ struct AppleMusicHandoffTests {
         let loop = MusicLoop()
         try await loop.linkToKyle()
         let impostor = PeerDevice(id: "pad-impostor", name: "Kitchen", kind: .homePad, isConnected: true)
-        // Every proof the HomePad sends goes to the phone as if from the impostor instead.
+        // Every proof the Airlie Home sends goes to the phone as if from the impostor instead.
         loop.links.reply = { [unowned loop] message, peer in loop.toPhone(message, session: peer.sessionID, from: impostor) }
 
         await loop.sharing.setSharing(true, with: loop.pad.id)
@@ -197,7 +197,7 @@ struct AppleMusicHandoffTests {
         #expect(answers.contains { $0.requestID == forSam.requestID && $0.message != nil })
     }
 
-    @Test("Turning it off on the phone deletes the token on the HomePad")
+    @Test("Turning it off on the phone deletes the token on the Airlie Home")
     func turningItOffForgetsTheToken() async throws {
         let loop = MusicLoop()
         try await loop.linkToKyle()
@@ -311,7 +311,7 @@ struct AppleMusicBookTests {
     let sam = UUID()
     let start = Date(timeIntervalSince1970: 1_000_000)
 
-    @Test("The HomePad takes a token only on the proof's session, for its member, once, in time")
+    @Test("The Airlie Home takes a token only on the proof's session, for its member, once, in time")
     func proofBookRules() {
         var book = AppleMusicProofBook()
         let session = AppleMusicProofBook.Session(peerID: "phone", sessionID: UUID())
@@ -344,7 +344,7 @@ struct AppleMusicBookTests {
         #expect(refusal(twice) == .expired)
     }
 
-    @Test("The phone trusts only the kept key, from the HomePad it asked, for the member it is linked to")
+    @Test("The phone trusts only the kept key, from the Airlie Home it asked, for the member it is linked to")
     func shareBookRules() throws {
         let key = P256.Signing.PrivateKey()
         let trust = AppleMusicShareBook.HomePadTrust(linkedMemberID: kyle, homePadKey: key.publicKey.rawRepresentation)
@@ -357,7 +357,7 @@ struct AppleMusicBookTests {
 
         let request = book.begin(homePadID: "pad", memberID: kyle, now: start)
         let good = try proof(request)
-        // From another device: refused, and the request stays open for the real HomePad.
+        // From another device: refused, and the request stays open for the real Airlie Home.
         let fromImpostor = book.verify(good, from: "impostor", phoneID: "phone", trust: trust, now: start)
         let fromPad = book.verify(good, from: "pad", phoneID: "phone", trust: trust, now: start)
         let replayed = book.verify(good, from: "pad", phoneID: "phone", trust: trust, now: start)

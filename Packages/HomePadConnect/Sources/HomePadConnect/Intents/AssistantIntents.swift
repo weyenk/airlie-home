@@ -2,11 +2,11 @@ import AppIntents
 import Foundation
 import HomePadCore
 
-/// "Ask HomePad ..." sends the question to whichever AI provider HomePad uses
+/// "Ask Airlie Home ..." sends the question to whichever AI provider Airlie Home uses
 /// and reads the answer back.
 public struct AskHomePadIntent: AppIntent {
-    public static let title: LocalizedStringResource = "Ask HomePad"
-    public static let description = IntentDescription("Ask HomePad's assistant a question and get the answer back.")
+    public static let title: LocalizedStringResource = "Ask Airlie Home"
+    public static let description = IntentDescription("Ask Airlie Home's assistant a question and get the answer back.")
 
     public init() {}
 
@@ -14,7 +14,7 @@ public struct AskHomePadIntent: AppIntent {
     public var prompt: String
 
     public static var parameterSummary: some ParameterSummary {
-        Summary("Ask HomePad \(\.$prompt)")
+        Summary("Ask Airlie Home \(\.$prompt)")
     }
 
     @MainActor
@@ -29,7 +29,7 @@ public struct AskHomePadIntent: AppIntent {
             default: break
             }
         }
-        if answer.isEmpty { answer = "HomePad did not have an answer." }
+        if answer.isEmpty { answer = "Airlie Home did not have an answer." }
         context.services.events.post(.handoffAssistant(prompt: prompt, answer: answer))
         return .result(value: answer, dialog: "\(answer)")
     }
@@ -38,11 +38,11 @@ public struct AskHomePadIntent: AppIntent {
 /// "Announce dinner is ready" over intercom, to every room or one.
 public struct AnnounceIntent: AppIntent {
     public static let title: LocalizedStringResource = "Announce"
-    public static let description = IntentDescription("Speak an announcement on your HomePads.")
+    public static let description = IntentDescription("Speak an announcement on your Airlie Homes.")
 
     public init() {}
 
-    @Parameter(title: "Message", requestValueDialog: "What should HomePad announce?")
+    @Parameter(title: "Message", requestValueDialog: "What should Airlie Home announce?")
     public var message: String
 
     @Parameter(title: "Room", optionsProvider: RoomOptions())
@@ -71,10 +71,10 @@ public struct AnnounceIntent: AppIntent {
     }
 }
 
-/// Starts a timer on the HomePad (from a companion: on every HomePad).
+/// Starts a timer on the Airlie Home (from a companion: on every Airlie Home).
 public struct StartTimerIntent: AppIntent {
     public static let title: LocalizedStringResource = "Start Timer"
-    public static let description = IntentDescription("Start a timer on HomePad.")
+    public static let description = IntentDescription("Start a timer on Airlie Home.")
 
     public init() {}
 
@@ -98,10 +98,10 @@ public struct StartTimerIntent: AppIntent {
     }
 }
 
-/// Opens the cameras on the HomePad.
+/// Opens the cameras on the Airlie Home.
 public struct ShowCamerasIntent: AppIntent {
     public static let title: LocalizedStringResource = "Show Cameras"
-    public static let description = IntentDescription("Show your home cameras on HomePad.")
+    public static let description = IntentDescription("Show your home cameras on Airlie Home.")
 
     public init() {}
 
@@ -113,7 +113,7 @@ public struct ShowCamerasIntent: AppIntent {
         return .result(dialog: "Here are your cameras.")
     }
 
-    /// "cameras", which opens the Home app on its cameras (older HomePads had a
+    /// "cameras", which opens the Home app on its cameras (older Airlie Homes had a
     /// Cameras app under that ID). The Home app when neither is known.
     @MainActor
     private func cameraAppID(_ context: IntentContext) -> String {

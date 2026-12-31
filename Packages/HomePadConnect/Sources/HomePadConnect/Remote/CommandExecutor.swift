@@ -1,7 +1,7 @@
 import Foundation
 import HomePadCore
 
-/// Carries out a `RemoteCommand` on this HomePad, by posting the matching
+/// Carries out a `RemoteCommand` on this Airlie Home, by posting the matching
 /// shell event or calling the owning service.
 @MainActor
 struct CommandExecutor {
@@ -42,7 +42,7 @@ struct CommandExecutor {
     }
 }
 
-/// Why a HomePad turned a remote command down. The message reaches the companion.
+/// Why an Airlie Home turned a remote command down. The message reaches the companion.
 enum RemoteCommandError: LocalizedError, Equatable {
     case emptySearch
     case searchTooLong
@@ -62,7 +62,7 @@ enum RemoteCommandError: LocalizedError, Equatable {
 }
 
 extension DeepLink {
-    /// The equivalent remote command, for links a companion forwards to HomePads.
+    /// The equivalent remote command, for links a companion forwards to Airlie Homes.
     var command: RemoteCommand? {
         switch self {
         case .app(let id): .openApp(id: id)

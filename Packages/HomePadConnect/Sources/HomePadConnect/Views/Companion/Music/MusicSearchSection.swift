@@ -2,14 +2,14 @@ import HomePadCore
 import HomePadUI
 import SwiftUI
 
-/// Starts music on a HomePad from the phone. The HomePad searches its own music
+/// Starts music on an Airlie Home from the phone. The Airlie Home searches its own music
 /// (`MediaService.playSearch`) and plays the best match. When that finds
-/// nothing, or the HomePad is too old for music control, the request goes to
-/// the HomePad's assistant instead ("Play jazz"), which every HomePad understands.
+/// nothing, or the Airlie Home is too old for music control, the request goes to
+/// the Airlie Home's assistant instead ("Play jazz"), which every Airlie Home understands.
 struct MusicSearchSection: View {
     @Environment(ConnectRuntime.self) private var connect
     let peer: PeerDevice
-    /// True for a HomePad too old for music commands: every search goes to its assistant.
+    /// True for an Airlie Home too old for music commands: every search goes to its assistant.
     let viaAssistant: Bool
     @State private var query = ""
     @State private var outcome: Outcome?
@@ -89,7 +89,7 @@ struct MusicSearchSection: View {
         }
     }
 
-    /// The assistant path: "Play <query>" on the HomePad, as if asked out loud.
+    /// The assistant path: "Play <query>" on the Airlie Home, as if asked out loud.
     private func ask(_ text: String) {
         isSending = true
         outcome = nil

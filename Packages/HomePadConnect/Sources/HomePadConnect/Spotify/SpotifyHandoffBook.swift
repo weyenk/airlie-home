@@ -1,13 +1,13 @@
 import CryptoKit
 import Foundation
 
-/// On a HomePad: the Spotify sign-ins phones are handing over, and the checks
+/// On an Airlie Home: the Spotify sign-ins phones are handing over, and the checks
 /// each message must pass. No sockets, so it is tested.
 ///
 /// A sign-in is taken only for the member the sending phone is linked to here
 /// (`LinkedDeviceStore`), on the session its hello came on, within
 /// `SpotifyHandoffPolicy.lifetime`, signed with that phone's approval key,
-/// and sealed to this HomePad's one-time key. Each hello is used once. An
+/// and sealed to this Airlie Home's one-time key. Each hello is used once. An
 /// answer that fails leaves the request open, so a forged one cannot end it.
 struct SpotifyHandoffBook {
     struct Session: Hashable {
@@ -26,7 +26,7 @@ struct SpotifyHandoffBook {
     private var open: [UUID: Open] = [:]
 
     /// A phone has a sign-in for `hello.memberID`. `linked` is the link of the
-    /// device the session belongs to, `sign` signs with this HomePad's key.
+    /// device the session belongs to, `sign` signs with this Airlie Home's key.
     mutating func hello(_ hello: SpotifyHello, on session: Session, linked: LinkedDevice?, homePadID: String,
                         sign: (Data) throws -> Data, now: Date) -> Result<SpotifyChallenge, SpotifyRefusal> {
         open = open.filter { now.timeIntervalSince($0.value.issuedAt) <= SpotifyHandoffPolicy.lifetime }

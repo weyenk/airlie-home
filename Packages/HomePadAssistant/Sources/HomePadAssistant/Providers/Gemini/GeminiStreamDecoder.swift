@@ -10,7 +10,7 @@ struct GeminiStreamDecoder: ChatStreamDecoder {
     private var finishReason: String?
     private var blocked = false
 
-    /// Older Gemini models send calls without an id. HomePad makes one up with this
+    /// Older Gemini models send calls without an id. Airlie Home makes one up with this
     /// prefix, and the encoder leaves such ids out when sending results back.
     static let localIDPrefix = "homepad-call-"
 

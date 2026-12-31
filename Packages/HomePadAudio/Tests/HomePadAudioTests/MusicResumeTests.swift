@@ -3,7 +3,7 @@ import HomePadCore
 import Testing
 @testable import HomePadAudio
 
-/// After a restart HomePad offered the last album and played it from its first
+/// After a restart Airlie Home offered the last album and played it from its first
 /// track. It now continues the same song at the same moment.
 @MainActor @Suite struct MusicResumeTests {
     private func point(song: String? = "s3", index: Int? = 2, position: TimeInterval = 95, duration: TimeInterval? = 240) -> MusicResumePoint {

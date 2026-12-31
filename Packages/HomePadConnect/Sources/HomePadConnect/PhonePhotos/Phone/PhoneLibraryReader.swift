@@ -3,11 +3,11 @@ import HomePadCore
 import Photos
 import UIKit
 
-/// On a phone: reads its own photo library for a HomePad. PhotoKit on a
+/// On a phone: reads its own photo library for an Airlie Home. PhotoKit on a
 /// device, made-up photos in the simulator for screenshots.
 @MainActor
 protocol PhoneLibraryReader: AnyObject {
-    /// True when the person allowed HomePad all photos or some.
+    /// True when the person allowed Airlie Home all photos or some.
     var hasAccess: Bool { get }
     /// Asks for access. Call only after the person tapped something that explains why.
     func requestAccess() async -> Bool

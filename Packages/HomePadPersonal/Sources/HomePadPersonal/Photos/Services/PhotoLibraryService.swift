@@ -10,7 +10,7 @@ import UIKit
 /// `albums` holds every album, for the slideshow and the Photo widget, which
 /// are picture frames. The Photos app shows `albums(for:)`, what the person
 /// at the screen may see (`PhotoAccessPolicy`). On the iPad that shows
-/// HomePad, photo sync (`startSyncing()`, `sync(_:)`) keeps the albums current
+/// Airlie Home, photo sync (`startSyncing()`, `sync(_:)`) keeps the albums current
 /// from launch, so opening Photos shows new photos at once.
 @MainActor
 @Observable
@@ -46,7 +46,7 @@ public final class PhotoLibraryService {
         self.settings = settings
         self.household = household
         let center = NotificationCenter.default
-        // Access can change in the Settings app while HomePad runs.
+        // Access can change in the Settings app while Airlie Home runs.
         center.addObserver(forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated { self?.reloadIfAccessChanged() }
         }
@@ -84,7 +84,7 @@ public final class PhotoLibraryService {
         reload()
     }
 
-    /// Shows the system sheet for choosing which photos HomePad may see.
+    /// Shows the system sheet for choosing which photos Airlie Home may see.
     /// Only meaningful with limited access.
     public func chooseAllowedPhotos() {
         guard isLimited, let presenter = UIApplication.shared.topViewController else { return }

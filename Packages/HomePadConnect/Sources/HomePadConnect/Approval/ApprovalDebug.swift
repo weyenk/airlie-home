@@ -6,10 +6,10 @@ import HomePadCore
 /// Launch arguments for checking Use Personal Device in simulators. Debug
 /// builds only.
 ///
-///     -ConnectDemoPersonalDevice YES     HomePad: the first member gets a made-up paired iPhone,
+///     -ConnectDemoPersonalDevice YES     Airlie Home: the first member gets a made-up paired iPhone,
 ///                                        so the gate shows Use Personal Device (it cannot answer)
-///     -ConnectAllowLinks YES             HomePad: allows link requests 3 seconds after they arrive, without Face ID
-///     -ConnectLinkMember <name>          iPhone: links to that member on the first HomePad that lists them
+///     -ConnectAllowLinks YES             Airlie Home: allows link requests 3 seconds after they arrive, without Face ID
+///     -ConnectLinkMember <name>          iPhone: links to that member on the first Airlie Home that lists them
 ///     -ConnectApprovalSkipVerify YES     iPhone: approves without Face ID (the simulator has no passcode)
 ///     -ConnectApprovalAnswer approve|deny   iPhone: answers each prompt 3 seconds after it shows
 ///     -ConnectDemoApprovalPrompt YES     iPhone: shows a made-up prompt from Kitchen, for screenshots
@@ -47,7 +47,7 @@ enum ApprovalDebug {
         ))
     }
 
-    /// Waits up to two minutes for a HomePad that lists `name`, then links to them.
+    /// Waits up to two minutes for an Airlie Home that lists `name`, then links to them.
     private static func link(_ runtime: ConnectRuntime, to name: String) async {
         for _ in 0..<120 {
             if let pad = runtime.link.homePads.first(where: \.isConnected) {

@@ -2,12 +2,12 @@ import Foundation
 import HomePadCore
 import Observation
 
-/// On a phone or Mac: answers HomePads' approval requests for the member this
-/// device is linked to, and links it to a member on each HomePad.
+/// On a phone or Mac: answers Airlie Homes' approval requests for the member this
+/// device is linked to, and links it to a member on each Airlie Home.
 ///
 /// A request shows as `prompt` (the sheet over the companion, and a local
 /// notification when the app is not in front) only when it comes from the
-/// HomePad it names, for the member this device is linked to there, has not
+/// Airlie Home it names, for the member this device is linked to there, has not
 /// been seen before, and is still inside its lifetime counted from arrival.
 @MainActor
 @Observable
@@ -27,14 +27,14 @@ public final class ApprovalResponder {
     /// Why the last approval did not go through, shown in the prompt.
     public private(set) var promptError: String?
     public private(set) var isApproving = false
-    /// What each HomePad holds for this device, by HomePad ID.
+    /// What each Airlie Home holds for this device, by Airlie Home ID.
     public private(set) var states: [String: ApprovalLinkState] = [:]
-    /// Why linking failed on a HomePad, by HomePad ID.
+    /// Why linking failed on an Airlie Home, by Airlie Home ID.
     public private(set) var linkErrors: [String: String] = [:]
 
     @ObservationIgnored private let services: AppServices
     @ObservationIgnored private let link: PeerLink
-    /// Sends one message to one HomePad, the link by default. Tests put a HomePad in memory behind it.
+    /// Sends one message to one Airlie Home, the link by default. Tests put an Airlie Home in memory behind it.
     @ObservationIgnored var transmit: @MainActor (PeerMessage, String) async throws -> Void
     @ObservationIgnored var now: () -> Date = Date.init
     /// Verifies the person and signs. Face ID or the passcode by default.
@@ -47,7 +47,7 @@ public final class ApprovalResponder {
     @ObservationIgnored private var expiry: Task<Void, Never>?
     @ObservationIgnored private let log = Log.make("Approval")
 
-    /// Device-local: who this device approves for, by HomePad ID, as each HomePad last said.
+    /// Device-local: who this device approves for, by Airlie Home ID, as each Airlie Home last said.
     static let linkedMembersKey = SettingKey<[String: UUID]>("connect.approval.linkedMembers", default: [:])
 
     init(services: AppServices, link: PeerLink) {
@@ -86,18 +86,18 @@ public final class ApprovalResponder {
 
     // MARK: Linking
 
-    /// Who this device approves for on a HomePad.
+    /// Who this device approves for on an Airlie Home.
     public func linkedMember(on homePadID: String) -> UUID? {
         states[homePadID]?.linkedMemberID ?? services.settings[Self.linkedMembersKey][homePadID]
     }
 
-    /// Asks a HomePad what it holds for this device, including its household.
+    /// Asks an Airlie Home what it holds for this device, including its household.
     public func requestState(of homePadID: String) async {
         guard let message = try? link.message(.approvalStateRequest, [String: String]()) else { return }
         try? await transmit(message, homePadID)
     }
 
-    /// Asks a HomePad to let this device approve for `member`, or with nil, to stop.
+    /// Asks an Airlie Home to let this device approve for `member`, or with nil, to stop.
     public func linkMember(_ member: ApprovalMember?, on homePadID: String) async {
         linkErrors[homePadID] = nil
         do {
@@ -138,7 +138,7 @@ public final class ApprovalResponder {
         let now = now()
         seen = seen.filter { now.timeIntervalSince($0.value) < 600 }
         guard peer.kind == .homePad, request.homePadID == peer.id else {
-            log.info("Ignored a request that did not come from the HomePad it names")
+            log.info("Ignored a request that did not come from the Airlie Home it names")
             return
         }
         guard let member = linkedMember(on: peer.id), member == request.memberID else {
@@ -195,7 +195,7 @@ public final class ApprovalResponder {
         }
     }
 
-    /// Says no. The HomePad shows that the person declined.
+    /// Says no. The Airlie Home shows that the person declined.
     public func deny() async {
         guard let prompt else { return }
         close(prompt.id)

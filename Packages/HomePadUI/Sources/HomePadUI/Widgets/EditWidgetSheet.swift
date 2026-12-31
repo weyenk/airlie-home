@@ -4,9 +4,9 @@ import SwiftUI
 /// Edit Widget, as on iPadOS: one placed widget's own settings beside a live
 /// preview of it with them. Each widget on a Home Screen or a face keeps its
 /// own settings (`WidgetSettings`), and they apply as they are changed, so
-/// the sheet has only its close button. While this HomePad shares its setup
-/// with others, Same on All HomePads sits under the preview
-/// (`SameOnAllHomePadsSwitch`), so each HomePad can keep its own settings for
+/// the sheet has only its close button. While this Airlie Home shares its setup
+/// with others, Same on All Airlie Homes sits under the preview
+/// (`SameOnAllHomePadsSwitch`), so each Airlie Home can keep its own settings for
 /// the widget. It works on the settings alone, so every host gets it.
 ///
 ///     EditWidgetSheet(widget: widget, size: .tall, tile: frame.size, settings: $settings)
@@ -44,7 +44,7 @@ public struct EditWidgetSheet: View {
     /// The share of a wide sheet's width the preview takes.
     static var previewShare: CGFloat { 0.4 }
 
-    /// The room Same on All HomePads takes under the preview in a wide sheet,
+    /// The room Same on All Airlie Homes takes under the preview in a wide sheet,
     /// so a tall widget's preview leaves it on screen.
     static var switchRoom: CGFloat { 180 }
 
@@ -74,7 +74,7 @@ public struct EditWidgetSheet: View {
         }
     }
 
-    /// True while paired HomePads share their setup and the widget has settings to share or keep.
+    /// True while paired Airlie Homes share their setup and the widget has settings to share or keep.
     private var showsSwitch: Bool {
         widget.hasSettings
             && SameOnAllHomePadsSwitch.isShown(for: settings, homePadsSharingSetup: services.homePadsSharingSetup)

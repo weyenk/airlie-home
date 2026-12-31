@@ -155,7 +155,7 @@ struct SecurityWebhookSection: View {
         } header: {
             Text("Motion Webhook")
         } footer: {
-            Text("Optional. Make an automation with a Webhook trigger in Home Assistant and paste its URL. HomePad posts person_detected, changed_fraction, time and snapshot_url when motion is confirmed.")
+            Text("Optional. Make an automation with a Webhook trigger in Home Assistant and paste its URL. Airlie Home posts person_detected, changed_fraction, time and snapshot_url when motion is confirmed.")
         }
         .onAppear { text = lab.security.webhookURL }
         .onDisappear(perform: save)

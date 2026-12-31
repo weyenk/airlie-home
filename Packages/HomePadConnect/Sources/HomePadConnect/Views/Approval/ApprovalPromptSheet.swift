@@ -3,7 +3,7 @@ import HomePadUI
 import SwiftUI
 
 extension View {
-    /// Shows a HomePad's approval request as a sheet over the companion.
+    /// Shows an Airlie Home's approval request as a sheet over the companion.
     func approvalPrompts() -> some View {
         modifier(ApprovalPromptPresenter())
     }

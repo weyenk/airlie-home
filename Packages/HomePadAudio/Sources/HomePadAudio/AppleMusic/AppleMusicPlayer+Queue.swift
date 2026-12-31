@@ -9,7 +9,7 @@ import MusicKit
 ///   (ahead of it the station's next song played, and Play Next was skipped
 ///   past). So a station's queue cannot be edited or added to, and the song
 ///   resumed ahead of a station (`stationAfterSong`) counts as the station.
-/// - The player's queue does not outlive HomePad, so a saved queue is rebuilt
+/// - The player's queue does not outlive Airlie Home, so a saved queue is rebuilt
 ///   from song IDs (`MusicResumePoint`) when it plays again.
 extension AppleMusicPlayer: QueueEditing {
     /// How many upcoming songs Up Next lists.

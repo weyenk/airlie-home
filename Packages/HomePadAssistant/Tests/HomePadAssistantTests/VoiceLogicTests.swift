@@ -4,11 +4,11 @@ import Testing
 
 @Suite struct VoiceLogicTests {
     @Test func wakePhraseToleratesSplitsAndMishearing() {
-        #expect(WakePhraseMatcher.remainder(after: "Hey HomePad", in: "Hey HomePad, what's the weather?") == "what's the weather")
-        #expect(WakePhraseMatcher.remainder(after: "Hey HomePad", in: "hey home pad turn off the lights") == "turn off the lights")
-        #expect(WakePhraseMatcher.remainder(after: "Hey HomePad", in: "hay homepad") == "")
-        #expect(WakePhraseMatcher.remainder(after: "Hey HomePad", in: "the home is quiet") == nil)
-        #expect(WakePhraseMatcher.remainder(after: "Hey HomePad", in: "") == nil)
+        #expect(WakePhraseMatcher.remainder(after: "Hey Airlie Home", in: "Hey Airlie Home, what's the weather?") == "what's the weather")
+        #expect(WakePhraseMatcher.remainder(after: "Hey Airlie Home", in: "hey air lie home turn off the lights") == "turn off the lights")
+        #expect(WakePhraseMatcher.remainder(after: "Hey Airlie Home", in: "hay airliehome") == "")
+        #expect(WakePhraseMatcher.remainder(after: "Hey Airlie Home", in: "the home is quiet") == nil)
+        #expect(WakePhraseMatcher.remainder(after: "Hey Airlie Home", in: "") == nil)
     }
 
     @Test func endOfSpeechAfterPause() {

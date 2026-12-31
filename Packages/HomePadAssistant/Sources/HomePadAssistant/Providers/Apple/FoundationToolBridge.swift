@@ -1,7 +1,7 @@
 import Foundation
 import FoundationModels
 
-/// Wraps one HomePad tool as a Foundation Models `Tool`. Arguments arrive as
+/// Wraps one Airlie Home tool as a Foundation Models `Tool`. Arguments arrive as
 /// `GeneratedContent` matching the converted schema and go to the engine's
 /// executor as JSON, so confirmations and cards work the same as with cloud models.
 struct FoundationToolBridge: Tool {

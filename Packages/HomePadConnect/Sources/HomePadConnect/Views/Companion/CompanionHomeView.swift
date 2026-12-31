@@ -2,13 +2,13 @@ import HomePadCore
 import HomePadUI
 import SwiftUI
 
-/// The companion's Home tab: scenes and every timer running on a HomePad.
+/// The companion's Home tab: scenes and every timer running on an Airlie Home.
 struct CompanionHomeView: View {
     @Environment(AppServices.self) private var services
     @Environment(ConnectRuntime.self) private var connect
     @State private var runningSceneID: String?
 
-    /// This device's own smart home when one is set up, else scenes reported by HomePads.
+    /// This device's own smart home when one is set up, else scenes reported by Airlie Homes.
     private var scenes: [HomeScene] {
         let local = services.smartHome.scenes.filter { $0.backend != .demo }
         return local.isEmpty ? (connect.remote.scenes.isEmpty ? services.smartHome.scenes : connect.remote.scenes) : local

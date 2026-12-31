@@ -30,7 +30,7 @@ let package = Package(
                 .product(name: "MLXFFT", package: "mlx-swift"),
                 .product(name: "MisakiSwift", package: "MisakiSwift"),
                 .product(name: "MLXUtilsLibrary", package: "MLXUtilsLibrary"),
-                // HomePad: lets MLX link for the simulator, see that package.
+                // Airlie Home: lets MLX link for the simulator, see that package.
                 .product(name: "MLXSimulatorShims", package: "MLXSimulatorShims"),
             ],
             resources: [.copy("KokoroData")]

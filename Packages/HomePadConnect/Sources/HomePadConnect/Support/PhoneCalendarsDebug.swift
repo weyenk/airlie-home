@@ -3,10 +3,10 @@ import Foundation
 
 /// Launch arguments for checking phone calendars between two simulators,
 /// after pairing and linking them (see `ApprovalDebug`). Debug builds only.
-/// The simulators have no Bluetooth, so the HomePad reaches the phone only
+/// The simulators have no Bluetooth, so the Airlie Home reaches the phone only
 /// while its app is open, over the peer link.
 ///
-///     -ConnectShareCalendars YES        iPhone: shares every calendar and list once linked to a HomePad
+///     -ConnectShareCalendars YES        iPhone: shares every calendar and list once linked to an Airlie Home
 ///     -ConnectPhoneCalendarsDemo YES    iPhone: made-up calendars and lists instead of the simulator's empty ones
 @MainActor
 enum PhoneCalendarsDebug {
@@ -15,11 +15,11 @@ enum PhoneCalendarsDebug {
         Task { await share(runtime) }
     }
 
-    /// Waits up to two minutes for a HomePad this phone is linked to, then shares everything with it.
+    /// Waits up to two minutes for an Airlie Home this phone is linked to, then shares everything with it.
     private static func share(_ runtime: ConnectRuntime) async {
         for _ in 0..<120 {
             if let pad = runtime.link.homePads.first(where: { runtime.approvals.linkedMember(on: $0.id) != nil }) {
-                // The HomePad's key arrives with its link state.
+                // The Airlie Home's key arrives with its link state.
                 await runtime.approvals.requestState(of: pad.id)
                 try? await Task.sleep(for: .seconds(1))
                 let server = runtime.calendarSharing

@@ -29,7 +29,7 @@ final class WebRTCEngine {
     private static let setUpOnce: Void = {
         RTCInitializeSSL()
         // WebRTC's own log can quote session descriptions, which carry ICE
-        // passwords, so it stays silent. HomePad logs session states itself.
+        // passwords, so it stays silent. Airlie Home logs session states itself.
         RTCSetMinDebugLogLevel(.none)
     }()
 }

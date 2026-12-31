@@ -1,11 +1,11 @@
 import Foundation
 
-/// The merge rules for shared documents, the same on every HomePad. Last
+/// The merge rules for shared documents, the same on every Airlie Home. Last
 /// writer wins per document (`SetupVersion`), deletions included, so the
-/// merge is commutative, associative and idempotent and HomePads converge in
+/// merge is commutative, associative and idempotent and Airlie Homes converge in
 /// whatever order documents arrive.
 enum SetupMerge {
-    /// The document every HomePad keeps of two versions of one.
+    /// The document every Airlie Home keeps of two versions of one.
     static func winner(_ a: SetupDocument, _ b: SetupDocument) -> SetupDocument {
         b.version > a.version ? b : a
     }
@@ -19,12 +19,12 @@ enum SetupMerge {
         return merged
     }
 
-    /// The versions a HomePad holds, as it tells another in its hello.
+    /// The versions an Airlie Home holds, as it tells another in its hello.
     static func manifest(_ documents: [SetupKey: SetupDocument]) -> [SetupKey: SetupVersion] {
         documents.mapValues(\.version)
     }
 
-    /// Documents held here that are newer than another HomePad's, or that it
+    /// Documents held here that are newer than another Airlie Home's, or that it
     /// does not have: what to send it after its hello.
     static func newer(in local: [SetupKey: SetupDocument], than manifest: [SetupKey: SetupVersion]) -> [SetupDocument] {
         local.values

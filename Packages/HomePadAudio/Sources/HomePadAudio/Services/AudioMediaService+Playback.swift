@@ -43,7 +43,7 @@ extension AudioMediaService {
         do {
             try await spotify.play(uri: best.uri)
         } catch SpotifyError.notOpenHere {
-            // Outside Guided Access HomePad can open Spotify here and play once it is up.
+            // Outside Guided Access Airlie Home can open Spotify here and play once it is up.
             let advice = SpotifyWake.advice(isInstalled: SpotifyLinks.isInstalled, isGuidedAccess: UIAccessibility.isGuidedAccessEnabled)
             guard advice == .openSpotify else { throw SpotifyError.notOpenHere }
             wakeSpotifyHere { [weak self] in await self?.playSpotify(best) }

@@ -2,7 +2,7 @@ import HomePadCore
 import SwiftUI
 
 extension View {
-    /// Advertises HomePad's current recipe, music and assistant conversation for
+    /// Advertises Airlie Home's current recipe, music and assistant conversation for
     /// Handoff, and accepts activities handed to this device.
     func homePadHandoff(_ center: HandoffCenter) -> some View {
         modifier(HandoffModifier(center: center))

@@ -4,7 +4,7 @@ import SwiftUI
 
 /// Settings, Devices & Sharing: room name, household pairing, devices,
 /// intercom, alert relay, Handoff and Family Board sync. A grouped Form so it
-/// reads like iOS Settings, on the HomePad and in the companion.
+/// reads like iOS Settings, on the Airlie Home and in the companion.
 struct DevicesSettingsView: View {
     @Environment(AppServices.self) private var services
     @Environment(ConnectRuntime.self) private var connect
@@ -34,9 +34,9 @@ struct DevicesSettingsView: View {
             }
             .pickerStyle(.navigationLink)
         } header: {
-            Text("This HomePad")
+            Text("This Airlie Home")
         } footer: {
-            Text("Other devices see this HomePad by its room, and intercom messages from it say \"Intercom from \(link.identity.name)\".")
+            Text("Other devices see this Airlie Home by its room, and intercom messages from it say \"Intercom from \(link.identity.name)\".")
         }
     }
 

@@ -2,12 +2,12 @@ import HomePadCore
 import HomePadUI
 import SwiftUI
 
-/// The wake phrase and how long HomePad waits after you stop talking.
+/// The wake phrase and how long Airlie Home waits after you stop talking.
 struct ListeningSettingsSection: View {
     @Environment(AppServices.self) private var services
 
     /// A few phrases that recognize reliably.
-    static let wakePhrases = ["Hey HomePad", "HomePad", "Okay HomePad"]
+    static let wakePhrases = ["Hey Airlie Home", "Airlie Home", "Okay Airlie Home"]
 
     var body: some View {
         let settings = services.settings

@@ -2,7 +2,7 @@ import Foundation
 import HAKit
 import HomePadCore
 
-/// Decoders for the responses HomePad reads.
+/// Decoders for the responses Airlie Home reads.
 enum HAResponses {
     /// Entity states from `/api/states`. Entries HAKit cannot decode are skipped.
     static func states(_ data: HAData) throws -> [HAState] {

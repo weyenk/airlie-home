@@ -1,12 +1,12 @@
 import Foundation
 
-/// One output of the current system audio route, classified for HomePad.
+/// One output of the current system audio route, classified for Airlie Home.
 ///
 /// Classification works on the raw `AVAudioSession.Port` strings, so it builds on
 /// every platform and is easy to test. The Audio module owns routing and fills
 /// these in from `AVAudioSession.currentRoute`.
 public struct AudioRoutePort: Hashable, Sendable {
-    /// Raw values of the `AVAudioSession.Port` constants HomePad cares about.
+    /// Raw values of the `AVAudioSession.Port` constants Airlie Home cares about.
     public enum PortType {
         public static let builtInSpeaker = "Speaker"
         public static let builtInReceiver = "Receiver"

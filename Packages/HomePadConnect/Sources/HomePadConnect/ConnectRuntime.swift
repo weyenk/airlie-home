@@ -17,34 +17,34 @@ public final class ConnectRuntime {
     public let sharing: ShareCenter
     public let board: BoardStore
     public let remote: RemoteHomePads
-    /// On a companion: the music of the HomePads it watches.
+    /// On a companion: the music of the Airlie Homes it watches.
     public let music: RemoteMusic
     public let handoff: HandoffCenter
     public let shortcuts: ShortcutsLauncher
     public let alerts: AlertNotifier
-    /// On a HomePad: Use Personal Device, installed as `services.personalDevices`.
+    /// On an Airlie Home: Use Personal Device, installed as `services.personalDevices`.
     public let approver: PersonalDeviceApprover
     /// On a companion: answers approval requests and links this device to a member.
     public let approvals: ApprovalResponder
-    /// On a HomePad: visits to the recognized person's own iPhone, one for every kind of data it shares.
+    /// On an Airlie Home: visits to the recognized person's own iPhone, one for every kind of data it shares.
     let phoneVisits: PhoneVisitClient
-    /// On a HomePad: the recognized person's own iPhone photos, installed as `services.phonePhotos`.
+    /// On an Airlie Home: the recognized person's own iPhone photos, installed as `services.phonePhotos`.
     public let phonePhotos: PhonePhotosClient
-    /// On a HomePad: their own iPhone calendars and lists, installed as `services.phoneCalendars`.
+    /// On an Airlie Home: their own iPhone calendars and lists, installed as `services.phoneCalendars`.
     public let phoneCalendars: PhoneCalendarsClient
-    /// On an iPhone: opens visits from the HomePads its owner shares with.
+    /// On an iPhone: opens visits from the Airlie Homes its owner shares with.
     public let phoneVisitServer: PhoneVisitServer
-    /// On an iPhone: serves its owner's photos to the HomePads they chose.
+    /// On an iPhone: serves its owner's photos to the Airlie Homes they chose.
     public let photoSharing: PhoneLibraryServer
-    /// On a HomePad: each member's own Apple Music, installed as `services.memberMusic`.
+    /// On an Airlie Home: each member's own Apple Music, installed as `services.memberMusic`.
     public let appleMusicLinks: AppleMusicLinks
-    /// On an iPhone: shares its owner's Apple Music with the HomePads they chose.
+    /// On an iPhone: shares its owner's Apple Music with the Airlie Homes they chose.
     public let appleMusicSharing: AppleMusicSharing
-    /// On a HomePad: the household's setup, shared with its other HomePads.
+    /// On an Airlie Home: the household's setup, shared with its other Airlie Homes.
     let setup: HouseholdSetupSync
-    /// On an iPhone: serves the calendars and lists its owner chose for each HomePad.
+    /// On an iPhone: serves the calendars and lists its owner chose for each Airlie Home.
     public let calendarSharing: PhoneCalendarServer
-    /// On an iPhone: signs its owner in to Spotify and hands the sign-in to a HomePad.
+    /// On an iPhone: signs its owner in to Spotify and hands the sign-in to an Airlie Home.
     public let spotifySignIn: PhoneSpotifySignIn
 
     @ObservationIgnored private let deepLinks: DeepLinkHandler
@@ -52,7 +52,7 @@ public final class ConnectRuntime {
     @ObservationIgnored private let relay: AlertRelay
     @ObservationIgnored private let watch: WatchBridge
     @ObservationIgnored private let setupTransport: PeerLinkSetupTransport
-    /// On a HomePad: keeps the Spotify sign-ins members hand over from their iPhones.
+    /// On an Airlie Home: keeps the Spotify sign-ins members hand over from their iPhones.
     @ObservationIgnored private let spotifyHandoff: SpotifyHandoffReceiver
 
     init(services: AppServices, registry: ModuleRegistry) {
@@ -114,7 +114,7 @@ public final class ConnectRuntime {
             }
         )
         setup.transport = setupTransport
-        // Edit Widget shows Same on All HomePads only while another HomePad shares the setup.
+        // Edit Widget shows Same on All Airlie Homes only while another Airlie Home shares the setup.
         setup.onPeerCountChange = { [weak services] count in
             services?.homePadsSharingSetup = count
         }

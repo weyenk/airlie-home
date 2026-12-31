@@ -1,8 +1,8 @@
 import Foundation
 
 public enum MediaSourceKind: String, Codable, Sendable {
-    case appleMusic       // MusicKit inside HomePad
-    case radio            // internet radio stream inside HomePad
+    case appleMusic       // MusicKit inside Airlie Home
+    case radio            // internet radio stream inside Airlie Home
     case podcast
     case homeAssistant    // a Home Assistant / Music Assistant media_player entity
     case ambient          // generated sleep and ambient sounds

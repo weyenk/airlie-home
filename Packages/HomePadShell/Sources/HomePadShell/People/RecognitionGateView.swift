@@ -100,7 +100,7 @@ struct RecognitionGateView: View {
         if let askedDevice { return "Approve on \(askedDevice) to open \(appTitle)." }
         return isRecognizing
             ? "Keep looking at this screen until you're recognized."
-            : "\(appTitle) shows personal information, so HomePad needs to know it's you."
+            : "\(appTitle) shows personal information, so Airlie Home needs to know it's you."
     }
 
     private var memberChooser: some View {
@@ -171,8 +171,8 @@ struct RecognitionGateView: View {
             guard !Task.isCancelled else { return }
             isRecognizing = false
             message = personalDevice == nil
-                ? "HomePad couldn't recognize you. Try Face ID instead."
-                : "HomePad couldn't recognize you. Try your personal device or Face ID instead."
+                ? "Airlie Home couldn't recognize you. Try Face ID instead."
+                : "Airlie Home couldn't recognize you. Try your personal device or Face ID instead."
         }
     }
 

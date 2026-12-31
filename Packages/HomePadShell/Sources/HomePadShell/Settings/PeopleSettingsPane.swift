@@ -2,7 +2,7 @@ import HomePadCore
 import HomePadUI
 import SwiftUI
 
-/// Settings > People: who lives here, who is using HomePad now, and (for
+/// Settings > People: who lives here, who is using Airlie Home now, and (for
 /// admins) adding, editing and removing people.
 struct PeopleSettingsPane: View {
     @Environment(Household.self) private var household
@@ -11,7 +11,7 @@ struct PeopleSettingsPane: View {
 
     var body: some View {
         Form {
-            Section("Using HomePad Now") {
+            Section("Using Airlie Home Now") {
                 HStack(spacing: Theme.Spacing.m) {
                     AvatarView(member: household.activeMember, size: 52)
                     VStack(alignment: .leading) {
@@ -66,7 +66,7 @@ struct PeopleSettingsPane: View {
 
     private var footerText: String {
         let base = "Up to \(Household.maxMembers) people. Each person gets their own Home Screen, wallpaper and face, "
-            + "the same on every HomePad paired in the household. Face recognition is set up on each HomePad."
+            + "the same on every Airlie Home paired in the household. Face recognition is set up on each Airlie Home."
         guard let authMessage else { return base }
         return "\(base)\n\n\(authMessage)"
     }
@@ -74,12 +74,12 @@ struct PeopleSettingsPane: View {
     private func details(for member: HouseholdMember) -> String {
         var parts: [String] = []
         if member.isAdmin { parts.append("Admin") }
-        parts.append(member.hasFaceEnrollment ? "Face recognition on" : "Face recognition not set up on this HomePad")
+        parts.append(member.hasFaceEnrollment ? "Face recognition on" : "Face recognition not set up on this Airlie Home")
         return parts.joined(separator: " · ")
     }
 
     private func requestEditor(_ request: PersonEditorRequest) async {
-        let outcome = await AdminAuthorizer.authorize(household: household, reason: "Manage the people on this HomePad")
+        let outcome = await AdminAuthorizer.authorize(household: household, reason: "Manage the people on this Airlie Home")
         if outcome.isAllowed {
             authMessage = nil
             editor = request

@@ -4,7 +4,7 @@ import os
 
 /// Talks to Music Assistant through Home Assistant's `music_assistant` integration,
 /// only by way of `services.smartHome` (`callService`, `callServiceForResponse` and
-/// `integrationEntries`). HomePad never connects to Music Assistant itself.
+/// `integrationEntries`). Airlie Home never connects to Music Assistant itself.
 @MainActor
 struct MusicAssistantClient {
     /// Looks the smart home service up at call time, since another module installs it.

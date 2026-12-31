@@ -2,7 +2,7 @@ import HomePadUI
 import SwiftUI
 
 /// Room inside Settings' detail column, so a pane breathes like every other
-/// HomePad screen while keeping the system Form and List.
+/// Airlie Home screen while keeping the system Form and List.
 ///
 /// - Rows are at least `Theme.Size.tapTarget` tall, easy to tap from arm's length.
 /// - Sections sit `Theme.Spacing.xl` apart.

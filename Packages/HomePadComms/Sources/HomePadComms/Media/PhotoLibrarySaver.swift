@@ -2,7 +2,7 @@ import Foundation
 import Photos
 
 /// Adds photos and videos to the Photos library. It asks only for add access,
-/// so HomePad never reads what is already in the library.
+/// so Airlie Home never reads what is already in the library.
 enum PhotoLibrarySaver {
     struct Item {
         var data: Data
@@ -14,7 +14,7 @@ enum PhotoLibrarySaver {
         case denied
 
         var errorDescription: String? {
-            "HomePad is not allowed to add to Photos. Allow it under Settings > Privacy & Security > Photos."
+            "Airlie Home is not allowed to add to Photos. Allow it under Settings > Privacy & Security > Photos."
         }
     }
 

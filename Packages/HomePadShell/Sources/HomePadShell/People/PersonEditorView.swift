@@ -81,11 +81,11 @@ struct PersonEditorView: View {
                          : "Admins can change kiosk settings and add, edit or remove people.")
                 }
                 Section("Face Recognition") {
-                    Label(member.hasFaceEnrollment ? "Face recognized on this HomePad" : "Not set up on this HomePad yet",
+                    Label(member.hasFaceEnrollment ? "Face recognized on this Airlie Home" : "Not set up on this Airlie Home yet",
                           systemImage: member.hasFaceEnrollment ? "faceid" : "face.dashed")
                     if !member.hasFaceEnrollment {
-                        Text("Set up face recognition in the Presence settings so this HomePad knows who is in front of it. "
-                             + "Face data stays on the HomePad that learned it, so each HomePad learns each person itself.")
+                        Text("Set up face recognition in the Presence settings so this Airlie Home knows who is in front of it. "
+                             + "Face data stays on the Airlie Home that learned it, so each Airlie Home learns each person itself.")
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                     }
@@ -99,7 +99,7 @@ struct PersonEditorView: View {
             .confirmationDialog("Remove \(member.name)?", isPresented: $confirmsRemoval, titleVisibility: .visible) {
                 Button("Remove", role: .destructive, action: remove)
             } message: {
-                Text("Their Home Screen and preferences on this HomePad are deleted.")
+                Text("Their Home Screen and preferences on this Airlie Home are deleted.")
             }
         }
         .onAppear {

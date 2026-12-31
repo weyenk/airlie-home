@@ -21,7 +21,7 @@ enum CameraLabSettings {
 
     // Timelapse
     static let timelapseInterval = SettingKey<TimelapseInterval>("cameralab.timelapse.interval", default: .fiveMinutes)
-    static let timelapseAlbum = SettingKey<String>("cameralab.timelapse.album", default: "HomePad Timelapse")
+    static let timelapseAlbum = SettingKey<String>("cameralab.timelapse.album", default: "Airlie Home Timelapse")
     static let timelapseRunning = SettingKey<Bool>("cameralab.timelapse.running", default: false)
 
     /// Ports offered in the port picker. 8081 avoids Home Assistant's 8123 and common 8080 servers.

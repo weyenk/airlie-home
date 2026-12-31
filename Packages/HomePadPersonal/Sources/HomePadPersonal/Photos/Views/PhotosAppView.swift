@@ -87,11 +87,11 @@ struct PhotosAppView: View {
             // The person's phone has photos even when this iPad shows none, or none they may see.
             AlbumGridView(albums: [], phone: phone) { _ in }
         } else if !photos.canShowPhotos, !access.allowsLibrary {
-            EmptyStateView("Photos Is Not Set Up", message: "Once \(ownerName) allows HomePad to see photos, the Shared Albums show here.",
+            EmptyStateView("Photos Is Not Set Up", message: "Once \(ownerName) allows Airlie Home to see photos, the Shared Albums show here.",
                            systemImage: "photo.on.rectangle.angled")
         } else if !photos.canShowPhotos {
             PermissionPrompt(feature: "Photos", systemImage: "photo.on.rectangle.angled",
-                             reason: "Show your photo library, favorites and shared albums, so family far away can add photos to this HomePad. Nothing leaves this iPad.",
+                             reason: "Show your photo library, favorites and shared albums, so family far away can add photos to this Airlie Home. Nothing leaves this iPad.",
                              isDenied: photos.isDenied) { await photos.requestAccess() }
         } else if let album = openAlbum {
             albumDetail(album)
@@ -102,7 +102,7 @@ struct PhotosAppView: View {
                 EmptyStateView("No Shared Albums Yet", message: "iCloud Shared Albums show here for everyone in the household. The rest of this iPad's photos show only to \(ownerName).",
                                systemImage: "person.2.crop.square.stack")
             } else if photos.isLimited {
-                EmptyStateView("No Photos Allowed Yet", message: "HomePad can see only the photos you allow. Choose some to show here.",
+                EmptyStateView("No Photos Allowed Yet", message: "Airlie Home can see only the photos you allow. Choose some to show here.",
                                systemImage: "photo.badge.checkmark", actionTitle: "Allow More Photos") { photos.chooseAllowedPhotos() }
             } else {
                 EmptyStateView("No Photos Yet", message: "Photos saved on this iPad or in iCloud Photos show here, and so do iCloud Shared Albums.",
@@ -142,7 +142,7 @@ struct PhotosAppView: View {
 
     /// With limited access the library holds only the photos the person allowed.
     private var limitedAccessNote: some View {
-        let note = Label("HomePad can see only the photos you allowed.", systemImage: "photo.badge.checkmark")
+        let note = Label("Airlie Home can see only the photos you allowed.", systemImage: "photo.badge.checkmark")
             .font(.headline)
             .foregroundStyle(.secondary)
             .fixedSize(horizontal: false, vertical: true)

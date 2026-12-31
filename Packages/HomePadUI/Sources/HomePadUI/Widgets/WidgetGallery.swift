@@ -70,7 +70,7 @@ public struct WidgetGallery<Preview: View>: View {
         widgets: [WidgetDescriptor], tileSize: @escaping (WidgetSize) -> CGSize,
         unavailableReason: @escaping (WidgetDescriptor, WidgetSize) -> String? = { _, _ in nil },
         opening widgetID: String? = nil, size: WidgetSize? = nil,
-        empty: (title: String, message: String) = ("No Widgets", "Widgets from other parts of HomePad appear here."),
+        empty: (title: String, message: String) = ("No Widgets", "Widgets from other parts of Airlie Home appear here."),
         smartStack: SmartStackOffer? = nil,
         onAdd: @escaping (WidgetDescriptor, WidgetSize) -> Void,
         @ViewBuilder preview: @escaping (WidgetDescriptor, WidgetSize) -> Preview

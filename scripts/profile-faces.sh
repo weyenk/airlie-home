@@ -6,7 +6,7 @@
 #   scripts/profile-faces.sh <simulator UDID> <new output folder>
 #
 # Build first, optimized and with the debug launch options the tour uses:
-#   scripts/build-slot.sh xcodebuild -project HomePad.xcodeproj -scheme HomePad -configuration Release \
+#   scripts/build-slot.sh xcodebuild -project Airlie Home.xcodeproj -scheme Airlie Home -configuration Release \
 #     -destination 'platform=iOS Simulator,id=<UDID>' -derivedDataPath .build/DerivedData-Profile \
 #     SWIFT_ACTIVE_COMPILATION_CONDITIONS=DEBUG -quiet build-for-testing
 # Then read the trace with scripts/trace_hotspots.py (see the Faces README's Performance section).
@@ -26,7 +26,7 @@ if [ -n "$container" ] && [ -f "$container/Documents/fps-trace.txt" ]; then
   before=$(wc -l < "$container/Documents/fps-trace.txt")
 fi
 
-TEST_RUNNER_FACES_TOUR_DELAY=$delay xcodebuild test-without-building -project HomePad.xcodeproj -scheme HomePad \
+TEST_RUNNER_FACES_TOUR_DELAY=$delay xcodebuild test-without-building -project Airlie Home.xcodeproj -scheme Airlie Home \
   -configuration Release -destination "platform=iOS Simulator,id=$sim" -derivedDataPath .build/DerivedData-Profile \
   -resultBundlePath "$out/tour.xcresult" -only-testing:HomePadUITests/FacesPerfUITests/testFacesAppTour \
   > "$out/test.log" 2>&1 &

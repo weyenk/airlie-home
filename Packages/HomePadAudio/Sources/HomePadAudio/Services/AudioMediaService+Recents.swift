@@ -2,7 +2,7 @@ import Foundation
 import HomePadCore
 import MusicKit
 
-/// Playing and opening what the person using HomePad played lately.
+/// Playing and opening what the person using Airlie Home played lately.
 extension AudioMediaService {
     /// Plays a Recently Played item again, from its source.
     func playRecent(_ item: RecentMusicItem) async {

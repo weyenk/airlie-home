@@ -104,7 +104,7 @@ public extension EnvironmentValues {
     @Entry var controlCornerRadius: CGFloat = Theme.Radius.card
 
     /// Where a face's content starts from the face's own edges, so faces line
-    /// up with the rest of HomePad. The ambient screen adds its burn-in overscan.
+    /// up with the rest of Airlie Home. The ambient screen adds its burn-in overscan.
     @Entry var faceInsets: EdgeInsets = Theme.Spacing.screenContent
 
     /// The part of `faceInsets.top` the Now Playing pill takes while the face

@@ -155,9 +155,9 @@ final class FaceRecognitionService {
         setEnrollmentFlag(memberID, false)
     }
 
-    /// A person took the household's ID for them as this HomePad joined the
+    /// A person took the household's ID for them as this Airlie Home joined the
     /// household's shared setup. Their face data here moves to that ID, so
-    /// this HomePad keeps recognizing them. It never leaves this iPad.
+    /// this Airlie Home keeps recognizing them. It never leaves this iPad.
     func moveMember(from old: UUID, to new: UUID) {
         do {
             try store?.move(from: old, to: new)

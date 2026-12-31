@@ -1,11 +1,11 @@
 import Foundation
 
-/// What one HomePad calls each of its HomeKit objects: for each `hk:` ID, the
-/// home, room, name and kind it has there. Every HomePad shares its own with
-/// the household's other HomePads, which find their own object with the same
+/// What one Airlie Home calls each of its HomeKit objects: for each `hk:` ID, the
+/// home, room, name and kind it has there. Every Airlie Home shares its own with
+/// the household's other Airlie Homes, which find their own object with the same
 /// home, room, name and kind (`HomeKitIDMatcher`). HomeKit gives one accessory
 /// a different identifier on every iPad, so this is how an ID saved on one
-/// HomePad (a favorite, a widget's accessory, a face's camera) shows the same
+/// Airlie Home (a favorite, a widget's accessory, a face's camera) shows the same
 /// thing on the others.
 ///
 /// It covers every home, not only the one shown, so references made while
@@ -40,7 +40,7 @@ struct HomeKitDirectory: Codable, Equatable, Sendable {
             self.accessory = accessory
         }
 
-        /// What two HomePads compare: the kind, home, room and name, each as
+        /// What two Airlie Homes compare: the kind, home, room and name, each as
         /// people would read it.
         var key: Key {
             Key(kind: kind, home: Self.normalized(home), room: Self.normalized(room ?? ""), name: Self.normalized(name))

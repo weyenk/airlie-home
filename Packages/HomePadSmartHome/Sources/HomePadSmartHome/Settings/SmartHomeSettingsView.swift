@@ -2,7 +2,7 @@ import HomePadCore
 import HomePadUI
 import SwiftUI
 
-/// The "Smart Home" settings pane: Home Assistant, this HomePad as a device in
+/// The "Smart Home" settings pane: Home Assistant, this Airlie Home as a device in
 /// Home Assistant, Apple Home, the Home layout, the doorbell and dashboards, as
 /// one grouped Settings list.
 struct SmartHomeSettingsView: View {

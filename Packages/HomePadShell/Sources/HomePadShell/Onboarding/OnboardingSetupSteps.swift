@@ -17,7 +17,7 @@ struct OnboardingFaceStep: View {
         OnboardingStepLayout(
             systemImage: "clock.fill",
             title: "Choose a Face",
-            message: "The face is what HomePad shows when nobody is using it. Everyone can pick their own later."
+            message: "The face is what Airlie Home shows when nobody is using it. Everyone can pick their own later."
         ) {
             ViewThatFits(in: .horizontal) {
                 faceRow(selected: selected)

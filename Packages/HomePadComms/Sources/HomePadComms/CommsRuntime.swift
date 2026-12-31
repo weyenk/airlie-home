@@ -20,7 +20,7 @@ public final class CommsRuntime {
         self.credentials = credentials
     }
 
-    /// A person took the ID the household knows them by, as this HomePad
+    /// A person took the ID the household knows them by, as this Airlie Home
     /// joined a household that already had them. Their Mac hub and saved
     /// conversations here stay theirs, on this iPad only.
     func moveMember(from old: UUID, to new: UUID) {

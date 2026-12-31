@@ -7,7 +7,7 @@ public enum FindMyOwnerChoice: Codable, Hashable, Sendable {
     case member(UUID)
     /// Belongs to nobody in the household, such as a shared iPad. Only admins see it.
     case nobody
-    /// Never shown in HomePad.
+    /// Never shown in Airlie Home.
     case hidden
 }
 

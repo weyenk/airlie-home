@@ -7,7 +7,7 @@ struct DoorbellSettingsSection: View {
     @Environment(UnifiedSmartHomeService.self) private var service
     @Environment(AppServices.self) private var services
 
-    /// Picked on any HomePad, so read as this HomePad knows them.
+    /// Picked on any Airlie Home, so read as this Airlie Home knows them.
     private var doorbell: Binding<DoorbellSettings> {
         Binding(get: { service.doorbell }, set: { service.doorbell = $0 })
     }
@@ -51,7 +51,7 @@ struct DoorbellSettingsSection: View {
         } header: {
             Text("Doorbell")
         } footer: {
-            Text("Automatic uses doorbell events from Home Assistant and Apple Home, the camera on the same device, and a lock in the same room. The chime plays on this HomePad and stays silent during Quiet Hours.")
+            Text("Automatic uses doorbell events from Home Assistant and Apple Home, the camera on the same device, and a lock in the same room. The chime plays on this Airlie Home and stays silent during Quiet Hours.")
         }
     }
 

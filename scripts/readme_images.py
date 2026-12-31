@@ -7,7 +7,7 @@
     python3 scripts/readme_images.py --shots board    # recapture one shot, recompose its images
     python3 scripts/readme_images.py --shots up-next  # the same for a sheet
 
-Each shot launches HomePad with debug launch arguments (see the package READMEs),
+Each shot launches Airlie Home with debug launch arguments (see the package READMEs),
 so the images are reproducible. Shots are framed as rounded iPad screens and laid
 on a dark banner, one image per README section or two for a long one.
 
@@ -49,7 +49,7 @@ CLOCK = os.environ.get("HOMEPAD_README_CLOCK", "09:41")
 FAKE_CLOCK_SOURCE = os.path.join(ROOT, "scripts", "fake-clock", "FakeClock.c")
 FAKE_CLOCK_LIBRARY = os.path.join(ROOT, ".build", "fake-clock", "FakeClock.dylib")
 BUNDLE_ID = "com.kruswicki.homepad"
-# Capture in landscape (how a HomePad usually sits). The simulator cannot rotate,
+# Capture in landscape (how an Airlie Home usually sits). The simulator cannot rotate,
 # so the shell lays itself out sideways and the capture is rotated back upright.
 LANDSCAPE = os.environ.get("HOMEPAD_README_PORTRAIT") is None
 
@@ -285,8 +285,8 @@ def capture_sheets(names, start):
         result = os.path.join(work, "shots.xcresult")
         # HOMEPAD_SIM is a simulator's name or its identifier. Two simulators can share a name.
         destination = f"id={SIM}" if re.fullmatch(r"[0-9A-F]{8}(-[0-9A-F]{4}){3}-[0-9A-F]{12}", SIM) else f"name={SIM}"
-        command = [os.path.join(ROOT, "scripts", "build-slot.sh"), "xcodebuild", "-project", "HomePad.xcodeproj",
-                   "-scheme", "HomePad", "-destination", f"platform=iOS Simulator,{destination}",
+        command = [os.path.join(ROOT, "scripts", "build-slot.sh"), "xcodebuild", "-project", "Airlie Home.xcodeproj",
+                   "-scheme", "Airlie Home", "-destination", f"platform=iOS Simulator,{destination}",
                    "-derivedDataPath", os.path.join(".build", "DerivedData-UITests"), "-resultBundlePath", result,
                    *[f"-only-testing:HomePadUITests/ReadmeShotsUITests/{SHEETS[n]}" for n in names], "test"]
         log = []

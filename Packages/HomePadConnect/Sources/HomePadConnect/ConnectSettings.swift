@@ -5,13 +5,13 @@ import HomePadCore
 public enum ConnectSettings {
     // Identity on the peer link. Device-local, never synced.
     static let deviceID = SettingKey<String>("connect.deviceID", default: "")
-    /// The room this HomePad lives in ("Kitchen"). Used for "Intercom from Kitchen",
-    /// and by Home Assistant for this HomePad's name, so it lives in Core.
+    /// The room this Airlie Home lives in ("Kitchen"). Used for "Intercom from Kitchen",
+    /// and by Home Assistant for this Airlie Home's name, so it lives in Core.
     public static let roomName = CoreSettings.roomName
     public static let linkEnabled = SettingKey<Bool>("connect.link.enabled", default: true)
-    /// The household this HomePad hosts: it showed a pairing code for it, the
+    /// The household this Airlie Home hosts: it showed a pairing code for it, the
     /// first of which made the household's key. Its setup wins when two
-    /// HomePads first share one (`SetupStanding`).
+    /// Airlie Homes first share one (`SetupStanding`).
     static let hostedHousehold = SettingKey<String>("connect.setup.hostedHousehold", default: "")
 
     // Intercom.
@@ -34,7 +34,7 @@ public enum ConnectSettings {
     // Family Board.
     public static let boardICloudSync = SettingKey<Bool>("connect.board.iCloud", default: true)
 
-    // Companion music. Device-local: what this phone searched for on HomePads, newest first.
+    // Companion music. Device-local: what this phone searched for on Airlie Homes, newest first.
     public static let musicRecentSearches = SettingKey<[String]>("connect.music.recentSearches", default: [])
 
     // Shortcuts app.

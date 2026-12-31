@@ -1,4 +1,4 @@
-# HomePad build commands. Run `make help`.
+# Airlie Home build commands. Run `make help`.
 SIM ?= iPad Pro 13-inch (M5)
 DERIVED := .build/DerivedData
 PROJECT := HomePad.xcodeproj

@@ -1,7 +1,7 @@
 import Foundation
 import HomePadCore
 
-/// Everything the sensors are made from, read from the services HomePad
+/// Everything the sensors are made from, read from the services Airlie Home
 /// already has: presence, the household, the kiosk and the registry. Plain
 /// values, so the sensors are tested without the services.
 struct MobileAppSensorInputs: Equatable {
@@ -16,7 +16,7 @@ struct MobileAppSensorInputs: Equatable {
     var appID: String?
     var appTitle: String?
 
-    /// The HomePad as it is right now.
+    /// The Airlie Home as it is right now.
     @MainActor
     static func current(services: AppServices, registry: ModuleRegistry?) -> MobileAppSensorInputs {
         let kiosk = services.kioskStatus
@@ -113,7 +113,7 @@ struct MobileAppSensorInputs: Equatable {
         }
     }
 
-    /// Lux while a camera measures it, with the level HomePad sorts it into.
+    /// Lux while a camera measures it, with the level Airlie Home sorts it into.
     private var roomLight: MobileAppSensorState {
         var attributes: [String: JSONValue] = [:]
         if let level = presence.ambientLight { attributes["level"] = .string(level.rawValue) }

@@ -46,7 +46,7 @@ struct MirrorAppView: View {
             explanation(framing: framing)
         case .denied:
             PermissionPrompt(
-                "Camera Access Is Off", message: "Allow camera access for HomePad in Settings to use Mirror.",
+                "Camera Access Is Off", message: "Allow camera access for Airlie Home in Settings to use Mirror.",
                 systemImage: "camera.fill", state: .denied
             )
             .background(.black)

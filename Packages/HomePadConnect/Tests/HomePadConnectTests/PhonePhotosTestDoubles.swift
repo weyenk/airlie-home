@@ -4,7 +4,7 @@ import HomePadCore
 import Testing
 @testable import HomePadConnect
 
-/// A HomePad and Kyle's iPhone joined in memory for phone visits, after the
+/// An Airlie Home and Kyle's iPhone joined in memory for phone visits, after the
 /// iPhone linked to Kyle. Every message crosses `MessageCodec` and carries the
 /// session it came on, like a sealed session. Both carry photos and
 /// calendars, wired as `ConnectRuntime` wires them.
@@ -137,7 +137,7 @@ final class PhoneLoop {
         }
     }
 
-    /// Links the phone to Kyle, with Kyle at the HomePad.
+    /// Links the phone to Kyle, with Kyle at the Airlie Home.
     func link() async throws {
         await approvals.requestState(of: pad.id)
         await settle()
@@ -155,7 +155,7 @@ final class PhoneLoop {
         await settle()
     }
 
-    /// Shares these of the phone's calendars and lists with the HomePad, linking first if needed.
+    /// Shares these of the phone's calendars and lists with the Airlie Home, linking first if needed.
     func shareCalendars(_ calendarIDs: [String] = ["home", "work"], lists listIDs: [String] = ["errands"]) async throws {
         if approvals.linkedMember(on: pad.id) == nil { try await link() }
         for calendar in store.calendars() where calendarIDs.contains(calendar.id) {

@@ -4,7 +4,7 @@ import MusicKit
 
 /// Playing Apple Music on this iPad: whole items, a list from a chosen song,
 /// Play Next and Play Later, and adding to the library. Every new queue
-/// belongs to the person using HomePad and goes in their Recently Played.
+/// belongs to the person using Airlie Home and goes in their Recently Played.
 extension AudioMediaService {
     /// Starts Apple Music as the active person's queue. `start` builds and plays
     /// it, and `recent` goes in their Recently Played.

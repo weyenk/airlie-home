@@ -2,7 +2,7 @@ import HomePadCore
 import HomePadUI
 import SwiftUI
 
-/// The Faces app, HomePad's "My Faces": the saved faces for the household or
+/// The Faces app, Airlie Home's "My Faces": the saved faces for the household or
 /// for one member. Tap a face to show it. Customize under each face opens the
 /// editor, Add Face opens the gallery of all faces, and holding a face offers
 /// Customize and Remove. It reopens on the owner it was showing, or everyone's

@@ -26,7 +26,7 @@ final class SystemSpeechOutput: NSObject, SpeechOutput {
         super.init()
         synthesizer.delegate = self
         // The voice speaks in its own system audio session, the way Siri does, and
-        // music lowers under it. In HomePad's session it took the audio from Apple
+        // music lowers under it. In Airlie Home's session it took the audio from Apple
         // Music's player, which paused the song a request had just started.
         synthesizer.usesApplicationAudioSession = false
     }

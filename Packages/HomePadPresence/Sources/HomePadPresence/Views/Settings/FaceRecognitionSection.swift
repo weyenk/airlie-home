@@ -40,7 +40,7 @@ struct FaceRecognitionSection: View {
         } header: {
             Text("Face Recognition")
         } footer: {
-            Text("Recognizes up to \(Household.maxMembers) people on this iPad and unlocks their personal content. While someone stays recognized, it learns how they look from new angles and distances. Face data is encrypted, stays on this iPad, is never synced to iCloud or to the household's other HomePads, and is deleted when a person is removed. People added on another HomePad set up their face here too. Recognition can be fooled by look-alikes and family resemblance, so keep sensitive actions behind Face ID.")
+            Text("Recognizes up to \(Household.maxMembers) people on this iPad and unlocks their personal content. While someone stays recognized, it learns how they look from new angles and distances. Face data is encrypted, stays on this iPad, is never synced to iCloud or to the household's other Airlie Homes, and is deleted when a person is removed. People added on another Airlie Home set up their face here too. Recognition can be fooled by look-alikes and family resemblance, so keep sensitive actions behind Face ID.")
         }
     }
 
@@ -72,7 +72,7 @@ struct FaceRecognitionSection: View {
     }
 
     private func status(enrolled: Bool, learned: Int) -> String {
-        guard enrolled else { return "Not set up on this HomePad yet" }
+        guard enrolled else { return "Not set up on this Airlie Home yet" }
         switch learned {
         case 0: return "Face set up"
         case 1: return "Face set up, 1 learned look"

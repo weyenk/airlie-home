@@ -15,8 +15,8 @@ final class HomeKitBackend: SmartHomeBackendDriver {
     private(set) var accessories: [HomeAccessory] = []
     private(set) var scenes: [HomeScene] = []
     private(set) var cameras: [HomeCamera] = []
-    /// What this HomePad calls each HomeKit object in every home, which the
-    /// household's other HomePads use to read the IDs it saves. Nil until
+    /// What this Airlie Home calls each HomeKit object in every home, which the
+    /// household's other Airlie Homes use to read the IDs it saves. Nil until
     /// Apple Home has loaded, and while it is not connected.
     private(set) var directory: HomeKitDirectory?
 

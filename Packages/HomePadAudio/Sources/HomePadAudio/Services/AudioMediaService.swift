@@ -3,14 +3,14 @@ import HomePadCore
 import HomePadUI
 import Observation
 
-/// HomePad's `MediaService`: one place that knows what plays, where it plays,
+/// Airlie Home's `MediaService`: one place that knows what plays, where it plays,
 /// and how to control it.
 ///
 /// - Local sources play on this iPad, one at a time. Apple Music
 ///   (`ApplicationMusicPlayer`) and the synced library (`applicationQueuePlayer`)
 ///   play in Apple's own player, with its own audio session and AirPlay speakers.
 ///   Internet radio (`AVPlayer`) and sleep sounds (an output-only `AVAudioEngine`)
-///   play in HomePad's session and follow its route.
+///   play in Airlie Home's session and follow its route.
 /// - Remote speakers (Music Assistant players, Sonos and other Home Assistant
 ///   players) play on their own. Transport and volume follow `focus`.
 /// - The Music source is a curated choice (`MusicSource`): This iPad, or Music
@@ -58,9 +58,9 @@ public final class AudioMediaService: MediaService {
     /// plays to. Spotify's sound follows the iPad's system route, not Apple's
     /// long-form one (`MusicAirPlayVolume.Route`).
     let spotifyVolume = MusicAirPlayVolume(route: .system)
-    /// What HomePad tells the person when Spotify cannot play on this iPad yet (`SpotifyWake`).
+    /// What Airlie Home tells the person when Spotify cannot play on this iPad yet (`SpotifyWake`).
     var spotifyNotice: SpotifyWake?
-    /// Waits for the Spotify app HomePad opened to join Connect, then plays what was asked.
+    /// Waits for the Spotify app Airlie Home opened to join Connect, then plays what was asked.
     @ObservationIgnored var spotifyWakeTask: Task<Void, Never>?
     /// The Apple Music library of the account on this iPad, for the Library section.
     let appleMusicLibrary = AppleMusicLibrary()
@@ -87,7 +87,7 @@ public final class AudioMediaService: MediaService {
     var lastError: String?
     /// Bumped when a held Now Playing state expires, so screens read it again.
     var holdRevision = 0
-    /// True while HomePad's own player is lowered for a spoken request, until
+    /// True while Airlie Home's own player is lowered for a spoken request, until
     /// `restoreAfterVoice` brings it back up.
     @ObservationIgnored var isDuckedForVoice = false
     /// Whose queue and place the iPad's player holds (`+Members`).
@@ -231,9 +231,9 @@ public final class AudioMediaService: MediaService {
         }
     }
 
-    /// Where the music in focus plays, when HomePad can tell. Apple's player picks
+    /// Where the music in focus plays, when Airlie Home can tell. Apple's player picks
     /// its own AirPlay speakers, so for Apple Music and the library this is their
-    /// name from `musicVolume`: HomePad's own route ("iPad") was shown while the
+    /// name from `musicVolume`: Airlie Home's own route ("iPad") was shown while the
     /// HomePods played.
     var musicOutputName: String? {
         if transportTarget == .spotify { return spotifyOutputName }
@@ -241,7 +241,7 @@ public final class AudioMediaService: MediaService {
         return playsInApplesPlayer ? musicVolume.speakerName : routes.currentRouteName
     }
 
-    /// A label for where music plays: "Speakers" when HomePad cannot tell.
+    /// A label for where music plays: "Speakers" when Airlie Home cannot tell.
     public var currentRouteName: String { musicOutputName ?? "Speakers" }
 
     // MARK: Lifecycle helpers
@@ -259,8 +259,8 @@ public final class AudioMediaService: MediaService {
     /// Claims the session and undoes a finished sleep timer's fade, which would otherwise leave the source silent.
     ///
     /// Apple Music and the music library play in Apple's own player, which has
-    /// its own audio session and AirPlay route, so HomePad claims nothing for
-    /// them. A claim made HomePad's session one that does not mix, and the
+    /// its own audio session and AirPlay route, so Airlie Home claims nothing for
+    /// them. A claim made Airlie Home's session one that does not mix, and the
     /// player starting then interrupted it, which silenced the microphone and the
     /// wake word for as long as the music played.
     func prepareToPlay() {

@@ -37,7 +37,7 @@ public enum KitchenSettings {
     public static let servingChoices = [1, 2, 3, 4, 6, 8]
     public static let unitSystem = SettingKey<UnitSystem>("kitchen.unitSystem", default: .original, syncsWithICloud: true)
     public static let rangedTime = SettingKey<RangedTimeChoice>("kitchen.rangedTime", default: .shortest, syncsWithICloud: true)
-    /// Ring timers and wake-up alarms with AlarmKit while HomePad is in the background.
+    /// Ring timers and wake-up alarms with AlarmKit while Airlie Home is in the background.
     public static let backgroundAlarms = SettingKey<Bool>("kitchen.backgroundAlarms", default: true)
     public static let liveActivities = SettingKey<Bool>("kitchen.liveActivities", default: true)
 

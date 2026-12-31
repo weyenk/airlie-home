@@ -1,12 +1,12 @@
 import Foundation
 
-/// On a phone: which HomePad sessions may read which kinds of its owner's
+/// On a phone: which Airlie Home sessions may read which kinds of its owner's
 /// data. A pure state machine with no sockets, PhotoKit or EventKit, so every
 /// rule is unit tested.
 ///
-/// A HomePad earns a grant in two steps on one sealed session. Its hello gets
+/// An Airlie Home earns a grant in two steps on one sealed session. Its hello gets
 /// a fresh nonce, and its signature over that nonce with the key the phone kept
-/// when it linked opens the kinds the person shares with that HomePad, to that
+/// when it linked opens the kinds the person shares with that Airlie Home, to that
 /// session only. A new session with the same device ID, which any household
 /// device could open, starts with nothing.
 struct PhoneGrantBook {
@@ -16,15 +16,15 @@ struct PhoneGrantBook {
         var sessionID: UUID
     }
 
-    /// What the phone knows about the HomePad that says hello.
+    /// What the phone knows about the Airlie Home that says hello.
     struct HomePadTrust {
-        /// The member this phone is linked to on that HomePad.
+        /// The member this phone is linked to on that Airlie Home.
         var linkedMemberID: UUID?
-        /// The kinds the person shares with that HomePad.
+        /// The kinds the person shares with that Airlie Home.
         var sharing: Set<PhoneDataKind>
-        /// The kinds HomePad on this phone may read: the photo library, Calendar, Reminders.
+        /// The kinds Airlie Home on this phone may read: the photo library, Calendar, Reminders.
         var readable: Set<PhoneDataKind>
-        /// The HomePad's public key, kept when the phone linked.
+        /// The Airlie Home's public key, kept when the phone linked.
         var homePadKey: Data?
     }
 
@@ -46,7 +46,7 @@ struct PhoneGrantBook {
     private var grants: [Session: Grant] = [:]
 
     /// Answers a hello: a challenge to sign, or why not. The kinds it will
-    /// open are the ones asked for that the person shares and HomePad can read.
+    /// open are the ones asked for that the person shares and Airlie Home can read.
     mutating func hello(_ hello: PhoneVisitHello, on session: Session, trust: HomePadTrust, now: Date) -> Result<PhoneVisitChallenge, PhoneVisitRefusal> {
         prune(now: now)
         guard let linked = trust.linkedMemberID, linked == hello.memberID else { return .failure(.notLinked) }
@@ -65,7 +65,7 @@ struct PhoneGrantBook {
         return .success(challenge)
     }
 
-    /// Checks the HomePad's signature and returns the kinds opened. A
+    /// Checks the Airlie Home's signature and returns the kinds opened. A
     /// challenge is used once, on the session it was issued to, within its lifetime.
     mutating func open(_ open: PhoneVisitOpen, on session: Session, phoneID: String, trust: HomePadTrust, now: Date) -> Result<Set<PhoneDataKind>, PhoneVisitRefusal> {
         prune(now: now)

@@ -2,7 +2,7 @@ import HomePadCore
 import HomePadUI
 import SwiftUI
 
-/// Remote control for one HomePad: its music, switch its face or app, run timers, ask the assistant.
+/// Remote control for one Airlie Home: its music, switch its face or app, run timers, ask the assistant.
 struct HomePadRemoteView: View {
     @Environment(ConnectRuntime.self) private var connect
     let peer: PeerDevice

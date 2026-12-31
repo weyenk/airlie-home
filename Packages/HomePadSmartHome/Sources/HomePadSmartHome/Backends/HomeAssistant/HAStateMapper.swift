@@ -1,7 +1,7 @@
 import Foundation
 import HomePadCore
 
-/// Turns Home Assistant entity states into HomePad's backend-neutral models.
+/// Turns Home Assistant entity states into Airlie Home's backend-neutral models.
 /// Pure and synchronous, so it is easy to test against fixture JSON.
 enum HAStateMapper {
     struct Context {

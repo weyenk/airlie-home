@@ -2,7 +2,7 @@ import HomePadCore
 import HomePadUI
 import SwiftUI
 
-/// The Intercom app on a HomePad: push to talk on the left, history on the right.
+/// The Intercom app on an Airlie Home: push to talk on the left, history on the right.
 struct IntercomAppView: View {
     @Environment(ConnectRuntime.self) private var connect
 
@@ -31,8 +31,8 @@ struct IntercomAppView: View {
 
     private var setupHint: some View {
         StatusBanner(connect.link.household == nil
-                     ? "Pair your other HomePads, iPhone and Mac in Settings, Devices & Sharing to talk to them."
-                     : "No other HomePads are reachable right now. Messages reach them once they are on this Wi-Fi.",
+                     ? "Pair your other Airlie Homes, iPhone and Mac in Settings, Devices & Sharing to talk to them."
+                     : "No other Airlie Homes are reachable right now. Messages reach them once they are on this Wi-Fi.",
                      systemImage: "info.circle.fill", tint: .secondary)
     }
 }

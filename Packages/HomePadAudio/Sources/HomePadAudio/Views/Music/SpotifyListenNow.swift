@@ -68,9 +68,9 @@ struct SpotifyStatusNote: View {
         case .needsClientID:
             "Add your Spotify client ID in Settings, under Audio and AirPlay. The steps are there."
         case .signedOut, .signingIn:
-            "Sign in once in Settings, under Audio and AirPlay. The Spotify app on this iPad then plays to your AirPlay speakers, and HomePad browses and controls it."
+            "Sign in once in Settings, under Audio and AirPlay. The Spotify app on this iPad then plays to your AirPlay speakers, and Airlie Home browses and controls it."
         case .problem(let problem) where problem.needsSignIn && media.spotify.owner?.memberID != nil:
-            "Spotify ended your sign-in. Sign in again from HomePad on your iPhone, under My Spotify, or in Settings, under Audio and AirPlay, while HomePad recognizes you."
+            "Spotify ended your sign-in. Sign in again from Airlie Home on your iPhone, under My Spotify, or in Settings, under Audio and AirPlay, while Airlie Home recognizes you."
         case .problem(let problem):
             problem.localizedDescription
         default:
@@ -81,7 +81,7 @@ struct SpotifyStatusNote: View {
 
 /// The Spotify app on this iPad is not a Connect device right now: closed,
 /// asleep after it stopped, or not yet met. Says what to do, with Open Spotify
-/// when iPadOS allows HomePad to open it.
+/// when iPadOS allows Airlie Home to open it.
 struct SpotifyHereBanner: View {
     @Environment(AudioMediaService.self) private var media
     @State private var isGuidedAccess = UIAccessibility.isGuidedAccessEnabled
@@ -110,8 +110,8 @@ struct SpotifyHereBanner: View {
         switch advice {
         case .openSpotify:
             media.spotify.hereState == .unknown
-                ? "Open Spotify on this iPad and play any song for a few seconds, so HomePad learns which Spotify device this iPad is."
-                : "Spotify plays here through the Spotify app. Play anything and HomePad opens it, or open it now."
+                ? "Open Spotify on this iPad and play any song for a few seconds, so Airlie Home learns which Spotify device this iPad is."
+                : "Spotify plays here through the Spotify app. Play anything and Airlie Home opens it, or open it now."
         case .leaveGuidedAccess, .installSpotify, .notIdentified, .signedInAsOther:
             advice.message
         }

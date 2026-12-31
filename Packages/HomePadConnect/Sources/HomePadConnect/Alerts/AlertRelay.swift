@@ -1,7 +1,7 @@
 import Foundation
 import HomePadCore
 
-/// Body of an `.alert` message from a HomePad to its companions.
+/// Body of an `.alert` message from an Airlie Home to its companions.
 struct AlertBody: Codable, Equatable {
     var alert: RelayedAlert
     var title: String
@@ -9,9 +9,9 @@ struct AlertBody: Codable, Equatable {
     var fromName: String
 }
 
-/// On a HomePad: forwards smoke, carbon monoxide and doorbell events to the
+/// On an Airlie Home: forwards smoke, carbon monoxide and doorbell events to the
 /// household's iPhones and Macs, and optionally to a Home Assistant notify
-/// service so phones hear about it even when HomePad is not running on them.
+/// service so phones hear about it even when Airlie Home is not running on them.
 @MainActor
 final class AlertRelay {
     /// The same alert is relayed at most once per this many seconds.
@@ -75,8 +75,8 @@ final class AlertRelay {
 
     static func message(for alert: RelayedAlert, room: String) -> String {
         switch alert {
-        case .smoke: "HomePad in the \(room) hears a smoke alarm."
-        case .carbonMonoxide: "HomePad in the \(room) hears a carbon monoxide alarm."
+        case .smoke: "Airlie Home in the \(room) hears a smoke alarm."
+        case .carbonMonoxide: "Airlie Home in the \(room) hears a carbon monoxide alarm."
         case .doorbell: "Someone is at the door."
         }
     }

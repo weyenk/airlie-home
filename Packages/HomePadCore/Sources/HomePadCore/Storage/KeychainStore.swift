@@ -3,7 +3,7 @@ import Security
 
 /// Secrets storage (AI provider API keys, Home Assistant tokens).
 /// With `synchronizable` the item rides iCloud Keychain to the user's other
-/// devices, so entering a key once on the iPhone companion fills every HomePad.
+/// devices, so entering a key once on the iPhone companion fills every Airlie Home.
 /// With `thisDeviceOnly` the item never leaves this device: it does not sync,
 /// and a backup restored to another device does not bring it back.
 public struct KeychainStore: Sendable {

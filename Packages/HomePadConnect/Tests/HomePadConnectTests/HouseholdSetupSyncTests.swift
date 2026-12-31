@@ -3,13 +3,13 @@ import HomePadCore
 import Testing
 @testable import HomePadConnect
 
-/// Two or three HomePads in memory, joined by `SetupNetwork`, sharing their setup.
+/// Two or three Airlie Homes in memory, joined by `SetupNetwork`, sharing their setup.
 @MainActor
 @Suite struct HouseholdSetupSyncTests {
     private let installedEarly = Date(timeIntervalSince1970: 1_700_000_000)
     private let installedLate = Date(timeIntervalSince1970: 1_750_000_000)
 
-    /// The household's first HomePad with Kyle and Sam, and a HomePad set up
+    /// The household's first Airlie Home with Kyle and Sam, and an Airlie Home set up
     /// on its own later with its own Kyle and Alex, before they share.
     private struct TwoHomePads {
         let network: SetupNetwork
@@ -67,7 +67,7 @@ import Testing
         // The household's setup wins where it has one.
         #expect(office.layouts[.member(home.kyle)] == "kitchen layout for Kyle")
         #expect(office.layouts[.household] == "kitchen guest layout")
-        // What the household lacked comes from the HomePad that joined.
+        // What the household lacked comes from the Airlie Home that joined.
         #expect(kitchen.layouts[.member(home.alex)] == "office layout for Alex")
         #expect(kitchen.wallpapers[.member(home.kyle)] == "ocean")
         #expect(office.layouts[.member(home.officeKyle)] == nil)

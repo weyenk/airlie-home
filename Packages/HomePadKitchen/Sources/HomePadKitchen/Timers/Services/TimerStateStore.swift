@@ -2,7 +2,7 @@ import Foundation
 import HomePadCore
 
 /// Saves timers as JSON so they survive relaunches. Running timers store their
-/// end date, so time keeps passing while HomePad is closed.
+/// end date, so time keeps passing while Airlie Home is closed.
 public struct TimerStateStore: Sendable {
     public let fileURL: URL
 

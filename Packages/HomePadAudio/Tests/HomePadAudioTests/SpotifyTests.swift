@@ -206,7 +206,7 @@ import Testing
     }
 
     /// Spotify shows up as a source only once it is turned on and an account
-    /// is linked for whoever uses HomePad.
+    /// is linked for whoever uses Airlie Home.
     @Test func spotifyIsASourceOnlyWhenTurnedOnWithAnAccount() {
         let settings = SettingsStore(defaults: UserDefaults(suiteName: "audio.spotify.\(UUID())")!)
         let services = AppServices(settings: settings)

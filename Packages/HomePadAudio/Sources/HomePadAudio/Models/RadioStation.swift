@@ -1,10 +1,10 @@
 import Foundation
 
-/// An internet radio stream HomePad can play with `AVPlayer`.
+/// An internet radio stream Airlie Home can play with `AVPlayer`.
 public struct RadioStation: Identifiable, Codable, Hashable, Sendable {
     /// Where a station came from.
     public enum Origin: String, Codable, Sendable {
-        case curated        // built into HomePad
+        case curated        // built into Airlie Home
         case radioBrowser   // found through the Radio Browser directory
         case custom         // added by URL
     }

@@ -2,7 +2,7 @@ import Foundation
 import HomePadCore
 
 extension HAStateMapper {
-    /// Domain-specific kind, capabilities and state. Nil for domains HomePad does not show as tiles.
+    /// Domain-specific kind, capabilities and state. Nil for domains Airlie Home does not show as tiles.
     static func mapDomain(_ state: HAState, context: Context) -> Mapped? {
         switch state.domain {
         case "light": return light(state)
@@ -44,7 +44,7 @@ extension HAStateMapper {
         if state.supports(HAFeature.fanSetSpeed) || state["percentage"]?.doubleValue != nil {
             capabilities.insert(.brightness)
         }
-        // HomePad shows fan speed through the generic 0...1 level in `brightness`.
+        // Airlie Home shows fan speed through the generic 0...1 level in `brightness`.
         let isOn = state.state == "on"
         let level = isOn ? state["percentage"]?.doubleValue.map { $0 / 100 } : nil
         return Mapped(kind: .fan, capabilities: capabilities, state: AccessoryState(isOn: isOn, brightness: level))

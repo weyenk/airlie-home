@@ -106,7 +106,7 @@ enum SpotifyLinks {
         UIApplication.shared.open(url)
     }
 
-    /// The Spotify app's own scheme, listed in HomePad's `LSApplicationQueriesSchemes`.
+    /// The Spotify app's own scheme, listed in Airlie Home's `LSApplicationQueriesSchemes`.
     static let appURL = URL(string: "spotify:")!
 
     /// True when the Spotify app is on this iPad.

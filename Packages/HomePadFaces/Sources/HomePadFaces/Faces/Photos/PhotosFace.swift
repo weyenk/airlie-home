@@ -152,13 +152,13 @@ private struct PhotoAccessCard: View {
             EmptyView()
         case .needsAccess:
             card(title: "Show Your Photos Here",
-                 message: "HomePad can show your favorites, a shared album or photos you pick. Photos stay on this iPad.",
+                 message: "Airlie Home can show your favorites, a shared album or photos you pick. Photos stay on this iPad.",
                  action: "Allow Photos") {
                 Task { if await PhotoLibrarySource.requestAccess() { onAllowed() } }
             }
         case .denied:
             card(title: "Photos Access Is Off",
-                 message: "Turn on Photos for HomePad in Settings, Privacy and Security, Photos.", action: nil) {}
+                 message: "Turn on Photos for Airlie Home in Settings, Privacy and Security, Photos.", action: nil) {}
         case .empty:
             card(title: "No Photos Yet",
                  message: "This source has no photos. Choose another one in the Faces app.", action: nil) {}

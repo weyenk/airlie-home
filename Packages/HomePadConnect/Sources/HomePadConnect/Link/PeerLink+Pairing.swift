@@ -4,8 +4,8 @@ import Network
 
 // Household pairing with a 6-digit code.
 //
-// Host (a HomePad): `openPairingWindow()` shows a code for three minutes and
-// advertises `pair=1`. Joiner (a new iPhone, Mac or HomePad): picks the host and
+// Host (an Airlie Home): `openPairingWindow()` shows a code for three minutes and
+// advertises `pair=1`. Joiner (a new iPhone, Mac or Airlie Home): picks the host and
 // calls `join(_:code:)`. Both derive a key from the code and an ephemeral X25519
 // agreement, prove it with HMAC, and the host hands over the household key sealed
 // with that key. Five wrong codes close the window.
@@ -24,7 +24,7 @@ extension PeerLink {
             HouseholdCredentials.save(created, to: services.keychain)
             household = created
         }
-        // Devices join the HomePad that shows the code, so its setup is the one they take.
+        // Devices join the Airlie Home that shows the code, so its setup is the one they take.
         if let household { services.settings[ConnectSettings.hostedHousehold] = household.id }
         pairingWindow = window
         readvertise()
@@ -43,10 +43,10 @@ extension PeerLink {
     /// Joins the household of `hostID` with the code shown on its screen.
     public func join(_ hostID: String, code: String) async throws {
         guard let normalized = PairingCode.normalize(code) else {
-            throw PeerLinkError.pairingFailed("Enter the 6-digit code shown on the HomePad.")
+            throw PeerLinkError.pairingFailed("Enter the 6-digit code shown on the Airlie Home.")
         }
         guard let endpoint = endpoints[hostID] else {
-            throw PeerLinkError.peerUnavailable(peer(hostID)?.name ?? "That HomePad")
+            throw PeerLinkError.peerUnavailable(peer(hostID)?.name ?? "That Airlie Home")
         }
         joinContinuation?.resume(throwing: CancellationError())
         let engine = HandshakeEngine(role: .initiator, local: identity, intent: .pair,
@@ -107,9 +107,9 @@ extension PeerLink {
 
     private static func pairingError(_ error: Error?) -> PeerLinkError {
         switch error as? HandshakeError {
-        case .rejected(.wrongCode): .pairingFailed("That code did not match. Check the HomePad and try again.")
-        case .rejected(.pairingClosed), .rejected(.tooManyAttempts): .pairingFailed("That HomePad is not showing a code anymore. Open pairing on it again.")
-        case .rejected(.unsupportedVersion), .unsupportedVersion: .pairingFailed("Update HomePad on both devices, then try again.")
+        case .rejected(.wrongCode): .pairingFailed("That code did not match. Check the Airlie Home and try again.")
+        case .rejected(.pairingClosed), .rejected(.tooManyAttempts): .pairingFailed("That Airlie Home is not showing a code anymore. Open pairing on it again.")
+        case .rejected(.unsupportedVersion), .unsupportedVersion: .pairingFailed("Update Airlie Home on both devices, then try again.")
         default: .pairingFailed("Pairing did not finish. Make sure both devices are on the same Wi-Fi.")
         }
     }

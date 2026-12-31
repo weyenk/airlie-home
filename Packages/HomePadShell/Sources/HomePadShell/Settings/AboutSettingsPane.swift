@@ -10,7 +10,7 @@ struct AboutSettingsPane: View {
 
     var body: some View {
         Form {
-            Section("HomePad") {
+            Section("Airlie Home") {
                 LabeledContent("Version", value: Self.version)
                 LabeledContent("Household", value: services.settings[CoreSettings.householdName])
                 LabeledContent("Assistant", value: services.assistant.activeProviderName)
@@ -34,7 +34,7 @@ struct AboutSettingsPane: View {
             } header: {
                 Text("Event Log")
             } footer: {
-                Text("The most recent events on HomePad's event bus, newest first.")
+                Text("The most recent events on Airlie Home's event bus, newest first.")
             }
         }
     }

@@ -56,7 +56,7 @@ struct DiscoverShelf: View {
 
     private func offline(_ failure: RecipeCatalogError) -> some View {
         HStack(spacing: Theme.Spacing.m) {
-            Label(failure == .offline ? "Recipe ideas appear when HomePad is online." : "Recipe ideas are not available right now.",
+            Label(failure == .offline ? "Recipe ideas appear when Airlie Home is online." : "Recipe ideas are not available right now.",
                   systemImage: failure == .offline ? "wifi.slash" : "exclamationmark.triangle")
                 .font(.headline)
                 .foregroundStyle(.secondary)

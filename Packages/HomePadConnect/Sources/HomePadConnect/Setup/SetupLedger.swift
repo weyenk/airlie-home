@@ -1,22 +1,22 @@
 import Foundation
 import HomePadCore
 
-/// What one HomePad holds of the household's shared setup: every document at
-/// the version it last saw, the household it shares with, and the HomePads it
-/// synced with. The documents are the shared copies, so this HomePad can
+/// What one Airlie Home holds of the household's shared setup: every document at
+/// the version it last saw, the household it shares with, and the Airlie Homes it
+/// synced with. The documents are the shared copies, so this Airlie Home can
 /// answer for any version it holds even while its own copy is one of this
 /// iPad's own (a photo wallpaper).
 struct SetupLedger: Equatable, Sendable {
     var documents: [SetupKey: SetupDocument] = [:]
-    /// The household whose setup this HomePad shares. Nil until it first syncs
-    /// with another HomePad of its household, and different after it joins
+    /// The household whose setup this Airlie Home shares. Nil until it first syncs
+    /// with another Airlie Home of its household, and different after it joins
     /// another household, which it then joins as a newcomer.
     var householdID: String?
-    /// The HomePads it synced with, by device ID.
+    /// The Airlie Homes it synced with, by device ID.
     var peers: [String: SetupPeer] = [:]
 }
 
-/// A HomePad this one synced with, for the status in Settings.
+/// An Airlie Home this one synced with, for the status in Settings.
 struct SetupPeer: Codable, Equatable, Sendable {
     var name: String
     var lastSync: Date
@@ -42,7 +42,7 @@ extension SetupLedger: Codable {
 }
 
 /// Saves the ledger as one JSON file in Application Support. It holds no face
-/// data and no secrets, only what every HomePad of the household shows.
+/// data and no secrets, only what every Airlie Home of the household shows.
 struct SetupLedgerFile: Sendable {
     /// Nil keeps the ledger in memory, for tests.
     let url: URL?

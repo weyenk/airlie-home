@@ -1,12 +1,12 @@
 import Foundation
 import HomePadCore
 
-/// Something a companion (or another HomePad) asks a HomePad to do.
+/// Something a companion (or another Airlie Home) asks an Airlie Home to do.
 /// Travels as the body of a `.command` message.
 ///
-/// A HomePad drops a command it cannot decode, and older HomePads do so without
+/// An Airlie Home drops a command it cannot decode, and older Airlie Homes do so without
 /// a word. Before sending, a companion checks `minimumRemoteVersion` against the
-/// HomePad's `HomePadStatus.remoteVersion`.
+/// Airlie Home's `HomePadStatus.remoteVersion`.
 public enum RemoteCommand: Codable, Equatable, Sendable {
     case showFace(id: String)
     case openApp(id: String)
@@ -15,7 +15,7 @@ public enum RemoteCommand: Codable, Equatable, Sendable {
     case cancelTimer(id: UUID)
     case ask(prompt: String)
     case runScene(id: String)
-    /// Music control through the HomePad's `services.media`. Needs `RemoteProtocol.music`.
+    /// Music control through the Airlie Home's `services.media`. Needs `RemoteProtocol.music`.
     case media(command: MediaCommand)
 
     /// The oldest `RemoteProtocol` version that understands this command.

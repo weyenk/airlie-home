@@ -9,7 +9,7 @@ import SwiftUI
 ///
 /// The highlight is the one shape every sidebar uses: `Theme.Radius.card`
 /// with continuous corners. Never let a `List` draw its own selection in a
-/// sidebar, since its radius is not on HomePad's scale.
+/// sidebar, since its radius is not on Airlie Home's scale.
 ///
 ///     Button { selection = section } label: { Label(section.title, systemImage: section.systemImage) }
 ///         .buttonStyle(.sidebarRow(isSelected: section == selection))

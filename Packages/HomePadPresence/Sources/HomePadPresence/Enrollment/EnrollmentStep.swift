@@ -4,7 +4,7 @@ import Foundation
 /// distances make recognition hold up when someone glances at the screen from
 /// the side or from where they usually sit.
 ///
-/// Traces from a HomePad in daily use show most recognition samples come from 0.7 to
+/// Traces from an Airlie Home in daily use show most recognition samples come from 0.7 to
 /// 0.9 m, where scores were about 0.1 lower than at 0.5 m, so the last two
 /// steps are taken sitting back.
 enum EnrollmentStep: Int, CaseIterable, Sendable {

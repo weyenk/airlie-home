@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Everything HomePad knows about one face kind: how to draw it and which
+/// Everything Airlie Home knows about one face kind: how to draw it and which
 /// curated options its editor offers. `FaceCatalog` lists them all.
 struct FaceDefinition: Identifiable {
     let id: String

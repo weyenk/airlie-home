@@ -1,13 +1,13 @@
 import Foundation
 import HomePadCore
 
-/// A HomePad's music as a companion sees it: what plays, where, how loud, and
+/// An Airlie Home's music as a companion sees it: what plays, where, how loud, and
 /// the speakers it can move to. Body of a `.mediaStatus` message, which a
-/// HomePad pushes to companions that sent `media.subscribe`.
+/// Airlie Home pushes to companions that sent `media.subscribe`.
 ///
 /// Kinds travel as text rather than Core's enums, so a source or speaker kind a
-/// newer HomePad adds never stops an older companion from reading the rest.
-/// A cover that only the HomePad can read (a file) rides as the message's
+/// newer Airlie Home adds never stops an older companion from reading the rest.
+/// A cover that only the Airlie Home can read (a file) rides as the message's
 /// attachment, sent again only when `Track.artworkKey` changes.
 public struct RemoteMediaStatus: Codable, Equatable, Sendable {
     /// The item that plays or is paused.
@@ -20,7 +20,7 @@ public struct RemoteMediaStatus: Codable, Equatable, Sendable {
         /// Names the cover, so a companion keeps the image it has while the cover stays the same.
         public var artworkKey: String?
         public var duration: Double?
-        /// Seconds played when the HomePad sent this status.
+        /// Seconds played when the Airlie Home sent this status.
         public var elapsed: Double?
         public var isPlaying: Bool
         /// A `MediaSourceKind` raw value, such as "appleMusic" or "radio".
@@ -57,7 +57,7 @@ public struct RemoteMediaStatus: Codable, Equatable, Sendable {
         }
     }
 
-    /// A place the HomePad can play: its own route or a speaker it controls.
+    /// A place the Airlie Home can play: its own route or a speaker it controls.
     public struct Output: Codable, Equatable, Sendable, Identifiable {
         public var id: String
         public var name: String
@@ -80,14 +80,14 @@ public struct RemoteMediaStatus: Codable, Equatable, Sendable {
         public var outputKind: AudioOutputKind? { AudioOutputKind(rawValue: kind) }
     }
 
-    /// The `RemoteProtocol` version of the HomePad that sent this.
+    /// The `RemoteProtocol` version of the Airlie Home that sent this.
     public var version: Int
     /// Nil when nothing is playing or paused.
     public var track: Track?
     /// Where the music plays, for example "Kitchen HomePod" or "Living Room and Kitchen".
     public var routeName: String
     public var outputs: [Output]
-    /// The level `MediaCommand.setVolume` changes, 0 to 1, when the HomePad knows it.
+    /// The level `MediaCommand.setVolume` changes, 0 to 1, when the Airlie Home knows it.
     public var volume: Double?
     /// True when `MediaCommand.seek` works for what plays now.
     public var canSeek: Bool

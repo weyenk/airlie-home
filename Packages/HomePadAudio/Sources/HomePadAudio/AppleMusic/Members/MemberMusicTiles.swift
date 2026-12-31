@@ -57,7 +57,7 @@ enum MemberMusicTiles {
 
     // MARK: Listen Now
 
-    /// Recently Played (what they played on HomePad, then on their own
+    /// Recently Played (what they played on Airlie Home, then on their own
     /// devices), Apple Music's recommendations for them, their playlists and
     /// what they added lately.
     static func shelves(_ library: MemberMusicLibrary, _ media: AudioMediaService) -> [MusicShelfModel] {

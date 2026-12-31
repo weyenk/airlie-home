@@ -5,7 +5,7 @@ import Testing
 @testable import HomePadConnect
 
 /// Each person's own phone photos: the wire, the phone's rules for opening
-/// its photos, and what the HomePad shows when.
+/// its photos, and what the Airlie Home shows when.
 @MainActor
 @Suite struct PhonePhotosTests {
     /// Why the phone refused, or nil when it opened.
@@ -73,7 +73,7 @@ import Testing
         noKey.homePadKey = nil
         #expect(book.hello(PhoneVisitHello(memberID: kyle), on: session, trust: noKey, now: now) == .failure(.notVerified))
 
-        // Another household device can say it is the HomePad, but cannot sign with its key.
+        // Another household device can say it is the Airlie Home, but cannot sign with its key.
         let hello = PhoneVisitHello(memberID: kyle)
         guard case .success(let challenge) = book.hello(hello, on: session, trust: trust, now: now) else { return #expect(Bool(false)) }
         let bytes = PhoneVisitOpen.signedBytes(requestID: hello.requestID, nonce: challenge.nonce, memberID: kyle, homePadID: "pad", phoneID: "phone")
@@ -198,14 +198,14 @@ import Testing
     @Test func anotherDeviceCannotReadThePhoneEvenWithTheHomePadsID() async throws {
         let loop = PhoneLoop()
         try await loop.linkAndShare()
-        // A household device opens its own session saying it is the Kitchen HomePad.
+        // A household device opens its own session saying it is the Kitchen Airlie Home.
         var impostor = loop.pad
         impostor.sessionID = UUID()
         let hello = PhoneVisitHello(memberID: loop.kyle.id)
         loop.toPhone(try loop.padLink.message(.visitHello, hello), from: impostor)
         await loop.settle()
         let challenge = try #require(try loop.sentToPad(.visitChallenge).last?.content(PhoneVisitChallenge.self))
-        // It signs with its own key, not the HomePad's.
+        // It signs with its own key, not the Airlie Home's.
         let bytes = PhoneVisitOpen.signedBytes(requestID: hello.requestID, nonce: challenge.nonce, memberID: loop.kyle.id,
                                            homePadID: loop.pad.id, phoneID: loop.phoneDevice.id)
         let open = PhoneVisitOpen(requestID: hello.requestID, signature: try P256.Signing.PrivateKey().signature(for: bytes).rawRepresentation)

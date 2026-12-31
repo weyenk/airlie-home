@@ -19,7 +19,7 @@ extension SettingKey: Sendable where Value: Sendable {}
 
 /// Non-secret settings. Secrets (API keys, tokens) go in `KeychainStore`.
 /// Values are JSON-encoded into UserDefaults, and optionally mirrored to
-/// `NSUbiquitousKeyValueStore` so a second HomePad or the iPhone companion
+/// `NSUbiquitousKeyValueStore` so a second Airlie Home or the iPhone companion
 /// picks them up.
 ///
 /// Reads are decoded once and kept until the key is written, reset or changed
@@ -110,7 +110,7 @@ public final class SettingsStore {
     }
 
     /// Stops taking a key's value from iCloud. A key that moved to the
-    /// household's own sharing between HomePads (Connect's peer link) calls
+    /// household's own sharing between Airlie Homes (Connect's peer link) calls
     /// this, so an older copy another device still writes to iCloud never
     /// overwrites what the household shares.
     public func stopICloudSync(forKeyNamed name: String) {

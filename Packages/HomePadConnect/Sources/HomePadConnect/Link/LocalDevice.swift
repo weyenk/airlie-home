@@ -14,15 +14,15 @@ public enum LocalDevice {
         return id
     }
 
-    /// HomePads go by their room. Companions go by their kind.
+    /// Airlie Homes go by their room. Companions go by their kind.
     public static func name(settings: SettingsStore, kind: DeviceKind) -> String {
         let room = settings[ConnectSettings.roomName].trimmingCharacters(in: .whitespaces)
         if !room.isEmpty { return room }
         return kind.displayName
     }
 
-    /// When HomePad was installed on this device: when iOS made the app's
-    /// Documents folder. It stays through updates, so the HomePad set up first
+    /// When Airlie Home was installed on this device: when iOS made the app's
+    /// Documents folder. It stays through updates, so the Airlie Home set up first
     /// keeps its setup when two that were set up apart first share one.
     static func installedAt() -> Date {
         guard let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first,

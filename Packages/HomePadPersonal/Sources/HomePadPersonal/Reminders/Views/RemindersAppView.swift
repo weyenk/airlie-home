@@ -22,7 +22,7 @@ struct RemindersAppView: View {
         AppScreen("Reminders") {
             if !calendar.hasReminderAccess && calendar.phoneReminderLists.isEmpty {
                 PermissionPrompt(feature: "Reminders", systemImage: "checklist",
-                                 reason: "Keep the household's grocery list and to-dos on this HomePad. Nothing leaves this iPad.",
+                                 reason: "Keep the household's grocery list and to-dos on this Airlie Home. Nothing leaves this iPad.",
                                  isDenied: calendar.isReminderAccessDenied) { _ = await calendar.requestReminderAccess() }
             } else if calendar.visibleReminderLists.isEmpty {
                 EmptyStateView("No Lists to Show", message: "Shared lists appear for everyone. Personal lists appear once their owner is recognized.",

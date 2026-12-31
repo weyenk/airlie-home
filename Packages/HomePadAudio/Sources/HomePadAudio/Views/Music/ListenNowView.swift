@@ -4,7 +4,7 @@ import SwiftUI
 import UIKit
 
 /// Listen Now: shelves from the chosen source, led by Recently Played, which
-/// starts with what the person using HomePad played here. What plays shows only
+/// starts with what the person using Airlie Home played here. What plays shows only
 /// in the Music app's mini player, and speakers are chosen from the header's
 /// AirPlay button or the Speakers section. Music Assistant shows its library.
 /// This iPad shows Apple Music when the catalog works, the synced library when

@@ -38,7 +38,7 @@ struct KioskSettingsPane: View {
         } header: {
             Text("Timing")
         } footer: {
-            Text("HomePad returns to the face after you stop touching it, dims when nobody is near, and goes dark when nobody has been around for a while. Touch, someone walking up, a doorbell or a timer wakes it.")
+            Text("Airlie Home returns to the face after you stop touching it, dims when nobody is near, and goes dark when nobody has been around for a while. Touch, someone walking up, a doorbell or a timer wakes it.")
         }
     }
 
@@ -84,11 +84,11 @@ struct KioskSettingsPane: View {
         } footer: {
             switch settings[ShellSettings.autoBrightness] {
             case .homePad:
-                Text("HomePad measures the room's light with the front camera and sets the brightness for it, from dim in a dark room to full in daylight. Level raises or lowers that at every light level, and so does the brightness slider in Control Center. Turn off Auto-Brightness in Settings, Accessibility, Display & Text Size, so the iPad does not change it too.")
+                Text("Airlie Home measures the room's light with the front camera and sets the brightness for it, from dim in a dark room to full in daylight. Level raises or lowers that at every light level, and so does the brightness slider in Control Center. Turn off Auto-Brightness in Settings, Accessibility, Display & Text Size, so the iPad does not change it too.")
             case .iPad:
-                Text("The iPad's own light sensor sets the brightness while someone is using HomePad or looking at the face. HomePad only dims the screen when nobody is nearby, at night and while sleeping, then hands it back. Turn on Auto-Brightness in Settings, Accessibility, Display & Text Size.")
+                Text("The iPad's own light sensor sets the brightness while someone is using Airlie Home or looking at the face. Airlie Home only dims the screen when nobody is nearby, at night and while sleeping, then hands it back. Turn on Auto-Brightness in Settings, Accessibility, Display & Text Size.")
             case .off:
-                Text("HomePad keeps these levels, changing slowly between them.")
+                Text("Airlie Home keeps these levels, changing slowly between them.")
             }
         }
     }

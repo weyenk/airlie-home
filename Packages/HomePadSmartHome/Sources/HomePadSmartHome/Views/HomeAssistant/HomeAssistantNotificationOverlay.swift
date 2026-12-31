@@ -2,7 +2,7 @@ import HomePadCore
 import HomePadUI
 import SwiftUI
 
-/// A notification Home Assistant sent this HomePad without a command, as a
+/// A notification Home Assistant sent this Airlie Home without a command, as a
 /// glass banner at the top of every screen. A tap closes it, and it closes
 /// itself after a while.
 struct HomeAssistantNotificationOverlay: View {

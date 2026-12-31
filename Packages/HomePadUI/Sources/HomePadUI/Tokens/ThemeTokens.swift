@@ -3,7 +3,7 @@ import SwiftUI
 // Typography, motion and size tokens. See DESIGN.md for when to use each.
 
 public extension Theme {
-    /// Animation curves. HomePad moves calmly: nothing bounces hard, nothing snaps.
+    /// Animation curves. Airlie Home moves calmly: nothing bounces hard, nothing snaps.
     enum Motion {
         /// Default for state changes inside a screen (toggles, selection, small layout shifts).
         public static let standard: Animation = .smooth(duration: 0.35)

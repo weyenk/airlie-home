@@ -1,7 +1,7 @@
 import Foundation
 import HomePadCore
 
-// The HomePad's side of the `calendar.*` and `reminders.*` messages inside a visit.
+// The Airlie Home's side of the `calendar.*` and `reminders.*` messages inside a visit.
 extension PhoneCalendarsClient {
     func registerHandlers() {
         let link = visits.link
@@ -121,7 +121,7 @@ extension PhoneCalendarsClient {
         while current(visit) === state, let write = state.outbox.first(where: { $0.state != .failed }) {
             mark(write.id, .sending, nil, in: state)
             guard await visits.open(visit), current(visit) === state else {
-                markUnsent(.waiting, "\(visit.deviceName) isn't reachable. HomePad sends this when it is.", in: state)
+                markUnsent(.waiting, "\(visit.deviceName) isn't reachable. Airlie Home sends this when it is.", in: state)
                 return
             }
             guard visit.grantedKinds.contains(write.kind) else {
@@ -143,7 +143,7 @@ extension PhoneCalendarsClient {
             case .noAnswer:
                 // The phone may have saved it and the answer got lost. It saves
                 // each change ID once, so sending it again is safe.
-                markUnsent(.waiting, "\(visit.deviceName) didn't answer. HomePad tries again when it is back.", in: state)
+                markUnsent(.waiting, "\(visit.deviceName) didn't answer. Airlie Home tries again when it is back.", in: state)
                 visits.closeIfIdle(visit)
                 return
             }
@@ -202,7 +202,7 @@ extension PhoneCalendarsClient {
         case .notFound: return "It is no longer on \(phone)."
         case .readOnly: return "That \(thing) is read-only on \(phone)."
         case .notShared: return "\(phone) no longer shares that \(thing) here."
-        case .noAccess: return "HomePad on \(phone) has no access to \(kind == .calendars ? "Calendar" : "Reminders")."
+        case .noAccess: return "Airlie Home on \(phone) has no access to \(kind == .calendars ? "Calendar" : "Reminders")."
         case .saveFailed, nil: return "\(phone) couldn't save it."
         }
     }

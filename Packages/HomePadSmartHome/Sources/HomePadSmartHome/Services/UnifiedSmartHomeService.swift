@@ -2,7 +2,7 @@ import Foundation
 import HomePadCore
 import Observation
 
-/// HomePad's `SmartHomeService`. Merges Apple Home, Home Assistant and the demo
+/// Airlie Home's `SmartHomeService`. Merges Apple Home, Home Assistant and the demo
 /// backend behind one list of accessories, scenes and cameras with stable,
 /// backend-prefixed IDs (`hk:`, `ha:`, `demo:`). The demo backend is active whenever
 /// no real backend is set up, so the simulator always has data.
@@ -34,7 +34,7 @@ final class UnifiedSmartHomeService: SmartHomeService {
     var cameraRequest: CameraRequest?
     /// What the Home app shows full screen, for the assistant (`HomeScreenContext`).
     @ObservationIgnored var screenFocus = HomeScreenFocus()
-    /// This HomePad as a device in Home Assistant, made by the module.
+    /// This Airlie Home as a device in Home Assistant, made by the module.
     @ObservationIgnored var homeAssistantDevice: HomeAssistantDevice?
 
     enum CameraRequest: Equatable {
@@ -51,7 +51,7 @@ final class UnifiedSmartHomeService: SmartHomeService {
     @ObservationIgnored let settings: SettingsStore
     @ObservationIgnored let household: Household
     @ObservationIgnored let events: EventBus
-    /// Turns HomeKit IDs saved on another HomePad into this HomePad's (`localID(for:)`).
+    /// Turns HomeKit IDs saved on another Airlie Home into this Airlie Home's (`localID(for:)`).
     @ObservationIgnored let homeKitIDs: HomeKitIDTranslator
     @ObservationIgnored let log = Log.make("SmartHome")
 
@@ -121,7 +121,7 @@ final class UnifiedSmartHomeService: SmartHomeService {
     /// Re-merges the backends. Called whenever one of them changes.
     func rebuild() {
         // The last directory Apple Home loaded. It stays after a disconnect, so
-        // what this HomePad saved still reads the same on the others.
+        // what this Airlie Home saved still reads the same on the others.
         if let directory = homeKit.directory { homeKitIDs.updateLocal(directory) }
         let active = activeDrivers
         let layout = self.layout

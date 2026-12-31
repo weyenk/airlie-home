@@ -126,7 +126,7 @@ public struct HubClient: Sendable {
     private static func hint(for code: URLError.Code) -> String {
         switch code {
         case .notConnectedToInternet, .dataNotAllowed:
-            "If Wi-Fi is on, allow HomePad under Settings > Privacy & Security > Local Network."
+            "If Wi-Fi is on, allow Airlie Home under Settings > Privacy & Security > Local Network."
         case .cannotConnectToHost, .timedOut, .cannotFindHost:
             "Check that the Mac is awake, the hub is running, and the iPad is on the same network."
         case .appTransportSecurityRequiresSecureConnection:

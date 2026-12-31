@@ -6,7 +6,7 @@ import ObjectiveC
 /// The volume of the AirPlay speakers Apple Music plays to.
 ///
 /// Apple Music's player keeps its own long-form AirPlay route. The public
-/// slider (MPVolumeView) and the volume buttons follow HomePad's own session,
+/// slider (MPVolumeView) and the volume buttons follow Airlie Home's own session,
 /// which stays on the iPad speaker to keep the microphone, so they never reach
 /// the HomePods. AVFoundation's private `AVOutputContext` has a shared context
 /// for that long-form route (`sharedAudioPresentationOutputContext`): on the
@@ -89,7 +89,7 @@ final class MusicAirPlayVolume {
     }
 
     /// The level to show and to change from: what the speakers read, or the
-    /// remembered level while they cannot be read. Nil when HomePad knows neither.
+    /// remembered level while they cannot be read. Nil when Airlie Home knows neither.
     var level: Double? {
         canSetVolume ? Double(volume) : rememberedLevel
     }
@@ -208,7 +208,7 @@ final class MusicAirPlayVolume {
         }
     }
 
-    /// The iPad's own speaker reads "Speaker", which HomePad calls "iPad".
+    /// The iPad's own speaker reads "Speaker", which Airlie Home calls "iPad".
     nonisolated static func speakerName(_ names: [String]) -> String? {
         guard !names.isEmpty else { return nil }
         return RouteNaming.routeName(names: names.map { $0 == "Speaker" ? RouteNaming.builtInName : $0 })

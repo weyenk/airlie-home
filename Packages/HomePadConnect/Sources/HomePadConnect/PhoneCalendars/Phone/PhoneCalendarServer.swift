@@ -3,22 +3,22 @@ import HomePadCore
 import Observation
 
 /// On an iPhone: serves the calendars and reminders lists its owner checked
-/// for each HomePad, and saves the changes made there, to nothing else. Two
+/// for each Airlie Home, and saves the changes made there, to nothing else. Two
 /// kinds of data a visit carries (`PhoneVisitServer`), which opens the
 /// session and checks the grant.
 ///
-/// A HomePad sees only the calendars and lists the person checked for it,
+/// An Airlie Home sees only the calendars and lists the person checked for it,
 /// and every change it sends must stay inside them: an event's own calendar
 /// and the one it moves to, a reminder's list. Each change is saved once by
 /// its ID, so one sent again after a lost answer is not added twice.
 @MainActor
 @Observable
 public final class PhoneCalendarServer: PhoneVisitServing {
-    /// Why sharing could not change, by HomePad ID.
+    /// Why sharing could not change, by Airlie Home ID.
     public private(set) var errors: [String: String] = [:]
-    /// When this phone last sent calendars or saved a change for each HomePad, by HomePad ID.
+    /// When this phone last sent calendars or saved a change for each Airlie Home, by Airlie Home ID.
     public private(set) var lastServed: [String: Date] = [:]
-    /// What this phone shares with each HomePad, by HomePad ID.
+    /// What this phone shares with each Airlie Home, by Airlie Home ID.
     public private(set) var sharing: [String: CalendarSharingChoice]
     /// The phone's own calendars and lists, for choosing. Empty without access.
     public private(set) var calendars: [PhoneCalendar] = []
@@ -33,7 +33,7 @@ public final class PhoneCalendarServer: PhoneVisitServing {
 
     static let sharingKey = SettingKey<[String: CalendarSharingChoice]>("connect.calendars.sharing", default: [:])
     static let appliedKey = SettingKey<[AppliedChange]>("connect.calendars.applied", default: [])
-    /// Changes remembered. A HomePad sends a change again within a visit or two.
+    /// Changes remembered. An Airlie Home sends a change again within a visit or two.
     static let appliedLimit = 200
     /// The longest span of events one request may ask for.
     static let longestSpan: TimeInterval = 400 * 86_400
@@ -102,23 +102,23 @@ public final class PhoneCalendarServer: PhoneVisitServing {
         let granted = kind == .reminders ? await store.requestReminderAccess() : await store.requestEventAccess()
         if !granted {
             let app = kind == .reminders ? "Reminders" : "Calendars"
-            errors[homePadID] = "Allow HomePad full access in Settings, Privacy & Security, \(app)."
+            errors[homePadID] = "Allow Airlie Home full access in Settings, Privacy & Security, \(app)."
         }
         reload()
     }
 
-    /// True when that calendar or list is shared with that HomePad.
+    /// True when that calendar or list is shared with that Airlie Home.
     public func isShared(_ id: String, with homePadID: String) -> Bool {
         guard let choice = sharing[homePadID] else { return false }
         return choice.calendarIDs.contains(id) || choice.listIDs.contains(id)
     }
 
-    /// Shares one calendar or list with a HomePad, or stops. The HomePad
+    /// Shares one calendar or list with an Airlie Home, or stops. The Airlie Home
     /// drops what it saved of one turned off at once.
     func setShared(_ isOn: Bool, _ item: PhoneCalendar, kind: PhoneDataKind, with homePadID: String) async {
         errors[homePadID] = nil
         if isOn, visit.linkedMember(on: homePadID) == nil {
-            errors[homePadID] = "Link this iPhone to yourself on that HomePad first."
+            errors[homePadID] = "Link this iPhone to yourself on that Airlie Home first."
             return
         }
         var choice = sharing[homePadID] ?? CalendarSharingChoice(wakeTag: visit.wakeTag(for: homePadID))
@@ -157,7 +157,7 @@ public final class PhoneCalendarServer: PhoneVisitServing {
 
     var wakeTags: [Data] { sharing.values.map(\.wakeTag) }
 
-    /// Sent even when nothing is shared, so a HomePad that missed the change
+    /// Sent even when nothing is shared, so an Airlie Home that missed the change
     /// while this phone was away drops what it saved.
     func sendOffer(to homePadID: String) async {
         let choice = sharing[homePadID]
@@ -270,10 +270,10 @@ public final class PhoneCalendarServer: PhoneVisitServing {
     }
 }
 
-/// On a phone: the calendars and lists shared with one HomePad.
+/// On a phone: the calendars and lists shared with one Airlie Home.
 public struct CalendarSharingChoice: Codable, Equatable, Sendable {
-    /// Written over Bluetooth to that HomePad, so it can wake this phone.
-    /// The same tag Show My Photos uses for that HomePad.
+    /// Written over Bluetooth to that Airlie Home, so it can wake this phone.
+    /// The same tag Show My Photos uses for that Airlie Home.
     public var wakeTag: Data
     public var calendarIDs: Set<String> = []
     public var listIDs: Set<String> = []

@@ -1,21 +1,21 @@
 import Foundation
 import HomePadCore
 
-/// The documents a HomePad shares, as the household setup sync reads and
+/// The documents an Airlie Home shares, as the household setup sync reads and
 /// applies them. The live one reads the household's people and every
 /// module's `SharedDocumentDescriptor`. Tests use one in memory.
 @MainActor
 protocol SharedSetupSource: AnyObject {
-    /// The kinds this HomePad shares, people included, with their owners.
-    /// This HomePad's own documents (`HomePadDocumentKind`) count as household ones.
+    /// The kinds this Airlie Home shares, people included, with their owners.
+    /// This Airlie Home's own documents (`HomePadDocumentKind`) count as household ones.
     var kinds: [String: SharedDocumentDescriptor.Owners] { get }
-    /// True for a kind this HomePad takes from others: one of `kinds`, or
-    /// another HomePad's own document of a kind this HomePad knows.
+    /// True for a kind this Airlie Home takes from others: one of `kinds`, or
+    /// another Airlie Home's own document of a kind this Airlie Home knows.
     func accepts(_ kind: String) -> Bool
     /// This iPad's people now, in order.
     var members: [HouseholdMember] { get }
     func read(_ key: SetupKey) -> SharedDocumentValue
-    /// Shows a document from another HomePad. Nil content deletes it here.
+    /// Shows a document from another Airlie Home. Nil content deletes it here.
     func apply(_ content: JSONValue?, to key: SetupKey)
     /// Gives a person the household's ID for them, moving this iPad's data with them.
     func changeMemberID(from old: UUID, to new: UUID)
@@ -26,7 +26,7 @@ extension SharedSetupSource {
         kinds[kind] != nil
     }
 
-    /// Every document key this HomePad has now: each kind for the household
+    /// Every document key this Airlie Home has now: each kind for the household
     /// and for each person, as the kind allows.
     var currentKeys: [SetupKey] {
         let people = members.map(\.id)
@@ -40,12 +40,12 @@ extension SharedSetupSource {
 }
 
 /// The household's people from `Household`, and every other kind from the
-/// modules' descriptors in the registry, each HomePad's own documents included.
+/// modules' descriptors in the registry, each Airlie Home's own documents included.
 @MainActor
 final class LiveSetupSource: SharedSetupSource {
     private let household: Household
     private let registry: ModuleRegistry
-    /// This HomePad's peer-link device ID, which names its own documents.
+    /// This Airlie Home's peer-link device ID, which names its own documents.
     private let deviceID: String
 
     init(household: Household, registry: ModuleRegistry, deviceID: String) {
@@ -85,7 +85,7 @@ final class LiveSetupSource: SharedSetupSource {
 
     func apply(_ content: JSONValue?, to key: SetupKey) {
         if let split = HomePadDocumentKind.split(key.kind) {
-            // Only the HomePad a document describes writes it.
+            // Only the Airlie Home a document describes writes it.
             guard split.homePad != deviceID else { return }
             homePadDescriptor(split.kind)?.apply(split.homePad, content)
             return
@@ -115,8 +115,8 @@ final class LiveSetupSource: SharedSetupSource {
         registry.homePadDocuments.first { $0.id == kind }
     }
 
-    /// This HomePad's own document as it is now. Another HomePad's stays as it
-    /// was shared, since only that HomePad changes it.
+    /// This Airlie Home's own document as it is now. Another Airlie Home's stays as it
+    /// was shared, since only that Airlie Home changes it.
     private func readHomePadDocument(_ kind: String, of homePad: String) -> SharedDocumentValue {
         guard homePad == deviceID else { return .onlyThisHomePad }
         return homePadDescriptor(kind)?.read() ?? .none

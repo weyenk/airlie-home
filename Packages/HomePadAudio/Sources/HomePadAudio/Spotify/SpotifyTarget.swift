@@ -5,7 +5,7 @@ import Foundation
 /// Spotify's Web API controls only the devices signed in to the same Spotify
 /// account. So a member's music plays on this iPad only while the Spotify app
 /// here is signed in as them. Otherwise it plays on their own phone, computer
-/// or Connect speakers, and HomePad says whose Spotify this iPad has.
+/// or Connect speakers, and Airlie Home says whose Spotify this iPad has.
 enum SpotifyTarget: Equatable {
     /// The Spotify app on this iPad, signed in to this account, open or not.
     case thisIPad

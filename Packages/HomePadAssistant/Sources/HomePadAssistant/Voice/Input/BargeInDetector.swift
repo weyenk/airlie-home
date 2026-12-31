@@ -1,7 +1,7 @@
 import Foundation
 
-/// Hears "stop" while HomePad is talking. The microphone also picks up
-/// HomePad's own voice, so a stop word only counts when the sentence being
+/// Hears "stop" while Airlie Home is talking. The microphone also picks up
+/// Airlie Home's own voice, so a stop word only counts when the sentence being
 /// spoken does not contain it.
 enum BargeInDetector {
     static let stopWords: Set<String> = ["stop", "cancel", "quiet", "enough", "nevermind", "shush", "silence"]

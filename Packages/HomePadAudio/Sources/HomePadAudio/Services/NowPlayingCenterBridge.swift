@@ -2,7 +2,7 @@ import HomePadCore
 import MediaPlayer
 import UIKit
 
-/// Publishes HomePad playback to `MPNowPlayingInfoCenter` and answers
+/// Publishes Airlie Home playback to `MPNowPlayingInfoCenter` and answers
 /// `MPRemoteCommandCenter`, so Control Center, the Lock Screen, an iPhone remote
 /// and HomePod touch controls all work.
 ///

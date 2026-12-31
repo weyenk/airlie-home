@@ -2,7 +2,7 @@ import Foundation
 import MusicKit
 
 /// Where Apple Music playback was, saved so a restart continues the same song at
-/// the same moment in the same album, playlist or song list. Without it HomePad
+/// the same moment in the same album, playlist or song list. Without it Airlie Home
 /// came back offering the last album, which then played from its first track.
 struct MusicResumePoint: Codable, Equatable, Sendable {
     /// What the queue was built from, by MusicKit id.

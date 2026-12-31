@@ -2,7 +2,7 @@ import Foundation
 import HomePadCore
 
 /// Keeps what this iPad assigned to a person theirs when they take the ID the
-/// household knows them by, as this HomePad joins a household that already
+/// household knows them by, as this Airlie Home joins a household that already
 /// had them: the calendars and reminder lists that are theirs, the calendars
 /// they unchecked, and the Find My devices that are theirs. These stay on this
 /// iPad, since calendar identifiers differ from iPad to iPad.

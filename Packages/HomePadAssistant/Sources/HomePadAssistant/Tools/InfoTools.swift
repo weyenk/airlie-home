@@ -35,7 +35,7 @@ enum InfoTools {
             let city = ToolArguments(json).string("city")
             var zone = TimeZone.current
             if let city {
-                guard let match = timeZone(forCity: city) else { return "HomePad does not know the time zone for \(city)." }
+                guard let match = timeZone(forCity: city) else { return "Airlie Home does not know the time zone for \(city)." }
                 zone = match
             }
             let formatter = DateFormatter()

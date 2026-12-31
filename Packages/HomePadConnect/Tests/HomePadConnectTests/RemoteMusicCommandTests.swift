@@ -3,10 +3,10 @@ import HomePadCore
 import Testing
 @testable import HomePadConnect
 
-/// Music commands from the phone, through the HomePad's server and back.
+/// Music commands from the phone, through the Airlie Home's server and back.
 @MainActor
 @Suite struct RemoteMusicCommandTests {
-    /// `RemoteCommand` as HomePads before music control decode it.
+    /// `RemoteCommand` as Airlie Homes before music control decode it.
     private enum LegacyRemoteCommand: Codable {
         case showFace(id: String)
         case openApp(id: String)
@@ -39,13 +39,13 @@ import Testing
     @Test func olderHomePadsCannotReadMusicCommands() throws {
         let music = try PeerCoding.jsonValue(from: RemoteCommand.media(command: .pause))
         #expect(throws: (any Error).self) { try PeerCoding.decode(LegacyRemoteCommand.self, from: music) }
-        // Older commands still read the same, so old HomePads keep working.
+        // Older commands still read the same, so old Airlie Homes keep working.
         let face = try PeerCoding.jsonValue(from: RemoteCommand.showFace(id: "faces.photos"))
         #expect(throws: Never.self) { try PeerCoding.decode(LegacyRemoteCommand.self, from: face) }
     }
 
     @Test func statusFromAnOlderHomePadSpeaksTheBaseVersion() throws {
-        // What a HomePad from before music control sends: no remoteVersion.
+        // What an Airlie Home from before music control sends: no remoteVersion.
         let old: JSONValue = .object([
             "deviceID": .string("pad"), "name": .string("Kitchen"), "faces": .array([]), "apps": .array([]),
             "timers": .array([]), "scenes": .array([]), "nowPlaying": .string("So What, Miles Davis"),
@@ -66,7 +66,7 @@ import Testing
         #expect(reply == CommandReply(commandID: id, outcome: .failed, message: "Later."))
     }
 
-    // MARK: Phone to HomePad and back
+    // MARK: Phone to Airlie Home and back
 
     @Test func searchPlaysOnTheHomePadAndSaysWhat() async throws {
         let loop = RemoteLoop()
@@ -109,7 +109,7 @@ import Testing
     }
 
     @Test func numbersJSONCannotCarryAreRefusedToo() async throws {
-        // A phone cannot even encode these, but the HomePad checks anyway.
+        // A phone cannot even encode these, but the Airlie Home checks anyway.
         let loop = RemoteLoop()
         let executor = CommandExecutor(services: loop.padServices)
         for command: MediaCommand in [.setVolume(level: .nan), .seek(seconds: .infinity), .seek(seconds: .nan)] {
@@ -147,7 +147,7 @@ import Testing
             try await loop.music.send(.play, to: loop.pad.id)
         }
         #expect(loop.sent(.command, toPhone: false).isEmpty)
-        #expect(RemoteError.updateRequired(homePad: "Kitchen").errorDescription == "Update HomePad on Kitchen to use this from here.")
+        #expect(RemoteError.updateRequired(homePad: "Kitchen").errorDescription == "Update Airlie Home on Kitchen to use this from here.")
     }
 
     @Test func aCommandTooNewForTheHomePadGetsUnsupported() async throws {
@@ -158,7 +158,7 @@ import Testing
         let reply = try replies[0].content(CommandReply.self)
         #expect(reply.commandID == future.id)
         #expect(reply.outcome == .unsupported)
-        #expect(reply.message?.hasPrefix("Update HomePad on") == true)
+        #expect(reply.message?.hasPrefix("Update Airlie Home on") == true)
     }
 
     @Test func noStatusYetMeansUnavailable() async {

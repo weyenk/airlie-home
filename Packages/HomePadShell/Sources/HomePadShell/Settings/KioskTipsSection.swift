@@ -1,24 +1,24 @@
 import HomePadUI
 import SwiftUI
 
-/// Tips for running an iPad as an always-on display: reopen HomePad when power
+/// Tips for running an iPad as an always-on display: reopen Airlie Home when power
 /// returns, keep Auto-Lock as a backup, and protect the battery.
 struct KioskTipsSection: View {
     var body: some View {
         Section("Always On Tips") {
-            tip("Open HomePad When Charging Starts", systemImage: "bolt.badge.automatic") {
+            tip("Open Airlie Home When Charging Starts", systemImage: "bolt.badge.automatic") {
                 NumberedSteps(steps: [
                     "Open the Shortcuts app and tap Automation.",
                     "Tap New Automation and choose Charger.",
                     "Pick Is Connected and Run Immediately.",
-                    "Add the Open App action and choose HomePad.",
+                    "Add the Open App action and choose Airlie Home.",
                 ])
-                Text("After a restart or a power cut, HomePad comes back on its own as soon as the iPad charges.")
+                Text("After a restart or a power cut, Airlie Home comes back on its own as soon as the iPad charges.")
                     .font(.footnote).foregroundStyle(.secondary)
             }
             tip("Auto-Lock", systemImage: "lock.display") {
                 Text("""
-                HomePad keeps the screen on while it is open. As a backup, set Settings > Display & \
+                Airlie Home keeps the screen on while it is open. As a backup, set Settings > Display & \
                 Brightness > Auto-Lock to Never, so the iPad stays awake if another app is in front.
                 """)
             }

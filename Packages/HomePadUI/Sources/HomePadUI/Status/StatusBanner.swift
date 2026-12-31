@@ -3,7 +3,7 @@ import SwiftUI
 /// A small glass capsule that states a condition, for example "Not charging"
 /// or "Camera off". Use it for persistent, non-blocking notices.
 ///
-///     StatusBanner("HomePad is not charging", systemImage: "battery.25", tint: .orange)
+///     StatusBanner("Airlie Home is not charging", systemImage: "battery.25", tint: .orange)
 public struct StatusBanner: View {
     private let message: String
     private let systemImage: String

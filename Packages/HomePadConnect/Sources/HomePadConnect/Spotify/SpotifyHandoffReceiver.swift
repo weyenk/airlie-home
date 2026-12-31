@@ -1,7 +1,7 @@
 import Foundation
 import HomePadCore
 
-/// On a HomePad: takes a Spotify sign-in made on a member's own iPhone and
+/// On an Airlie Home: takes a Spotify sign-in made on a member's own iPhone and
 /// keeps it for that member only, and tells each linked phone where its
 /// member's Spotify stands here.
 ///
@@ -57,7 +57,7 @@ final class SpotifyHandoffReceiver {
 
     // MARK: State
 
-    /// What this HomePad holds for one device's member.
+    /// What this Airlie Home holds for one device's member.
     func state(for deviceID: String) -> SpotifyStateReply {
         guard let device = linkedDevice(deviceID) else { return SpotifyStateReply(isLinked: false, account: nil) }
         return SpotifyStateReply(isLinked: true, account: accounts()?.spotifyAccount(for: device.memberID))

@@ -2,8 +2,8 @@ import HomePadCore
 import HomePadUI
 import SwiftUI
 
-/// The HomePad's outputs, checked where the music plays. Tapping one moves the
-/// music there: a speaker HomePad controls (HomePods through Music Assistant,
+/// The Airlie Home's outputs, checked where the music plays. Tapping one moves the
+/// music there: a speaker Airlie Home controls (HomePods through Music Assistant,
 /// Sonos) takes it over, and the iPad's own route brings it back.
 struct MusicSpeakersSection: View {
     @Environment(ConnectRuntime.self) private var connect
@@ -27,7 +27,7 @@ struct MusicSpeakersSection: View {
             if let error {
                 Label(error, systemImage: "exclamationmark.triangle.fill").font(.footnote).foregroundStyle(.orange)
             }
-            Text("To add AirPlay speakers, use AirPlay on the HomePad.")
+            Text("To add AirPlay speakers, use AirPlay on the Airlie Home.")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
         }

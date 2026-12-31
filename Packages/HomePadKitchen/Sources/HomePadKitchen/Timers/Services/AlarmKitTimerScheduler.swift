@@ -8,12 +8,12 @@ import SwiftUI
 /// Empty metadata. AlarmKit requires a type even when there is nothing to carry.
 struct KitchenAlarmMetadata: AlarmMetadata {}
 
-/// Rings kitchen timers with AlarmKit so they sound even when HomePad is in the
+/// Rings kitchen timers with AlarmKit so they sound even when Airlie Home is in the
 /// background or the iPad is locked.
 ///
 /// Each running timer gets a fixed-date alarm one second after it ends. In the
 /// foreground the service notices the end first and cancels the alarm, so only
-/// the in-app overlay rings. The countdown itself is shown by HomePad's own Live
+/// the in-app overlay rings. The countdown itself is shown by Airlie Home's own Live
 /// Activity, so these alarms carry no countdown presentation.
 ///
 /// Authorization is requested the first time a timer starts. AlarmKit calls are

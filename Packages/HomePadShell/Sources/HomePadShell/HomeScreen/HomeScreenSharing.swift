@@ -1,7 +1,7 @@
 import Foundation
 import HomePadCore
 
-/// The Home Screens HomePads in one household share (Core's
+/// The Home Screens Airlie Homes in one household share (Core's
 /// `SharedDocumentDescriptor`, carried by Connect): each person's layout and
 /// the guest layout, with pages, apps, widgets, stacks, widget settings and the
 /// header's mini widget, and each person's and the guest wallpaper.
@@ -11,12 +11,12 @@ import HomePadCore
 /// everywhere, and as many rows as the screen holds. A page with more than one
 /// screen holds goes on to the next screen there (`HomeScreenPages.render`).
 ///
-/// A widget with Same on All HomePads off keeps its own settings on each
+/// A widget with Same on All Airlie Homes off keeps its own settings on each
 /// iPad (Core's `WidgetSettingsOnEachHomePad.swift`). The layout carries the
-/// settings it had when the switch was turned off, which an older HomePad shows.
+/// settings it had when the switch was turned off, which an older Airlie Home shows.
 ///
 /// A photo wallpaper is a picture from one iPad's library, so it stays on that
-/// iPad. The other HomePads keep the wallpaper they had, and a gradient or
+/// iPad. The other Airlie Homes keep the wallpaper they had, and a gradient or
 /// Face chosen anywhere later replaces it.
 @MainActor
 enum HomeScreenSharing {
@@ -43,7 +43,7 @@ enum HomeScreenSharing {
     // MARK: Layouts
 
     /// The saved layout, as saved: apps registered since show on screen but
-    /// are not part of it. A widget with Same on All HomePads off carries the
+    /// are not part of it. A widget with Same on All Airlie Homes off carries the
     /// shared copy of its settings, not this iPad's own.
     static func readLayout(_ owner: SharedDocumentOwner, settings: SettingsStore) -> SharedDocumentValue {
         let key = ShellSettings.homeScreenLayout(for: owner.memberID)
@@ -53,7 +53,7 @@ enum HomeScreenSharing {
     }
 
     /// Saves a shared layout, or goes back to the default for nil. A widget
-    /// with Same on All HomePads off keeps this iPad's own settings.
+    /// with Same on All Airlie Homes off keeps this iPad's own settings.
     static func applyLayout(_ content: JSONValue?, for owner: SharedDocumentOwner, settings: SettingsStore) {
         let key = ShellSettings.homeScreenLayout(for: owner.memberID)
         guard let content else {
@@ -91,7 +91,7 @@ enum HomeScreenSharing {
     // MARK: A person's new ID
 
     /// Moves a person's layout, wallpaper and wallpaper photo to the ID the
-    /// household knows them by, as this HomePad joins its setup. Where the
+    /// household knows them by, as this Airlie Home joins its setup. Where the
     /// household has its own for them, that replaces these right after.
     static func moveMember(from old: UUID, to new: UUID, settings: SettingsStore,
                            photos: WallpaperPhotoStore.Files = .standard) {

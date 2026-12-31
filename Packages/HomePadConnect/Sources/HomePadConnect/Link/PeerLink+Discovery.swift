@@ -27,7 +27,7 @@ extension PeerLink {
     /// Starts again from nothing: new advertising, browsing and sessions.
     /// A companion woken in the background calls it, because iOS may have
     /// closed its sockets while it was suspended, and a session that looks
-    /// open could be dead. Browsing finds the HomePads again and dials them.
+    /// open could be dead. Browsing finds the Airlie Homes again and dials them.
     public func restart() {
         stop()
         start()
@@ -65,7 +65,7 @@ extension PeerLink {
             listener.start(queue: .main)
             self.listener = listener
         } catch {
-            problem = "Could not start the HomePad link: \(error.localizedDescription)"
+            problem = "Could not start the Airlie Home link: \(error.localizedDescription)"
             log.error("Listener failed: \(error.localizedDescription, privacy: .public)")
         }
     }
@@ -126,8 +126,8 @@ extension PeerLink {
         connectToNewMembers()
     }
 
-    /// Companions keep a session open to each HomePad so HomePads can push
-    /// alerts and status. HomePads connect to each other once (lower ID dials).
+    /// Companions keep a session open to each Airlie Home so Airlie Homes can push
+    /// alerts and status. Airlie Homes connect to each other once (lower ID dials).
     private func connectToNewMembers() {
         for peer in members where sessions[peer.id] == nil && dialWaiters[peer.id] == nil {
             let shouldDial = identity.kind.isCompanion
@@ -140,8 +140,8 @@ extension PeerLink {
 
     private static func describe(_ error: NWError) -> String {
         if case .dns(let code) = error, code == -65570 {   // kDNSServiceErr_PolicyDenied
-            return "Allow Local Network access for HomePad in Settings to find your other devices."
+            return "Allow Local Network access for Airlie Home in Settings to find your other devices."
         }
-        return "The HomePad link is waiting for the network (\(error.localizedDescription))."
+        return "The Airlie Home link is waiting for the network (\(error.localizedDescription))."
     }
 }

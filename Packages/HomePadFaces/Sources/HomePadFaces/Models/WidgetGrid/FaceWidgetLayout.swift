@@ -56,7 +56,7 @@ struct FaceWidgetPlacement: Codable, Hashable, Sendable, Identifiable {
 ///
 /// A placement can be a widget stack (`WidgetStack`). Its widgets are kept
 /// once too, by placement ID (`stacks`), and the placement itself names the
-/// stack's first widget and that widget's settings, so a HomePad from before
+/// stack's first widget and that widget's settings, so an Airlie Home from before
 /// stacks shows that widget in its place.
 struct FaceWidgetLayout: Codable, Hashable, Sendable {
     /// The landscape arrangement. Nil until someone edits the face in landscape.

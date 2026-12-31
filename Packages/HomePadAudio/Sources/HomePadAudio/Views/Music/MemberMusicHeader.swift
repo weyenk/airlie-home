@@ -43,11 +43,11 @@ struct MemberMusicHeader: View {
     static func problemText(_ library: MemberMusicLibrary) -> String {
         switch library.problem {
         case .needsNewToken?:
-            "\(library.memberName)'s Apple Music needs a new sign-in token. It arrives the next time HomePad is open on \(library.link.deviceName)."
+            "\(library.memberName)'s Apple Music needs a new sign-in token. It arrives the next time Airlie Home is open on \(library.link.deviceName)."
         case .offline?:
-            "Apple Music can't be reached right now. This is what HomePad saved last time."
+            "Apple Music can't be reached right now. This is what Airlie Home saved last time."
         case .unavailable?, nil:
-            "Apple Music didn't answer for \(library.memberName) just now. This is what HomePad saved last time."
+            "Apple Music didn't answer for \(library.memberName) just now. This is what Airlie Home saved last time."
         }
     }
 }

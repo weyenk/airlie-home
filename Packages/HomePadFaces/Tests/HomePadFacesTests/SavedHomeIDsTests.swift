@@ -3,10 +3,10 @@ import HomePadCore
 import Testing
 @testable import HomePadFaces
 
-/// A face set up on another HomePad names that HomePad's HomeKit IDs. The
-/// Home and Cameras faces and the editor read them as this HomePad knows them.
+/// A face set up on another Airlie Home names that Airlie Home's HomeKit IDs. The
+/// Home and Cameras faces and the editor read them as this Airlie Home knows them.
 @MainActor @Suite struct SavedHomeIDsTests {
-    /// A home where the kitchen HomePad's IDs are `hk:kitchen-<this HomePad's ID>`.
+    /// A home where the kitchen Airlie Home's IDs are `hk:kitchen-<this Airlie Home's ID>`.
     @MainActor
     private final class TranslatingHome: SmartHomeService {
         var accessories: [HomeAccessory] = []

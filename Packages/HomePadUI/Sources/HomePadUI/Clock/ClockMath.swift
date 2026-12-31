@@ -1,7 +1,7 @@
 import CoreGraphics
 import Foundation
 
-/// Pure clock math shared by every analog clock in HomePad.
+/// Pure clock math shared by every analog clock in Airlie Home.
 public enum ClockMath {
     /// Hand angles in degrees clockwise from 12 o'clock.
     public struct HandAngles: Equatable, Sendable {

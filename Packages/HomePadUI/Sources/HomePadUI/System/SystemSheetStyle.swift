@@ -3,7 +3,7 @@ import SwiftUI
 import UIKit
 
 public extension View {
-    /// The one way HomePad presents Apple's system controllers (EventKitUI,
+    /// The one way Airlie Home presents Apple's system controllers (EventKitUI,
     /// PhotosUI) inside a `.sheet`: edge to edge, as a
     /// form sheet rather than a full-screen jump. The controller follows the
     /// app's appearance, which the sheet takes from the window, and is dark at

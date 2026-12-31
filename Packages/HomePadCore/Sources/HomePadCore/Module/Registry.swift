@@ -11,7 +11,7 @@ public enum AppCategory: String, Sendable, CaseIterable {
     case home, media, communication, kitchen, productivity, camera, system
 }
 
-/// A full-screen "app" inside HomePad, like HomeView's Music, Home or Timers.
+/// A full-screen "app" inside Airlie Home, like HomeView's Music, Home or Timers.
 public struct AppDescriptor: Identifiable {
     public let id: String
     public let title: String
@@ -391,9 +391,9 @@ public final class ModuleRegistry {
     public private(set) var tools: [AssistantTool] = []
     /// What each app shows right now, for the assistant (see `ScreenContextProvider`).
     public private(set) var screenContexts: [ScreenContextProvider] = []
-    /// The household's setup that HomePads in one household share (see `SharedDocumentDescriptor`).
+    /// The household's setup that Airlie Homes in one household share (see `SharedDocumentDescriptor`).
     public private(set) var sharedDocuments: [SharedDocumentDescriptor] = []
-    /// What each HomePad shares about itself (see `HomePadDocumentDescriptor`).
+    /// What each Airlie Home shares about itself (see `HomePadDocumentDescriptor`).
     public private(set) var homePadDocuments: [HomePadDocumentDescriptor] = []
     public private(set) var moduleIDs: [String] = []
     /// Draws the cover of what plays now, with the given corner radius, from

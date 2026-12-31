@@ -13,7 +13,7 @@ import HomePadCore
 enum HAPlaySoundCall {
     /// The notification text a Companion app device shows while it rings.
     static let title = "Find My"
-    static let message = "HomePad is playing a sound to help find this device."
+    static let message = "Airlie Home is playing a sound to help find this device."
 
     /// Builds the call for one tracker.
     /// - Parameters:
@@ -109,6 +109,6 @@ enum HAPlaySoundCall {
         if accounts.isEmpty {
             throw SmartHomeError.backend("The iCloud integration is not set up in Home Assistant.")
         }
-        throw SmartHomeError.backend("Home Assistant has more than one iCloud account and HomePad could not tell which one has \(deviceName).")
+        throw SmartHomeError.backend("Home Assistant has more than one iCloud account and Airlie Home could not tell which one has \(deviceName).")
     }
 }

@@ -4,7 +4,7 @@ import Foundation
 /// that pose, distance or light matches quickly, the way Face ID adapts to its
 /// owner. Which track a sample may come from is `FaceLearningSession`'s job.
 ///
-/// The numbers come from the presence traces of a HomePad in daily use (see the README,
+/// The numbers come from the presence traces of an Airlie Home in daily use (see the README,
 /// "Learning from use").
 struct FaceLearningPolicy: Equatable, Sendable {
     /// Lowest best similarity to the member's enrolled embeddings. Learned

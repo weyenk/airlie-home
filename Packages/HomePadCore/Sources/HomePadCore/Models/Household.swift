@@ -2,7 +2,7 @@ import Foundation
 import Observation
 
 /// A person in the household. Up to `Household.maxMembers` can be enrolled,
-/// matching HomeView's six-person limit (HomePad allows the same by default).
+/// matching HomeView's six-person limit (Airlie Home allows the same by default).
 public struct HouseholdMember: Identifiable, Codable, Hashable, Sendable {
     public var id: UUID
     public var name: String
@@ -60,7 +60,7 @@ public final class Household {
     /// `isPersonalContentUnlocked` instead.
     @ObservationIgnored public private(set) var session = MemberSession()
 
-    /// How long HomePad stays in a person's profile after it last detected them:
+    /// How long Airlie Home stays in a person's profile after it last detected them:
     /// the Presence & Privacy setting (`CoreSettings.signOutAfter`), unless a
     /// debug launch set its own.
     public var unlockWindow: TimeInterval {
@@ -114,7 +114,7 @@ public final class Household {
         persist()
     }
 
-    // MARK: Sharing with the household's other HomePads
+    // MARK: Sharing with the household's other Airlie Homes
 
     /// Shows a person as the household shares them (see `SharedMember`):
     /// adds someone new here, or updates everything but this iPad's own face

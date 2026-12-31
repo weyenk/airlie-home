@@ -16,7 +16,7 @@ struct BackgroundTasksPane: View {
         let work = services.backgroundWork
         Form {
             Section {
-                Text("HomePad does this work while it is on screen and nobody is using it, one task at a time, and never while an app opens or right after a touch. While HomePad is in the background, iOS decides when it may run, usually at night on power.")
+                Text("Airlie Home does this work while it is on screen and nobody is using it, one task at a time, and never while an app opens or right after a touch. While Airlie Home is in the background, iOS decides when it may run, usually at night on power.")
                     .foregroundStyle(.secondary)
             }
             if work.tasks.isEmpty {
@@ -95,7 +95,7 @@ private struct BackgroundTaskSection: View {
         var launches: [String] = []
         if task.systemLaunches.contains(.appRefresh) { launches.append("app refresh") }
         if task.systemLaunches.contains(.processing) { launches.append("processing") }
-        text += launches.isEmpty ? ". Only while HomePad is on screen." : ". In the background: \(launches.formatted(.list(type: .and)))."
+        text += launches.isEmpty ? ". Only while Airlie Home is on screen." : ". In the background: \(launches.formatted(.list(type: .and)))."
         return text
     }
 

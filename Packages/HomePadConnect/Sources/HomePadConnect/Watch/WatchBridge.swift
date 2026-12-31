@@ -3,7 +3,7 @@ import Foundation
 import HomePadCore
 import WatchConnectivity
 
-/// On the iPhone companion: answers the HomePad Apple Watch app over
+/// On the iPhone companion: answers the Airlie Home Apple Watch app over
 /// WatchConnectivity and forwards its intercom clips over the peer link.
 ///
 /// The watch speaks a tiny dictionary protocol. Keep `WatchMessage` in sync with
@@ -29,7 +29,7 @@ final class WatchBridge: NSObject {
         WCSession.default.activate()
     }
 
-    /// Scenes, timers and HomePads for the watch's glances.
+    /// Scenes, timers and Airlie Homes for the watch's glances.
     private func snapshot() async -> [String: Any] {
         await remote.refresh()
         let localScenes = services.smartHome.scenes.filter { $0.backend != .demo }

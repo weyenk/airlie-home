@@ -75,8 +75,8 @@ enum HomeTile: Identifiable {
         cameras.first { $0.id == id } ?? cameras.first
     }
 
-    /// A saved tile ID as this HomePad knows it. A face picked on another
-    /// HomePad names that HomePad's HomeKit IDs (`SmartHomeService.localID(for:)`).
+    /// A saved tile ID as this Airlie Home knows it. A face picked on another
+    /// Airlie Home names that Airlie Home's HomeKit IDs (`SmartHomeService.localID(for:)`).
     @MainActor
     static func localID(_ tileID: String, in home: any SmartHomeService) -> String {
         for prefix in ["accessory:", "scene:"] where tileID.hasPrefix(prefix) {

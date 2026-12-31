@@ -48,7 +48,7 @@ public struct SleepPreset: Identifiable, Hashable, Sendable {
     /// Sleep timer in minutes, nil to use the default from settings.
     public let timerMinutes: Int?
 
-    /// Every preset HomePad offers.
+    /// Every preset Airlie Home offers.
     public static let all: [SleepPreset] = [
         SleepPreset(id: "rainy-night", title: "Rainy Night", sound: .rain, volume: 0.6, timerMinutes: nil),
         SleepPreset(id: "deep-sleep", title: "Deep Sleep", sound: .brown, volume: 0.55, timerMinutes: nil),

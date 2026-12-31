@@ -121,7 +121,7 @@ public struct EditStackSheet<Preview: View>: View {
                 Text(widget?.title ?? "Unavailable Widget")
                     .font(.tileTitle)
                 if widget == nil {
-                    Text("Its part of HomePad is not installed.")
+                    Text("Its part of Airlie Home is not installed.")
                         .font(.tileDetail)
                         .foregroundStyle(.secondary)
                 } else if locked {

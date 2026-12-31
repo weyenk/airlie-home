@@ -2,7 +2,7 @@ import AVFoundation
 import Speech
 
 /// Microphone and speech recognition permission, requested only when a person
-/// first talks to HomePad, never at launch.
+/// first talks to Airlie Home, never at launch.
 @MainActor
 enum SpeechPermissions {
     static var microphoneGranted: Bool {

@@ -3,7 +3,7 @@ import HomePadCore
 import Testing
 @testable import HomePadSmartHome
 
-/// The sensors a HomePad sends Home Assistant: their values from what HomePad
+/// The sensors an Airlie Home sends Home Assistant: their values from what Airlie Home
 /// already knows, and the `register_sensor` and `update_sensor_states` payloads.
 @MainActor
 @Suite("Home Assistant device sensors")
@@ -122,10 +122,10 @@ struct MobileAppSensorTests {
     }
 
     @Test func namesFollowTheRoom() {
-        #expect(MobileAppNaming.deviceName(room: "Kitchen") == "Kitchen HomePad")
-        #expect(MobileAppNaming.deviceName(room: "  ") == "HomePad")
-        #expect(MobileAppNaming.notifyService(deviceName: "Kids' Room HomePad") == "mobile_app_kids_room_homepad")
-        #expect(HomeAssistantDeviceSection.entityID(of: .presence, deviceName: "Kitchen HomePad")
-            == "binary_sensor.kitchen_homepad_someone_present")
+        #expect(MobileAppNaming.deviceName(room: "Kitchen") == "Kitchen Airlie Home")
+        #expect(MobileAppNaming.deviceName(room: "  ") == "Airlie Home")
+        #expect(MobileAppNaming.notifyService(deviceName: "Kids' Room Airlie Home") == "mobile_app_kids_room_airlie_home")
+        #expect(HomeAssistantDeviceSection.entityID(of: .presence, deviceName: "Kitchen Airlie Home")
+            == "binary_sensor.kitchen_airlie_home_someone_present")
     }
 }

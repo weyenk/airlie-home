@@ -1,10 +1,10 @@
-# What else does what HomePad does
+# What else does what Airlie Home does
 
 Survey date: 2026-11-05. Every status below was checked on the product's own page, store listing or repository today. GitHub numbers come from the GitHub API today (stars, license, date of the last commit on the default branch). Searches used generic terms only.
 
 ## The short version
 
-- **Name collision.** A public App Store app is already called **"HomePad - Smart Home Dashboard"** (Quentin Van Eylen, $8.99, version 4.2.2 this week). It is also the closest App Store match: HomeKit plus Home Assistant, watch-style faces, cameras, AirPlay 2 and Spotify. ([App Store](https://apps.apple.com/us/app/id6749515480))
+- **Name collision.** A public App Store app is already called **"Airlie Home - Smart Home Dashboard"** (Quentin Van Eylen, $8.99, version 4.2.2 this week). It is also the closest App Store match: HomeKit plus Home Assistant, watch-style faces, cameras, AirPlay 2 and Spotify. ([App Store](https://apps.apple.com/us/app/id6749515480))
 - **The closest whole product is Apple HomeView.** It is real: $299, pre-orders since October 13, ships November 13, 2026, and it is not sold in the EU. It is a separate device, not something an iPad gets. ([Apple Newsroom](https://www.apple.com/newsroom/2026/10/meet-apple-homeview-a-new-way-to-enjoy-entertainment-and-manage-the-home/))
 - **Nothing else I found puts per-person Home Screens chosen by on-device face recognition on an iPad.** HomeView and the Echo Show 8 and 11 do face-based personal screens, each on its own hardware. No iPad app found does it.
 - **The closest open-source project is Kiosk Satellite** (Android, 2,493 stars, created July 2026). It has a voice satellite, Music Assistant audio, intercom, a family calendar and presence wake. It is source-available under a non-commercial license, not OSI open source. ([GitHub](https://github.com/jxlarrea/kiosk-satellite))
@@ -23,9 +23,9 @@ Survey date: 2026-11-05. Every status below was checked on the product's own pag
   - Messages and FaceTime as the recognized person, multiroom AirPlay, Intercom and Siri AI (beta).
 - **How it compares:**
   - **Recognition model:** personal content needs the face, plus that person's paired iPhone on the same Wi-Fi and recently unlocked. ([apple.com](https://www.apple.com/homeview/))
-  - **iPhone requirement:** in practice that means an Apple Intelligence iPhone (15 Pro or later). People without one are not recognized at all. ([9to5Mac](https://9to5mac.com/2026/10/13/heres-how-homeviews-facial-recognition-works/), [iPhone in Canada](https://www.iphoneincanada.ca/2026/10/13/apple-homeview-iphone-15-pro-face-recognition/)) HomePad recognizes faces without a phone.
+  - **iPhone requirement:** in practice that means an Apple Intelligence iPhone (15 Pro or later). People without one are not recognized at all. ([9to5Mac](https://9to5mac.com/2026/10/13/heres-how-homeviews-facial-recognition-works/), [iPhone in Canada](https://www.iphoneincanada.ca/2026/10/13/apple-homeview-iphone-15-pro-face-recognition/)) Airlie Home recognizes faces without a phone.
   - **Apps and AI:** HomeView has no App Store. Its only assistant is Siri. It has no Home Assistant except through Home Assistant's HomeKit Bridge. ([9to5Mac](https://9to5mac.com/2026/10/13/will-homeview-support-third-party-apps-heres-what-apple-says/), [HA HomeKit Bridge](https://www.home-assistant.io/integrations/homekit/))
-  - **Where HomePad leads:** any LLM, Home Assistant, the back cameras, availability in the EU, and no new hardware.
+  - **Where Airlie Home leads:** any LLM, Home Assistant, the back cameras, availability in the EU, and no new hardware.
   - **Where HomeView leads:** FaceTime, video apps, far-field mics, and acting as a HomeKit home hub and Thread border router.
 - **Spotify:**
   - HomeView mirrors CarPlay-enabled audio and video apps "from a nearby, paired iPhone" with "no modifications to the app required". Spotify was shown running this way. ([MacRumors, Nov 2](https://macrumors.com/2026/11/02/spotify-on-apple-homeview/))
@@ -49,18 +49,18 @@ Survey date: 2026-11-05. Every status below was checked on the product's own pag
   - Users call the on-screen Spotify UI "cut down". ([Spotify Community](https://community.spotify.com/t5/Other-Podcasts-Partners-etc/Echo-Show-15-Spotify-Controls/td-p/5387352))
   - There is no route to HomePods.
 
-### 3. HomePad - Smart Home Dashboard, by Quentin Van Eylen (App Store)
+### 3. Airlie Home - Smart Home Dashboard, by Quentin Van Eylen (App Store)
 - **Link and status:** [App Store](https://apps.apple.com/us/app/id6749515480). $8.99 one-time, version 4.2.2 two days ago, iPadOS 17.6 or later, 4.6 stars from 44 ratings.
 - **What it does well:**
   - **Faces and photos:** watch-style faces with complications (4.2.0), and a Photo Frame Mode that shows weather and the current music.
   - **Smart home:** HomeKit and Home Assistant together.
   - **Cameras:** up to four feeds, with a doorbell popup. 4.2.2 moved Home Assistant camera live view to WebRTC, Ring included, "faster and with audio".
   - **Music and timers:** AirPlay 2 multiroom (2.6.1), plus timers and a calendar.
-  - **HomePad Guard:** exposes an old iPad's camera, mic and siren as a HomeKit accessory.
+  - **Airlie Home Guard:** exposes an old iPad's camera, mic and siren as a HomeKit accessory.
 - **How it compares:**
   - It is the same idea on the App Store under the same name.
   - Not listed: profiles, face recognition, an AI assistant, intercom, recipes or iMessage.
-  - HomePad Guard is notable because HomePad's own Camera Lab notes say an iOS app cannot publish itself as a HomeKit camera. How Van Eylen does it is not stated and is worth a look.
+  - Airlie Home Guard is notable because Airlie Home's own Camera Lab notes say an iOS app cannot publish itself as a HomeKit camera. How Van Eylen does it is not stated and is worth a look.
 - **Spotify:**
   - 3.7.0 added Spotify "built into the app: your catalogue, playlists and recommendations, with the same player as Apple Music". The Spotify app must be installed. ([App Store](https://apps.apple.com/us/app/id6749515480))
   - Needing the installed app points to Spotify's iOS SDK (App Remote), but the listing does not say so.
@@ -77,9 +77,9 @@ Survey date: 2026-11-05. Every status below was checked on the product's own pag
   - **Dashboards on top:** [Mushroom](https://github.com/piitaya/lovelace-mushroom) (5,243 stars, Apache-2.0, Oct 20), [Bubble Card](https://github.com/Clooos/Bubble-Card) (4,696, MIT, Oct 31), [WallPanel](https://github.com/j-a-n/lovelace-wallpanel) (887, GPL-3.0, Oct 24: photo and video screensaver from Immich or HA media, plus motion detection), [kiosk-mode](https://github.com/NemesisRE/kiosk-mode) (827, MIT, Nov 3) and [browser_mod](https://github.com/thomasloven/hass-browser_mod) (1,838, MIT, Oct 27).
   - **AI:** Assist can use Claude as a conversation agent that controls exposed devices. ([HA Anthropic](https://www.home-assistant.io/integrations/anthropic/))
 - **How it compares:**
-  - It is free with a huge card ecosystem, and HomePad already embeds these dashboards.
+  - It is free with a huge card ecosystem, and Airlie Home already embeds these dashboards.
   - It is a web UI. It has no per-face profiles, no HomeKit of its own and no iMessage, and it takes assembly.
-  - It works only in the foreground, and Guided Access is still needed, the same limit HomePad has.
+  - It works only in the foreground, and Guided Access is still needed, the same limit Airlie Home has.
   - Photo screensaver and person-detection wake are only proposed for the app itself. ([discussion #2403](https://github.com/orgs/home-assistant/discussions/2403))
 - **Spotify:**
   - HA's Spotify integration uses the Web API with your own client ID and needs Premium.
@@ -97,7 +97,7 @@ Survey date: 2026-11-05. Every status below was checked on the product's own pag
 - **How it compares:**
   - It has the closest feature set outside Apple and Amazon.
   - It runs on Android only and on Home Assistant only. It detects faces but does not recognize who they are, and it has no per-person screens.
-  - It is ahead of HomePad on HA integration (a voice satellite, entities for its sensors) and on fleet admin.
+  - It is ahead of Airlie Home on HA integration (a voice satellite, entities for its sensors) and on fleet admin.
 - **Spotify:**
   - Through Music Assistant's Spotify provider, or by following a Spotify Connect receiver app on the same device. ([docs](https://kiosksatellite.com/docs/sendspin/))
   - It does not send to AirPlay speakers.
@@ -128,7 +128,7 @@ Survey date: 2026-11-05. Every status below was checked on the product's own pag
   - Cameras that appear on motion.
   - Optional approach detection, a wall clock and a family calendar.
   - "Lock a wall panel to its dashboard" (3.2).
-- **How it compares:** It has the closest idea to HomePad's context-aware faces among HomeKit apps. It has no music, profiles, AI or Spotify.
+- **How it compares:** It has the closest idea to Airlie Home's context-aware faces among HomeKit apps. It has no music, profiles, AI or Spotify.
 
 ### 9. iPad kiosk browsers for Home Assistant: DashPad, HA Dash, DimDash, UltraKiosk
 - **DashPad:**
@@ -164,7 +164,7 @@ Survey date: 2026-11-05. Every status below was checked on the product's own pag
 - **DAKboard:**
   - Touch 22 is $599.95 and Touch 27 is $799.95. ([shop](https://shop.dakboard.com/collections/all-products))
   - Its Spotify block is Now Playing only. Controls need Premium, and the APIs "do not allow us to play your Music through a DAKboard Display". ([FAQ](https://dakboard.freshdesk.com/support/solutions/articles/35000227791-sonos-and-spotify-faq))
-- **How they compare:** They are stronger than HomePad on family organizing: chores, meal plans, and AI intake of flyers. They have no smart home or music.
+- **How they compare:** They are stronger than Airlie Home on family organizing: chores, meal plans, and AI intake of flyers. They have no smart home or music.
 
 ### 12. Projects inspired by HomeView (all created after October 13, 2026)
 - **[HomeViewPad](https://github.com/kuscholar/HomeViewPad):**
@@ -201,7 +201,7 @@ Survey date: 2026-11-05. Every status below was checked on the product's own pag
 
 Sources for each cell are the links in section 1. "Not found" means the product's pages do not mention it.
 
-| Area | HomePad (yours) | Apple HomeView | Echo Show 8/11 | HomePad (Van Eylen) | HA app kiosk + Lovelace | Kiosk Satellite | Dashboard: Smart Home & RTSP |
+| Area | Airlie Home (yours) | Apple HomeView | Echo Show 8/11 | Airlie Home (Van Eylen) | HA app kiosk + Lovelace | Kiosk Satellite | Dashboard: Smart Home & RTSP |
 |---|---|---|---|---|---|---|---|
 | Platform and cost | iPad app, built from source, re-signed yearly | $299 device, ships Nov 13, not in EU | $179.99 or $219.99 device, Alexa+ free with Prime | iPad and iPhone app, $8.99 | iPad app, free | Android app, free for personal use | iPad and iPhone app, free plus Premium |
 | Always-on faces with widgets | yes, 15 faces, widgets on any face | yes | yes, ambient screen with widgets | yes, faces with complications | partial, clock or dim screensaver, WallPanel adds photos | yes, photo, clock and weather screensavers | yes, Premium screensaver over photos |
@@ -227,62 +227,62 @@ Sources for each cell are the links in section 1. "Not found" means the product'
 | Phone, Watch and Mac companions | yes | partial, iPhone required, Siri chats sync | not checked | partial, same app on iPhone and Mac | yes, HA app on iPhone, Watch and Mac | partial, browser remote admin | partial, iPhone app with iCloud sync |
 | Kiosk lock | partial, Guided Access or Single App Mode | yes, dedicated device | yes, dedicated device | not found | partial, Guided Access still needed | yes, PIN kiosk and home launcher | partial, code locks settings |
 
-## 3. Where HomePad is ahead, and where it is behind
+## 3. Where Airlie Home is ahead, and where it is behind
 
 ### Ahead
-- **Per-person Home Screens chosen by face on an iPad.** No App Store app or open-source project found does this. Only HomeView and the Echo Show do it, on their own hardware. HomePad also needs no paired iPhone, unlike HomeView, which needs an Apple Intelligence iPhone per person.
+- **Per-person Home Screens chosen by face on an iPad.** No App Store app or open-source project found does this. Only HomeView and the Echo Show do it, on their own hardware. Airlie Home also needs no paired iPhone, unlike HomeView, which needs an Apple Intelligence iPhone per person.
 - **Recognition in the dark.** Presence and recognition use the TrueDepth infrared camera, with a depth liveness check. The kiosk apps and Kiosk Satellite only detect faces or motion, which wakes the screen but does not identify anyone.
-- **HomeKit and Home Assistant in one native UI, with HA dashboards embedded.** Only Van Eylen's HomePad and Remco's HomeView app also combine both natively. Wallflower reaches HA only through bridges.
+- **HomeKit and Home Assistant in one native UI, with HA dashboards embedded.** Only Van Eylen's Airlie Home and Remco's HomeView app also combine both natively. Wallflower reaches HA only through bridges.
 - **Any LLM, with screen awareness, tool use and fallback.** HomeView is Siri-only, Echo is Alexa+-only and Controller AI is only for building automations. HA Assist can use Claude but runs inside the HA web UI.
 - **iMessage as each person's own Apple ID.** Only HomeView has this.
 - **Spotify and Music Assistant in the same Music app.** Echo has Spotify but no AirPlay. Van Eylen has Spotify but no Music Assistant. Kiosk Satellite has Music Assistant but no Apple Music.
-- **Back-camera tools nothing else has:** a LiDAR floor plan, a recipe and grocery scanner, and the iPad as a security camera for HA. The closest relatives are NeonPlan 3D (a drawn plan, not a scan) and HomePad Guard (camera and siren as a HomeKit accessory).
+- **Back-camera tools nothing else has:** a LiDAR floor plan, a recipe and grocery scanner, and the iPad as a security camera for HA. The closest relatives are NeonPlan 3D (a drawn plan, not a scan) and Airlie Home Guard (camera and siren as a HomeKit accessory).
 - **No new hardware and works in the EU,** where HomeView is not sold.
 
 ### Behind, or missing things others have
-- **Distribution.** HomePad is dev-signed and has to be rebuilt yearly. The name is already taken on the App Store by Van Eylen's app, and "HomeView" is in another app's name.
+- **Distribution.** Airlie Home is dev-signed and has to be rebuilt yearly. The name is already taken on the App Store by Van Eylen's app, and "HomeView" is in another app's name.
 - **No FaceTime or calls.** HomeView has FaceTime with Center Stage, and Echo has calls and Drop In.
-- **No video or podcast apps.** HomeView runs CarPlay audio and video apps from the iPhone. Sindelar's Dashboard plays podcasts. HomePad only reaches podcasts or audiobooks through Music Assistant.
+- **No video or podcast apps.** HomeView runs CarPlay audio and video apps from the iPhone. Sindelar's Dashboard plays podcasts. Airlie Home only reaches podcasts or audiobooks through Music Assistant.
 - **Not part of Home Assistant itself.**
   - Kiosk Satellite (ESPHome entities, Assist satellite), the HA app (`kiosk_*` commands, kiosk sensors), Dashie and Ava Pro all give HA the screen as a device. HA can then dim it, wake it, read its sensors and speak through it.
-  - HomePad publishes only its camera stream and a webhook.
-- **No fleet admin.** Kiosk Satellite shows live screenshots and logs and pushes config profiles to every kiosk. HomePad has nothing like it for managing several HomePads.
+  - Airlie Home publishes only its camera stream and a webhook.
+- **No fleet admin.** Kiosk Satellite shows live screenshots and logs and pushes config profiles to every kiosk. Airlie Home has nothing like it for managing several Airlie Homes.
 - **Not a home hub.** Apple's home hub page lists only HomePod and Apple TV ([Apple](https://support.apple.com/en-us/102557)), so HomeKit automations still need one. HomeView itself has Thread.
 - **No Spotify path to HomePods inside the app** (section 5).
-- **Camera transport.** Van Eylen's app now uses WebRTC for HA cameras, Ring included, with audio. HomePad's faces use snapshots refreshed every few seconds.
-- **Family organizing.** HomePad has no chores, rewards, kids' routines or weekly meal plan (Home Screens, Skylight, Hearth). It cannot turn a flyer or email into events (Skylight Sidekick).
+- **Camera transport.** Van Eylen's app now uses WebRTC for HA cameras, Ring included, with audio. Airlie Home's faces use snapshots refreshed every few seconds.
+- **Family organizing.** Airlie Home has no chores, rewards, kids' routines or weekly meal plan (Home Screens, Skylight, Hearth). It cannot turn a flyer or email into events (Skylight Sidekick).
 
 ## 4. Ideas worth borrowing
 
-1. **Make HomePods into Spotify Connect devices so HomePad's existing Web API path reaches them.** Source: [Music Assistant Spotify Connect plugin](https://www.music-assistant.io/plugins/spotify-connect/), or [SpotConnect](https://github.com/philippe44/SpotConnect). Details and caveats are in section 5.
+1. **Make HomePods into Spotify Connect devices so Airlie Home's existing Web API path reaches them.** Source: [Music Assistant Spotify Connect plugin](https://www.music-assistant.io/plugins/spotify-connect/), or [SpotConnect](https://github.com/philippe44/SpotConnect). Details and caveats are in section 5.
 2. **Be a Home Assistant device, not only a client.**
    - Publish presence, distance, room light, sound alerts, the current face and brightness as HA entities.
    - Accept commands to show a camera, change brightness, sleep or wake.
    - Source: Kiosk Satellite's [ESPHome connection](https://kiosksatellite.com/docs/esphome/) and the HA app's [kiosk commands](https://companion.home-assistant.io/docs/integrations/ios-kiosk-mode).
 3. **Act as a Home Assistant Assist satellite** so HA's own voice pipelines, timers and announcements target the iPad. Source: [Kiosk Satellite](https://github.com/jxlarrea/kiosk-satellite), [UltraKiosk](https://github.com/mirkosertic/UltraKiosk), [Voice Satellite card](https://github.com/jxlarrea/voice-satellite-card-integration) (917 stars).
 4. **Join Music Assistant as a Sendspin player.** The iPad could then play in sync with other rooms instead of only controlling them. Source: [Kiosk Satellite Sendspin](https://kiosksatellite.com/docs/sendspin/), [Dashie](https://github.com/jwlerch78/dashie-android-app).
-5. **Remote admin for several HomePads:** live screenshot, logs, settings backup and shared profiles from a browser or the Mac companion. Source: [Kiosk Satellite](https://github.com/jxlarrea/kiosk-satellite).
-6. **Recognize who is speaking.** A voiceprint picks the person when the face is out of view, and echo cancellation keeps "Hey HomePad" working while music plays. Source: [Ava Pro](https://github.com/knoop7/Ava-Pro). HomeView also matches voices to people per [Wired](https://www.wired.com/story/apple-homeview-smart-display/).
+5. **Remote admin for several Airlie Homes:** live screenshot, logs, settings backup and shared profiles from a browser or the Mac companion. Source: [Kiosk Satellite](https://github.com/jxlarrea/kiosk-satellite).
+6. **Recognize who is speaking.** A voiceprint picks the person when the face is out of view, and echo cancellation keeps "Hey Airlie Home" working while music plays. Source: [Ava Pro](https://github.com/knoop7/Ava-Pro). HomeView also matches voices to people per [Wired](https://www.wired.com/story/apple-homeview-smart-display/).
 7. **Sunrise alarm.** The screen brightens before the alarm rings, and the alarm shows on the clock face with Snooze and Stop. Source: [Kiosk Satellite](https://github.com/jxlarrea/kiosk-satellite).
-8. **More hand gestures.** Holding up one to five fingers runs a chosen HA action or opens a camera. This extends HomePad's open palm. Source: [Kiosk Satellite gestures](https://kiosksatellite.com/docs/gestures/#show-fingers).
+8. **More hand gestures.** Holding up one to five fingers runs a chosen HA action or opens a camera. This extends Airlie Home's open palm. Source: [Kiosk Satellite gestures](https://kiosksatellite.com/docs/gestures/#show-fingers).
 9. **Widgets with conditions.** Show or hide a widget by live data ("rain map only when rain is forecast", "only when busy") and by schedule. Source: [Home Screens](https://github.com/home-screens/home-screens). Wallflower 3's "Dynamic Dashboard" is the HomeKit version. ([ifun.de](https://www.ifun.de/wallflower-3-homekit-dashboard-blendet-unwichtiges-aus-289011/))
 10. **A weekly meal plan that merges every planned recipe's ingredients into Groceries.** Source: [homeview by mcconnellj-Dev](https://github.com/mcconnellj-Dev/homeview), [Skylight Sidekick](https://myskylight.com/lp/sidekick/).
 11. **Point the back camera at a flyer, invitation or school letter and get calendar events.** This extends the existing recipe scanner. Source: [Skylight Sidekick](https://myskylight.com/lp/sidekick/).
 12. **A QR code for guests.** A phone on the Wi-Fi can send a song, link or photo to this room without pairing. Source: [homeview by mcconnellj-Dev](https://github.com/mcconnellj-Dev/homeview).
-13. **WebRTC live view for Home Assistant cameras, with audio,** Ring included. Source: [HomePad by Van Eylen 4.2.2](https://apps.apple.com/us/app/id6749515480).
-14. **Check how "HomePad Guard" exposes an iPad camera, mic and siren as a HomeKit accessory.** It contradicts the Camera Lab note that this is impossible. Source: [HomePad by Van Eylen](https://apps.apple.com/us/app/id6749515480).
+13. **WebRTC live view for Home Assistant cameras, with audio,** Ring included. Source: [Airlie Home by Van Eylen 4.2.2](https://apps.apple.com/us/app/id6749515480).
+14. **Check how "Airlie Home Guard" exposes an iPad camera, mic and siren as a HomeKit accessory.** It contradicts the Camera Lab note that this is impossible. Source: [Airlie Home by Van Eylen](https://apps.apple.com/us/app/id6749515480).
 15. **Immich as a photo source for the Photos face.** Source: [WallPanel](https://github.com/j-a-n/lovelace-wallpanel), [Kiosk Satellite](https://github.com/jxlarrea/kiosk-satellite).
 16. **Kids' visual routines and a chore chart with rewards,** which take over the screen step by step with a celebration at the end. Source: [Home Screens](https://github.com/home-screens/home-screens).
-17. **Camera event summaries and footage search by the assistant.** Source: Alexa+ with Ring ([aboutamazon](https://www.aboutamazon.com/news/devices/getting-started-echo-show-8-11-alexa-plus-features)). HomePad's Camera Lab already keeps a ring buffer of motion snapshots the LLM could summarize.
+17. **Camera event summaries and footage search by the assistant.** Source: Alexa+ with Ring ([aboutamazon](https://www.aboutamazon.com/news/devices/getting-started-echo-show-8-11-alexa-plus-features)). Airlie Home's Camera Lab already keeps a ring buffer of motion snapshots the LLM could summarize.
 
 ## 5. Spotify: how each approach works
 
 | Approach | Who uses it | Browse, search, Now Playing | Reaches HomePods? | Limits |
 |---|---|---|---|---|
-| Web API with Spotify Connect | HomePad, [HA Spotify](https://www.home-assistant.io/integrations/spotify/), [homeview (mcconnellj)](https://github.com/mcconnellj-Dev/homeview), [MMM-NowPlayingOnSpotify](https://github.com/raywo/MMM-NowPlayingOnSpotify) (display only), [DAKboard](https://dakboard.freshdesk.com/support/solutions/articles/35000227791-sonos-and-spotify-faq) (display only) | Your own UI from Web API data. Now Playing comes from polling `/me/player`. | Only if something makes the HomePod a Connect device (below) | Premium for the app owner and for player calls. Five users per new Client ID. Search capped at 10. Browse categories, new releases and artist top tracks removed. Playlist items only for owned or collaborative playlists. ([migration guide](https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide)) Refresh tokens end after six months. |
-| Drive the installed Spotify app | HomePad by Van Eylen (needs the Spotify app, method not stated), the [Spotify iOS SDK](https://github.com/spotify/ios-sdk) (v5.0.1, August 2025, last commit June 2026) | Van Eylen claims catalogue, playlists and recommendations "with the same player as Apple Music" | The audio plays on the iPad, so only by the person picking AirPlay in Spotify or Control Center. Not automatic. | Spotify app installed and running, Premium for on-demand playback, closed binary |
+| Web API with Spotify Connect | Airlie Home, [HA Spotify](https://www.home-assistant.io/integrations/spotify/), [homeview (mcconnellj)](https://github.com/mcconnellj-Dev/homeview), [MMM-NowPlayingOnSpotify](https://github.com/raywo/MMM-NowPlayingOnSpotify) (display only), [DAKboard](https://dakboard.freshdesk.com/support/solutions/articles/35000227791-sonos-and-spotify-faq) (display only) | Your own UI from Web API data. Now Playing comes from polling `/me/player`. | Only if something makes the HomePod a Connect device (below) | Premium for the app owner and for player calls. Five users per new Client ID. Search capped at 10. Browse categories, new releases and artist top tracks removed. Playlist items only for owned or collaborative playlists. ([migration guide](https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide)) Refresh tokens end after six months. |
+| Drive the installed Spotify app | Airlie Home by Van Eylen (needs the Spotify app, method not stated), the [Spotify iOS SDK](https://github.com/spotify/ios-sdk) (v5.0.1, August 2025, last commit June 2026) | Van Eylen claims catalogue, playlists and recommendations "with the same player as Apple Music" | The audio plays on the iPad, so only by the person picking AirPlay in Spotify or Control Center. Not automatic. | Spotify app installed and running, Premium for on-demand playback, closed binary |
 | Web Playback SDK in a web view | No hub app found | Your own UI, and the iPad becomes a Connect device | Possibly. The audio is the app's own, so the system route picker could send it to a HomePod. Inference, untested. | Lists iOS as supported, needs Premium, and on iOS "playback does not start automatically after transfering playback" ([docs](https://developer.spotify.com/documentation/web-playback-sdk)) |
-| Server streams Spotify to speakers | [Music Assistant Spotify provider](https://www.music-assistant.io/music-providers/spotify/) (HomePad already uses it through HA), Kiosk Satellite, Dashie, [OwnTone](https://owntone.github.io/owntone-server/integrations/spotify/) | Music Assistant's library and search, shown in the client's UI | Yes, through Music Assistant's [AirPlay provider](https://www.music-assistant.io/player-support/airplay/), which supports HomePods after PIN pairing | Premium. The librespot engine is "intended for Premium accounts created before December 2024". Soloist needs a personal API key, and "Spotify's terms do not clearly allow using Soloist this way". OwnTone's Spotify does not work for accounts made after about November 2025. Music Assistant's AirPlay 2 "has not yet been extensively tested", and PTP timing is unsupported. |
+| Server streams Spotify to speakers | [Music Assistant Spotify provider](https://www.music-assistant.io/music-providers/spotify/) (Airlie Home already uses it through HA), Kiosk Satellite, Dashie, [OwnTone](https://owntone.github.io/owntone-server/integrations/spotify/) | Music Assistant's library and search, shown in the client's UI | Yes, through Music Assistant's [AirPlay provider](https://www.music-assistant.io/player-support/airplay/), which supports HomePods after PIN pairing | Premium. The librespot engine is "intended for Premium accounts created before December 2024". Soloist needs a personal API key, and "Spotify's terms do not clearly allow using Soloist this way". OwnTone's Spotify does not work for accounts made after about November 2025. Music Assistant's AirPlay 2 "has not yet been extensively tested", and PTP timing is unsupported. |
 | Bridge that makes AirPlay speakers Connect devices | [Music Assistant Spotify Connect plugin](https://www.music-assistant.io/plugins/spotify-connect/), [SpotConnect spotraop](https://github.com/philippe44/SpotConnect) (158 stars, 0.20.11 on Oct 3) | The Spotify app's own device list, or any Web API client once the device is registered | Yes, by design | **Music Assistant plugin:** "any MA player (or group of players) appears in the Spotify app's device list". Its page does not say whether these devices appear in the Web API device list. **SpotConnect:** in ZeroConf mode its devices do not appear to Web API apps until reusable credentials are stored with `-J`. Issue [#71](https://github.com/philippe44/SpotConnect/issues/71), "No sound via Apple HomePods", has been open since August 2026. |
 | Official headless client on a computer | [Spotify Soloist](https://developer.spotify.com/blog/2026-08-13-introducing-spotify-soloist), released August 13, 2026, desktop builds in October | Shows "in the Spotify app like any other device". It has a local WebSocket API for status and control. | Indirectly. On a Mac it plays to Core Audio's default output, which can be a HomePod. One output at a time, with no device option on macOS. ([overview](https://developer.spotify.com/documentation/soloist/concepts/overview)) | Premium to set up, then Free or Premium can connect. Whether it appears in the Web API device list is not documented. |
 | Device with its own Spotify client or Cast | Echo Show and Echo Hub, Nest Hub, Pixel Tablet (discontinued), Control4, Savant, Crestron, Loxone | The device's own UI. Echo's is "cut down". | No | Echo allows Free. Google says Cast needs a subscription. ([Google](https://support.google.com/googlenest/answer/7181830?hl=en)) |
@@ -290,15 +290,15 @@ Sources for each cell are the links in section 1. "Not found" means the product'
 | Spotify on the HomePod itself | Nobody | n/a | No. HomePod still has no native Spotify. ([Spotify Community](https://community.spotify.com/t5/Live-Ideas/iOS-Implement-Native-HomePod-Support/idi-p/4985214)) | n/a |
 
 ### What gets Spotify onto HomePods from an iPad app
-1. **Music Assistant's Spotify provider, already in HomePad.** Playing a Spotify item through `music_assistant.play_media` on a HomePod player works today. It needs Premium. A Spotify account made after December 2024 needs the Soloist engine, whose terms are unclear.
-2. **Bridge each HomePod into a Connect device, then use HomePad's own Spotify screens.**
+1. **Music Assistant's Spotify provider, already in Airlie Home.** Playing a Spotify item through `music_assistant.play_media` on a HomePod player works today. It needs Premium. A Spotify account made after December 2024 needs the Soloist engine, whose terms are unclear.
+2. **Bridge each HomePod into a Connect device, then use Airlie Home's own Spotify screens.**
    - Music Assistant's Spotify Connect plugin is the better-maintained option.
    - SpotConnect's spotraop also runs on macOS arm64, so it could live on the Messages Mac hub. Its HomePod no-sound issue is open, though.
    - Test first whether the bridged devices show up in `GET /me/player/devices`. SpotConnect says they do only after credentials are stored. Music Assistant does not document it.
 3. **The Mac hub as the speaker.** Run Spotify Soloist or the Spotify desktop app on the Mac, which shows up as a Connect device. Set the Mac's sound output to the HomePod or stereo pair. This gives one AirPlay target, with no multiroom.
 4. **The iPad as the player.** Use the Spotify app (Open Spotify Here) or the Web Playback SDK, then route the iPad's audio with the system AirPlay picker. This needs a tap each time, since iOS will not switch speakers silently.
 - **Apple TV route (not recommended):** Spotify's redesigned Apple TV app supports Connect ([Engadget, Oct 2025](https://www.engadget.com/entertainment/music/spotifys-redesigned-tvos-app-brings-podcast-and-music-videos-to-apple-tv-143512134.html)). Users report silence when the Apple TV's audio output is a HomePod. ([Spotify Community](https://community.spotify.com/t5/Other-Podcasts-Partners-etc/No-audio-on-Apple-TV-4K-with-HomePod-s-Connected/td-p/5070146))
-- **Not affected:** the February 2026 change removed `product` from `GET /me`. HomePad's "needs Premium" state comes from the 403 `PREMIUM_REQUIRED` reason, so it still works.
+- **Not affected:** the February 2026 change removed `product` from `GET /me`. Airlie Home's "needs Premium" state comes from the 403 `PREMIUM_REQUIRED` reason, so it still works.
 
 ## 6. Ruled out
 
@@ -334,7 +334,7 @@ Sources for each cell are the links in section 1. "Not found" means the product'
 | Homelab dashboards (for example [homelab-hub](https://github.com/RaidOwl/homelab-hub)) | Server dashboards, not home hubs |
 
 ## Could not verify
-- How Van Eylen's HomePad plays Spotify (App Remote is a guess), and how Panel connects to Spotify.
+- How Van Eylen's Airlie Home plays Spotify (App Remote is a guess), and how Panel connects to Spotify.
 - How HomeView's Spotify screens look, whether Siri can start Spotify on HomeView, and whether HomeView can send it on to HomePods.
 - Whether devices from Music Assistant's Spotify Connect plugin or from Spotify Soloist appear in the Web API device list.
 - How many people Echo Show Visual ID supports, Echo Show's red or night mode, and its companion features.

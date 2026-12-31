@@ -2,13 +2,13 @@ import HomePadShareKit
 import HomePadUI
 import SwiftUI
 
-/// The share sheet card: a preview, a HomePad picker and Send. Same tokens,
+/// The share sheet card: a preview, an Airlie Home picker and Send. Same tokens,
 /// sheet header and dark glass look as the app: Send beside the close button.
 struct ShareComposeView: View {
     @Bindable var model: ShareComposeModel
 
     var body: some View {
-        SheetScreen("Send to HomePad", onClose: { model.cancel() }) {
+        SheetScreen("Send to Airlie Home", onClose: { model.cancel() }) {
             GlassCapsuleButton("Send", isProminent: true) { model.send() }
                 .disabled(model.phase != .ready)
         } content: {
@@ -24,7 +24,7 @@ struct ShareComposeView: View {
                 }
                 Section {
                     Picker("Send To", selection: $model.targetID) {
-                        Text("All HomePads").tag(String?.none)
+                        Text("All Airlie Homes").tag(String?.none)
                         ForEach(model.targets) { Text($0.name).tag(Optional($0.id)) }
                     }
                 } footer: {
@@ -41,9 +41,9 @@ struct ShareComposeView: View {
         case .loading:
             ProgressView().frame(maxWidth: .infinity)
         case .unsupported:
-            Label("HomePad can receive links, text and photos.", systemImage: "exclamationmark.triangle")
+            Label("Airlie Home can receive links, text and photos.", systemImage: "exclamationmark.triangle")
         case .queued:
-            Label("Sent. Your HomePad shows it in a moment.", systemImage: "checkmark.circle.fill")
+            Label("Sent. Your Airlie Home shows it in a moment.", systemImage: "checkmark.circle.fill")
                 .foregroundStyle(.green)
         case .failed(let reason):
             Label(reason, systemImage: "exclamationmark.triangle.fill").foregroundStyle(.orange)
@@ -74,7 +74,7 @@ struct ShareComposeView: View {
 
     private var footer: String {
         model.targets.isEmpty
-            ? "Open HomePad on this device and pair it with a HomePad to choose one here."
-            : "HomePad delivers it over your Wi-Fi as soon as the app can reach the HomePad."
+            ? "Open Airlie Home on this device and pair it with an Airlie Home to choose one here."
+            : "Airlie Home delivers it over your Wi-Fi as soon as the app can reach the Airlie Home."
     }
 }

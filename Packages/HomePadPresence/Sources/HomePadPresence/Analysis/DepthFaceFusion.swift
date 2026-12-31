@@ -4,7 +4,7 @@ import simd
 /// Several depth faces of one person, taken within about a second, lined up
 /// with the newest and merged into one face.
 ///
-/// iOS does not smooth the depth HomePad gets, so what looks smooth is the
+/// iOS does not smooth the depth Airlie Home gets, so what looks smooth is the
 /// dot projector itself: a face at half a meter falls on a few thousand dots,
 /// each measured with some noise. Face tracking gives about 4 depth maps a
 /// second in the dark and 6 in light, and a person sitting still moves only

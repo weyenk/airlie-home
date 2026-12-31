@@ -2,7 +2,7 @@ import Foundation
 import HomePadCore
 import Observation
 
-/// On a HomePad: the recognized person's own iPhone calendars and reminders
+/// On an Airlie Home: the recognized person's own iPhone calendars and reminders
 /// lists, the ones they chose on that iPhone. Two kinds of data a phone visit
 /// carries (`PhoneVisitClient`). Installed as `services.phoneCalendars`.
 ///
@@ -10,7 +10,7 @@ import Observation
 /// starts, before the phone answers and while it is asleep. Each visit then
 /// sends the changes made here that wait for the phone, and fetches the past
 /// week to six weeks ahead of events and the open reminders. Changes made on
-/// the HomePad go to the phone, waking it if needed, and show as sending,
+/// the Airlie Home go to the phone, waking it if needed, and show as sending,
 /// waiting or failed until the phone saved them. Everything held in memory
 /// goes the moment the person stops being recognized.
 @MainActor
@@ -237,7 +237,7 @@ public final class PhoneCalendarsClient: PhoneCalendarsService, PhoneVisitPart {
     }
 }
 
-/// On a HomePad: what one visit holds of a person's phone calendars.
+/// On an Airlie Home: what one visit holds of a person's phone calendars.
 @MainActor
 final class CalendarVisitState {
     let visit: PhoneVisit
@@ -326,7 +326,7 @@ enum PhoneCalendarError: LocalizedError, Equatable {
 
     var errorDescription: String? {
         switch self {
-        case .notVisiting: "That iPhone's calendars are not open on this HomePad right now."
+        case .notVisiting: "That iPhone's calendars are not open on this Airlie Home right now."
         case .notFound: "That is no longer shared from the iPhone."
         case .notWritable: "That calendar or list is read-only on the iPhone."
         case .busy(let phone): "\(phone) has not saved this yet. Try again in a moment."

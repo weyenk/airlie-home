@@ -2,7 +2,7 @@ import AppIntents
 import Foundation
 import HomePadCore
 
-/// A Home scene ("Good Night") from HomeKit, Home Assistant, or a HomePad's report.
+/// A Home scene ("Good Night") from HomeKit, Home Assistant, or an Airlie Home's report.
 public struct SceneEntity: AppEntity, Identifiable {
     public static let typeDisplayRepresentation: TypeDisplayRepresentation = "Scene"
     public static let defaultQuery = SceneQuery()
@@ -20,7 +20,7 @@ public struct SceneEntity: AppEntity, Identifiable {
     }
 
     /// The scene under the ID a shortcut saved, which may be another
-    /// HomePad's HomeKit ID (`SmartHomeService.localID(for:)`).
+    /// Airlie Home's HomeKit ID (`SmartHomeService.localID(for:)`).
     init(_ scene: HomeScene, savedID: String) {
         id = savedID
         name = scene.name
@@ -31,8 +31,8 @@ public struct SceneEntity: AppEntity, Identifiable {
 public struct SceneQuery: EntityStringQuery {
     public init() {}
 
-    /// A shortcut made on another HomePad names that HomePad's HomeKit IDs.
-    /// Each answers under the ID asked for, with this HomePad's scene.
+    /// A shortcut made on another Airlie Home names that Airlie Home's HomeKit IDs.
+    /// Each answers under the ID asked for, with this Airlie Home's scene.
     @MainActor
     public func entities(for identifiers: [SceneEntity.ID]) async throws -> [SceneEntity] {
         guard let context = try? IntentContext.current() else { return [] }
@@ -54,7 +54,7 @@ public struct SceneQuery: EntityStringQuery {
         allScenes()
     }
 
-    /// This device's scenes, plus scenes HomePads reported to a companion.
+    /// This device's scenes, plus scenes Airlie Homes reported to a companion.
     @MainActor
     private func allScenes() -> [SceneEntity] {
         guard let context = try? IntentContext.current() else { return [] }
@@ -65,7 +65,7 @@ public struct SceneQuery: EntityStringQuery {
     }
 }
 
-/// "Run Good Night with HomePad."
+/// "Run Good Night with Airlie Home."
 public struct RunSceneIntent: AppIntent {
     public static let title: LocalizedStringResource = "Run Scene"
     public static let description = IntentDescription("Run one of your Home scenes.")

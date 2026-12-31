@@ -101,7 +101,7 @@ struct MusicAssistantAction: Equatable, Sendable {
     /// uses only the music sources that user may use, such as their own
     /// Spotify account, and their library. Left out when there is none, since
     /// Home Assistant before 2026.7 refuses an unknown field, and Music
-    /// Assistant otherwise uses the Home Assistant user of HomePad's token.
+    /// Assistant otherwise uses the Home Assistant user of Airlie Home's token.
     private static func addUser(_ username: String?, to data: inout [String: JSONValue]) {
         guard let username, !username.isEmpty else { return }
         data["username"] = .string(username)

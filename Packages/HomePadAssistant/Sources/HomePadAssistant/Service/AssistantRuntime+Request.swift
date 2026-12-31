@@ -101,7 +101,7 @@ extension AssistantRuntime {
                     for: historyOwner
                 )
             }
-            // The bold marks are for HomePad's own answer view. Siri and Handoff get plain words.
+            // The bold marks are for Airlie Home's own answer view. Siri and Handoff get plain words.
             let plainText = isShownHere ? AnswerMarkdown.plain(output.text) : output.text
             advertiseForHandoff(prompt: request.text, answer: plainText, request: request, member: member)
             continuation?.yield(.finished(fullText: plainText))
@@ -110,7 +110,7 @@ extension AssistantRuntime {
             // Dismissed or replaced while speaking: that already stopped
             // everything, so listening now would reopen what was just closed.
             guard !Task.isCancelled else { return }
-            // With follow-ups on, HomePad listens after every spoken answer, as a
+            // With follow-ups on, Airlie Home listens after every spoken answer, as a
             // smart speaker does, unless music is playing now: an open microphone
             // would take lyrics for a request, and the wake word works over music.
             // A question is always worth an answer.
@@ -168,7 +168,7 @@ extension AssistantRuntime {
     }
 
     /// - Parameter isShownHere: Someone asked on this iPad, so what is on screen
-    ///   counts, and the answer shows in HomePad's own view, which bolds key facts.
+    ///   counts, and the answer shows in Airlie Home's own view, which bolds key facts.
     func systemPrompt(for descriptor: ProviderDescriptor, tools: [AssistantTool], isShownHere: Bool) -> String {
         let household = services.household
         let preferences = household.activeMember.map(MemberAssistantPreferences.init(member:))

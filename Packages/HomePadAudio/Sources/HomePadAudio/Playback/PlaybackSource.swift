@@ -1,7 +1,7 @@
 import Foundation
 import HomePadCore
 
-/// Something that plays audio inside HomePad: Apple Music, a radio stream or
+/// Something that plays audio inside Airlie Home: Apple Music, a radio stream or
 /// sleep sounds. `AudioMediaService` keeps one active source at a time and
 /// routes transport controls, Now Playing and remote commands to it.
 @MainActor

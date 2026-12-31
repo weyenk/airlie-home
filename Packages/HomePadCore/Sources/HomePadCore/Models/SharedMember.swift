@@ -1,7 +1,7 @@
 import Foundation
 
-/// What of a person every HomePad in the household shares: their name, look,
-/// role and preferences. Each HomePad keeps its own face enrollment, since
+/// What of a person every Airlie Home in the household shares: their name, look,
+/// role and preferences. Each Airlie Home keeps its own face enrollment, since
 /// face data never leaves the iPad that made it, and its own current face for
 /// them, which follows the faces it shares (`HouseholdMember.facePreferenceKey`).
 public struct SharedMember: Codable, Hashable, Sendable {

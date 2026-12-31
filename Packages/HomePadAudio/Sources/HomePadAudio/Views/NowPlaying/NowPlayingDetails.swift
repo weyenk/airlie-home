@@ -49,7 +49,7 @@ struct NowPlayingDetails: View {
     private var sourceLine: some View {
         HStack(spacing: Theme.Spacing.s) {
             Image(systemName: media.focus == .local ? "ipad.landscape" : "hifispeaker.fill")
-            // Apple's player picks its own speakers, which HomePad cannot see, so no
+            // Apple's player picks its own speakers, which Airlie Home cannot see, so no
             // route name: "This iPad · Speaker" was wrong while it played on HomePods.
             Text(sourceText)
                 .lineLimit(1)
@@ -61,7 +61,7 @@ struct NowPlayingDetails: View {
         .foregroundStyle(.secondary)
     }
 
-    /// Where it plays. Apple's player picks its own speakers, which HomePad
+    /// Where it plays. Apple's player picks its own speakers, which Airlie Home
     /// cannot see, so no route name: "This iPad · Speaker" was wrong while it
     /// played on HomePods.
     private var sourceText: String {

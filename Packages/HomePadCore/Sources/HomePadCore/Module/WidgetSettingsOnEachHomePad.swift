@@ -1,23 +1,23 @@
 import Foundation
 
-// Same on All HomePads, the switch on a widget's Edit Widget page while
-// HomePads share the household's setup.
+// Same on All Airlie Homes, the switch on a widget's Edit Widget page while
+// Airlie Homes share the household's setup.
 //
 // On, as every widget starts, the widget's settings are part of the shared
-// Home Screen or face like the rest of it. Off, each HomePad keeps its own
+// Home Screen or face like the rest of it. Off, each Airlie Home keeps its own
 // settings for the widget, such as Home Favorites with the kitchen's lights in
 // the kitchen and the bedroom's in the bedroom. The widget itself, where it
 // sits and its size, is still shared, and so is the switch.
 //
 // Off, the settings carry a mark (`EachHomePadMark`) with an ID that is the
-// same on every HomePad:
+// same on every Airlie Home:
 //
 // - On each iPad the settings are that iPad's own, so every place that draws
 //   or edits the widget works as before. The mark keeps beside them the copy
 //   the shared document carries.
 // - The shared document carries that copy and the mark's ID. The copy is the
 //   settings the widget had when the switch was turned off, which every
-//   HomePad showed then, and an older HomePad that knows nothing of the switch
+//   Airlie Home showed then, and an older Airlie Home that knows nothing of the switch
 //   keeps showing it.
 // - A module's `SharedDocumentDescriptor` turns one into the other: `read`
 //   with `sharingWidgetSettings()`, and `apply` with
@@ -25,12 +25,12 @@ import Foundation
 //   the mark's ID wherever the widget sits now, in a stack or out of one.
 //
 // Turning the switch back on drops the mark, so this iPad's settings become
-// the shared ones and reach the other HomePads like any other change.
+// the shared ones and reach the other Airlie Homes like any other change.
 
-/// What a widget's settings carry while each HomePad keeps its own.
+/// What a widget's settings carry while each Airlie Home keeps its own.
 struct EachHomePadMark: Codable, Hashable, Sendable {
-    /// The same on every HomePad, so each finds its own settings for the
-    /// widget in a layout another HomePad sent.
+    /// The same on every Airlie Home, so each finds its own settings for the
+    /// widget in a layout another Airlie Home sent.
     var id: String
     /// On this iPad only: the settings the shared document carries for the
     /// widget. Never in the shared document itself.
@@ -38,13 +38,13 @@ struct EachHomePadMark: Codable, Hashable, Sendable {
 }
 
 public extension WidgetSettings {
-    /// True unless Same on All HomePads was turned off for this widget.
+    /// True unless Same on All Airlie Homes was turned off for this widget.
     var isSameOnAllHomePads: Bool {
         self[Self.eachHomePad] == nil
     }
 
-    /// Turns Same on All HomePads on or off. Off keeps these settings, now as
-    /// this iPad's own and as the copy every HomePad shares. On drops the
+    /// Turns Same on All Airlie Homes on or off. Off keeps these settings, now as
+    /// this iPad's own and as the copy every Airlie Home shares. On drops the
     /// mark, so these settings become the shared ones.
     mutating func setSameOnAllHomePads(_ isOn: Bool) {
         guard isOn != isSameOnAllHomePads else { return }
@@ -57,7 +57,7 @@ public extension WidgetSettings {
 }
 
 extension WidgetSettings {
-    /// HomePad's own key. Widgets name theirs after a setting alone, such as
+    /// Airlie Home's own key. Widgets name theirs after a setting alone, such as
     /// `list`, so it never meets one of theirs.
     static let eachHomePad = WidgetSettingKey<EachHomePadMark?>("homepad.eachHomePad", default: nil)
 
@@ -69,7 +69,7 @@ extension WidgetSettings {
     }
 
     /// The settings as the shared document carries them: for a widget each
-    /// HomePad keeps its own settings for, the shared copy and the mark's ID.
+    /// Airlie Home keeps its own settings for, the shared copy and the mark's ID.
     var forSharing: WidgetSettings {
         guard let mark = self[Self.eachHomePad] else { return self }
         var settings = mark.shared ?? withoutMark
@@ -77,8 +77,8 @@ extension WidgetSettings {
         return settings
     }
 
-    /// Settings from another HomePad as this iPad keeps them: for a widget
-    /// each HomePad keeps its own settings for, this iPad's own from `own`
+    /// Settings from another Airlie Home as this iPad keeps them: for a widget
+    /// each Airlie Home keeps its own settings for, this iPad's own from `own`
     /// by the mark's ID, or these when it has none yet, with these as the
     /// shared copy.
     func keepingOwn(_ own: [String: WidgetSettings]) -> WidgetSettings {
@@ -91,14 +91,14 @@ extension WidgetSettings {
 
 public extension JSONValue {
     /// A shared document's content as the household shares it: each widget
-    /// that keeps its own settings on each HomePad carries the shared copy
+    /// that keeps its own settings on each Airlie Home carries the shared copy
     /// instead of this iPad's. Everything else is as it was.
     func sharingWidgetSettings() -> JSONValue {
         mappingMarkedSettings { $0.forSharing }
     }
 
-    /// A shared document's content from another HomePad as this iPad keeps
-    /// it: each widget that keeps its own settings on each HomePad keeps this
+    /// A shared document's content from another Airlie Home as this iPad keeps
+    /// it: each widget that keeps its own settings on each Airlie Home keeps this
     /// iPad's, found in `local`, the same document as this iPad has it now.
     func keepingOwnWidgetSettings(from local: JSONValue?) -> JSONValue {
         var own: [String: WidgetSettings] = [:]

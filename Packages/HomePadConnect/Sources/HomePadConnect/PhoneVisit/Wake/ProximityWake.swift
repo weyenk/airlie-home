@@ -2,18 +2,18 @@ import CoreBluetooth
 import Foundation
 import UIKit
 
-/// The Bluetooth service a HomePad offers so it can wake its people's phones.
+/// The Bluetooth service an Airlie Home offers so it can wake its people's phones.
 ///
 /// iOS suspends the companion app soon after it leaves the screen, and closes
 /// its sockets, so the peer link cannot reach it. Core Bluetooth can: a phone
 /// with the `bluetooth-central` background mode that is connected to the
-/// HomePad and subscribed to `wake` is woken by iOS for each notification,
+/// Airlie Home and subscribed to `wake` is woken by iOS for each notification,
 /// even after iOS ended the app, through state restoration. The phone then
 /// has about 10 seconds, up to about 30 with a background task, to join the
 /// peer link and answer. Nothing personal travels over Bluetooth.
 ///
-///     wake   notify  the HomePad wants this phone on the peer link
-///     hello  write   the phone's wake tags, one 16-byte tag per HomePad it shares with
+///     wake   notify  the Airlie Home wants this phone on the peer link
+///     hello  write   the phone's wake tags, one 16-byte tag per Airlie Home it shares with
 enum ProximityWake {
     static let service = CBUUID(string: "8F3C4A52-2D61-4E8B-9C6A-6B1F0E7D4A21")
     static let wake = CBUUID(string: "8F3C4A53-2D61-4E8B-9C6A-6B1F0E7D4A21")
@@ -30,11 +30,11 @@ enum ProximityWake {
     }
 }
 
-/// On a phone: wakes the app when a HomePad it shares with asks.
+/// On a phone: wakes the app when an Airlie Home it shares with asks.
 @MainActor
 protocol WakeListening: AnyObject {
     var onWake: @MainActor () -> Void { get set }
-    /// Why the HomePad cannot wake this phone, in words, or nil.
+    /// Why the Airlie Home cannot wake this phone, in words, or nil.
     var problem: String? { get }
     /// Starts or updates listening with these tags.
     func listen(tags: [Data])
@@ -61,7 +61,7 @@ final class AppBackgroundWindow: BackgroundWindow {
 
     func begin() {
         guard isInBackground, task == .invalid else { return }
-        task = UIApplication.shared.beginBackgroundTask(withName: "HomePad visit") { [weak self] in
+        task = UIApplication.shared.beginBackgroundTask(withName: "Airlie Home visit") { [weak self] in
             MainActor.assumeIsolated { self?.end() }
         }
         // Ends well inside iOS's limit, so the app is never ended for overrunning it.

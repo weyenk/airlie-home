@@ -93,7 +93,7 @@ struct SpotifyDevicePicker: View {
         }
     }
 
-    /// Makes this iPad the target. When Spotify is not open here, HomePad opens it first.
+    /// Makes this iPad the target. When Spotify is not open here, Airlie Home opens it first.
     private func chooseThisIPad() async {
         let spotify = media.spotify
         if let other = spotify.thisIPadIsOthers {

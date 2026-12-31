@@ -2,14 +2,14 @@ import CryptoKit
 import Foundation
 import HomePadCore
 
-/// On a HomePad: its own P256 signing key. The HomePad gives the public half
+/// On an Airlie Home: its own P256 signing key. The Airlie Home gives the public half
 /// to each phone that links to it (`ApprovalLinkState.homePadKey`), and the
-/// phone keeps it. A phone sends its photos only after the HomePad signs a
+/// phone keeps it. A phone sends its photos only after the Airlie Home signs a
 /// fresh challenge with this key, so another household device that says it
-/// is this HomePad cannot ask for them.
+/// is this Airlie Home cannot ask for them.
 ///
 /// It is a software key in this iPad's Keychain, never synced to iCloud
-/// Keychain. An iPad has no use for user presence here, since the HomePad
+/// Keychain. An iPad has no use for user presence here, since the Airlie Home
 /// signs whenever the recognized person's phone answers.
 struct HomePadKey {
     /// Raw representation of the public key.

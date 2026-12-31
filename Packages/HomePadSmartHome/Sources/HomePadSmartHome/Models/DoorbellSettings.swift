@@ -16,7 +16,7 @@ struct DoorbellSettings: Codable, Hashable, Sendable {
 
     static let dismissChoices: [Double] = [30, 60, 120, 300]
 
-    /// The settings with each picked ID as this HomePad knows it.
+    /// The settings with each picked ID as this Airlie Home knows it.
     func localized(by localID: (String) -> String) -> DoorbellSettings {
         var settings = self
         settings.triggerID = triggerID.map(localID)

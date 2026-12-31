@@ -26,7 +26,7 @@ enum AnswerMarkdown {
         return result
     }
 
-    /// The answer as plain words, for speech and for text shown outside HomePad.
+    /// The answer as plain words, for speech and for text shown outside Airlie Home.
     static func plain(_ text: String) -> String {
         let parsed = (try? AttributedString(markdown: text, options: options)).map { String($0.characters) } ?? text
         // A sentence cut out of a bold run ("**Dr." and "Smith**") keeps marks the

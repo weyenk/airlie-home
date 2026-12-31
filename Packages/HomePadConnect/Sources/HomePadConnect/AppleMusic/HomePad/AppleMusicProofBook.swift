@@ -1,10 +1,10 @@
 import Foundation
 
-/// On a HomePad: which token handoffs it will take. A pure state machine with
+/// On an Airlie Home: which token handoffs it will take. A pure state machine with
 /// no sockets or Keychain, so every rule is unit tested.
 ///
 /// A phone earns a handoff in two steps on one sealed session. Its share
-/// request, for the member it is linked to here, gets the HomePad's signed
+/// request, for the member it is linked to here, gets the Airlie Home's signed
 /// proof. The token that follows counts only on that same session, for that
 /// same member, once, within `AppleMusicLinkPolicy.proofLifetime`.
 struct AppleMusicProofBook {
@@ -23,7 +23,7 @@ struct AppleMusicProofBook {
     private var pending: [UUID: Pending] = [:]
 
     /// Takes a share request from a device linked to `linkedMemberID` here.
-    /// The HomePad signs a proof only for the member the device is linked to.
+    /// The Airlie Home signs a proof only for the member the device is linked to.
     mutating func issue(_ request: MusicShareRequest, on session: Session, linkedMemberID: UUID?,
                         isMember: Bool, now: Date) -> Result<Void, MusicShareRefusal> {
         prune(now: now)

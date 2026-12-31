@@ -2,11 +2,11 @@ import HomePadUI
 import SwiftUI
 import UIKit
 
-/// CSS and scripts that make Home Assistant's frontend look like part of HomePad:
-/// HomePad's page color, glass-like cards with HomePad's corner radius, the system
-/// font, HomePad's accent, and no Home Assistant header or sidebar.
+/// CSS and scripts that make Home Assistant's frontend look like part of Airlie Home:
+/// Airlie Home's page color, glass-like cards with Airlie Home's corner radius, the system
+/// font, Airlie Home's accent, and no Home Assistant header or sidebar.
 ///
-/// The page follows HomePad's appearance. The web view reports it as
+/// The page follows Airlie Home's appearance. The web view reports it as
 /// `prefers-color-scheme`, so the colors sit in a dark and a light block, and Home
 /// Assistant's own theme follows it too: black with white text in Dark (and at
 /// night), white with black text in Light.

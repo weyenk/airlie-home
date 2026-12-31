@@ -10,7 +10,7 @@ struct PairingCodeCard: View {
 
     var body: some View {
         VStack(spacing: Theme.Spacing.m) {
-            Text("Enter this code on your iPhone, Mac or other HomePad")
+            Text("Enter this code on your iPhone, Mac or other Airlie Home")
                 .font(.title3)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -33,7 +33,7 @@ struct PairingCodeCard: View {
     }
 }
 
-/// The joining side: pick a HomePad that shows a code, type the code, join.
+/// The joining side: pick an Airlie Home that shows a code, type the code, join.
 struct JoinHouseholdView: View {
     @Environment(ConnectRuntime.self) private var connect
     @Environment(\.dismiss) private var dismiss
@@ -46,12 +46,12 @@ struct JoinHouseholdView: View {
         Form {
             Section {
                 if connect.link.pairableHomePads.isEmpty {
-                    Label("On your HomePad, open Settings, Devices & Sharing, then tap Show Pairing Code.",
+                    Label("On your Airlie Home, open Settings, Devices & Sharing, then tap Show Pairing Code.",
                           systemImage: "ipad.landscape")
                         .foregroundStyle(.secondary)
                     ProgressView().frame(maxWidth: .infinity)
                 } else {
-                    Picker("HomePad", selection: $hostID) {
+                    Picker("Airlie Home", selection: $hostID) {
                         ForEach(connect.link.pairableHomePads) { peer in
                             Label(peer.name, systemImage: peer.kind.systemImage).tag(Optional(peer.id))
                         }
@@ -60,7 +60,7 @@ struct JoinHouseholdView: View {
                     .labelsHidden()
                 }
             } header: {
-                Text("HomePads Showing a Code")
+                Text("Airlie Homes Showing a Code")
             }
             Section {
                 TextField("6-digit code", text: $code)

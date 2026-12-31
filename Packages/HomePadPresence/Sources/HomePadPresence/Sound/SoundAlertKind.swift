@@ -1,14 +1,14 @@
 import Foundation
 import HomePadCore
 
-/// Household sounds HomePad listens for, mapped to the labels of Apple's
+/// Household sounds Airlie Home listens for, mapped to the labels of Apple's
 /// built-in SoundAnalysis classifier (`SNClassifierIdentifier.version1`).
 ///
 /// The SDK label list was read from `SNClassifySoundRequest.knownClassifications`
 /// (303 labels). It has `smoke_detector` but no carbon monoxide or "fire alarm"
 /// label (`fire` is crackling flames). CO alarms beep in a pattern close to smoke
 /// alarms and will most likely register as `smoke_detector` or not at all, so
-/// HomePad treats `smoke_detector` as "smoke or CO alarm" and says so in the UI.
+/// Airlie Home treats `smoke_detector` as "smoke or CO alarm" and says so in the UI.
 public enum SoundAlertKind: String, CaseIterable, Codable, Identifiable, Sendable {
     case smokeAlarm
     case doorbell

@@ -20,7 +20,7 @@ final class ToolContext {
 
     var services: AppServices {
         get throws {
-            guard let servicesRef else { throw ToolError("HomePad is shutting down.") }
+            guard let servicesRef else { throw ToolError("Airlie Home is shutting down.") }
             return servicesRef
         }
     }

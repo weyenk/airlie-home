@@ -50,14 +50,14 @@ struct SetupKey: Hashable, Comparable, Codable, Sendable, CustomStringConvertibl
 /// device and time of its last change.
 ///
 /// The last writer wins: the later time, then the higher number, then the
-/// higher device ID, so every HomePad picks the same one. A change made after
+/// higher device ID, so every Airlie Home picks the same one. A change made after
 /// seeing a version is always stamped later than it (`next(after:device:now:)`),
 /// even when this iPad's clock is behind, so it never loses to what it replaced.
 struct SetupVersion: Codable, Hashable, Comparable, Sendable {
     var number: Int
     /// Whole milliseconds since 1970, so a version reads back exactly as it was written.
     var time: Int64
-    /// The peer-link device ID of the HomePad that made the change.
+    /// The peer-link device ID of the Airlie Home that made the change.
     var device: String
 
     var date: Date { Date(timeIntervalSince1970: TimeInterval(time) / 1000) }
@@ -78,7 +78,7 @@ struct SetupVersion: Codable, Hashable, Comparable, Sendable {
 }
 
 /// One shared document at one version. Nil content is a deletion (a tombstone),
-/// kept so the deletion reaches a HomePad that was off when it happened.
+/// kept so the deletion reaches an Airlie Home that was off when it happened.
 struct SetupDocument: Codable, Equatable, Sendable {
     var key: SetupKey
     var version: SetupVersion

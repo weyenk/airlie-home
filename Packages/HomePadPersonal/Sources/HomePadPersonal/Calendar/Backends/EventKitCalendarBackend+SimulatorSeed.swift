@@ -7,7 +7,7 @@ import HomePadCore
 /// Simulator only (`-HomePadSeedCalendars YES`): real EventKit calendars to
 /// check the Calendar app and Settings without demo data. "Canvas" is shaped
 /// like a school feed, with assignments due at one minute and all-day items.
-/// "Family" is a calendar HomePad shares by its name.
+/// "Family" is a calendar Airlie Home shares by its name.
 extension EventKitCalendarBackend {
     func seedSimulatorCalendars() {
         let store = eventStore

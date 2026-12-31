@@ -6,7 +6,7 @@ import SwiftUI
 import Testing
 @testable import HomePadSmartHome
 
-/// This HomePad as a device in Home Assistant, end to end on HAKit's mock
+/// This Airlie Home as a device in Home Assistant, end to end on HAKit's mock
 /// connection and a fake `mobile_app` transport: registering once, renaming,
 /// registering again without a duplicate, throttled updates, commands over the
 /// push channel, turning off and removing. Nothing touches a network.
@@ -84,7 +84,7 @@ struct HomeAssistantDeviceTests {
         #expect(transport.registrations.count == 1)
         let body = try #require(transport.registrations.first)
         #expect(body["device_id"] == "test-device")
-        #expect(body["device_name"] == "Kitchen HomePad")
+        #expect(body["device_name"] == "Kitchen Airlie Home")
         #expect(body["app_id"] == "com.kruswicki.homepad")
         #expect(body["os_version"] == "26.1")
         #expect(body["supports_encryption"] == false)
@@ -92,7 +92,7 @@ struct HomeAssistantDeviceTests {
         let sensors = transport.messages(ofType: "register_sensor")
         #expect(sensors.count == MobileAppSensor.allCases.count)
         #expect(transport.messages.allSatisfy { $0.webhookID == "fake-webhook-1" })
-        #expect(device.notifyAction == "notify.mobile_app_kitchen_homepad")
+        #expect(device.notifyAction == "notify.mobile_app_kitchen_airlie_home")
         #expect(store.load()?.webhookID == "fake-webhook-1")
 
         let channel = try #require(pushChannel)
@@ -108,22 +108,22 @@ struct HomeAssistantDeviceTests {
     }
 
     @Test func aNewRoomRenamesTheDevice() async throws {
-        store.save(stored(webhookID: "fake-webhook-1", deviceName: "HomePad"))
+        store.save(stored(webhookID: "fake-webhook-1", deviceName: "Airlie Home"))
         let device = makeDevice()
         await startActive(device)
         #expect(transport.registrations.isEmpty)
-        #expect(transport.messages(ofType: "update_registration").first?["data"]?["device_name"] == "Kitchen HomePad")
+        #expect(transport.messages(ofType: "update_registration").first?["data"]?["device_name"] == "Kitchen Airlie Home")
         #expect(transport.messages(ofType: "update_registration").first?["data"]?["app_data"]?["push_websocket_channel"] == true)
 
         services.settings[CoreSettings.roomName] = "Office"
-        #expect(await eventually { device.registration?.deviceName == "Office HomePad" })
-        #expect(transport.messages(ofType: "update_registration").last?["data"]?["device_name"] == "Office HomePad")
-        #expect(device.notifyAction == "notify.mobile_app_office_homepad")
+        #expect(await eventually { device.registration?.deviceName == "Office Airlie Home" })
+        #expect(transport.messages(ofType: "update_registration").last?["data"]?["device_name"] == "Office Airlie Home")
+        #expect(device.notifyAction == "notify.mobile_app_office_airlie_home")
         #expect(transport.registrations.isEmpty)
     }
 
     @Test func aDeletedRegistrationRegistersTheSameDeviceAgain() async throws {
-        store.save(stored(webhookID: "deleted-webhook", deviceName: "Kitchen HomePad"))
+        store.save(stored(webhookID: "deleted-webhook", deviceName: "Kitchen Airlie Home"))
         transport.goneWebhooks = ["deleted-webhook"]
         let device = makeDevice()
         await startActive(device)
@@ -236,7 +236,7 @@ struct HomeAssistantDeviceTests {
         #expect(store.load() == nil)
         #expect(!device.isEnabled)
         #expect(device.status == .off)
-        #expect(device.removalMessage == "Removed Kitchen HomePad from Home Assistant.")
+        #expect(device.removalMessage == "Removed Kitchen Airlie Home from Home Assistant.")
         #expect(MobileAppRegistration.configEntryID(deviceID: "missing",
                                                     deviceRegistry: JSONValue(haData: Fixtures.resultData("ws_result_device_registry_mobile_app"))) == nil)
     }

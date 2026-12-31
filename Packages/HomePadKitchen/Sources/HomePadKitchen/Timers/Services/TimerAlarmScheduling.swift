@@ -1,7 +1,7 @@
 import Foundation
 import HomePadCore
 
-/// Whether system alarms can ring for timers while HomePad is in the background.
+/// Whether system alarms can ring for timers while Airlie Home is in the background.
 public enum TimerAlarmAuthorization: Sendable {
     case notDetermined
     case authorized
@@ -11,7 +11,7 @@ public enum TimerAlarmAuthorization: Sendable {
 }
 
 /// Rings timers when the app is not in front. The in-app overlay handles the
-/// foreground, so implementations should not ring while HomePad is visible.
+/// foreground, so implementations should not ring while Airlie Home is visible.
 @MainActor
 public protocol TimerAlarmScheduling: AnyObject {
     var authorization: TimerAlarmAuthorization { get }

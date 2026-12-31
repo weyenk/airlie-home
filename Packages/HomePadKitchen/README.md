@@ -1,14 +1,14 @@
 # HomePadKitchen
 
-Recipes, a weekly meal plan that fills Groceries, cooking mode, kitchen timers and wake-up alarms for HomePad. This is HomeView's kitchen story, built to work with any recipe site and any AI provider, and the Alarms app that HomeView ships for the nightstand. Alarms live here beside timers, as they share the Clock app on iPad, and they use the same AlarmKit permission, chimes and background setting.
+Recipes, a weekly meal plan that fills Groceries, cooking mode, kitchen timers and wake-up alarms for Airlie Home. This is HomeView's kitchen story, built to work with any recipe site and any AI provider, and the Alarms app that HomeView ships for the nightstand. Alarms live here beside timers, as they share the Clock app on iPad, and they use the same AlarmKit permission, chimes and background setting.
 
 ## Features
 
 **Timers** (`services.timers`)
 - `KitchenTimerService` replaces Core's in-memory service. Timers are named, run side by side, pause, resume and take +1 minute.
-- State is saved as JSON in Application Support. Running timers store their end date, so time keeps passing while HomePad is closed. A timer that ended while the app was closed rings on the next launch. Timers that ended more than an hour earlier are dropped.
+- State is saved as JSON in Application Support. Running timers store their end date, so time keeps passing while Airlie Home is closed. A timer that ended while the app was closed rings on the next launch. Timers that ended more than an hour earlier are dropped.
 - Finishing posts `.timerFinished(id:label:)`.
-- AlarmKit rings timers while HomePad is in the background or the iPad is locked. Each running timer gets a fixed-date alarm one second after it ends. In the foreground the service sees the end first, cancels the alarm and the in-app overlay rings instead. If someone stops the system alarm on the Lock Screen, the overlay does not ring again. Permission is requested the first time a timer starts.
+- AlarmKit rings timers while Airlie Home is in the background or the iPad is locked. Each running timer gets a fixed-date alarm one second after it ends. In the foreground the service sees the end first, cancels the alarm and the in-app overlay rings instead. If someone stops the system alarm on the Lock Screen, the overlay does not ring again. Permission is requested the first time a timer starts.
 - One Live Activity (ActivityKit) shows every active timer on the Lock Screen and in the iPhone companion's Dynamic Island. The same state is written to the App Group for the Home Screen widget.
 
 **Timer finished overlay**: full screen, opaque and dark in every appearance, a glowing tick ring, Stop and +1 min, Stop All when several are done. The ring breathes while someone may be watching and holds still when the display dims or motion is off. A raised palm (`.gesture(.openPalm)`) stops every ringing timer, like Stop. The chime loops on a `.playback` claim on `services.audioSession` and stops itself after ten minutes. It posts `.wake` so the display leaves sleep.
@@ -27,7 +27,7 @@ Recipes, a weekly meal plan that fills Groceries, cooking mode, kitchen timers a
 - Tapping an alarm opens the editor (`SheetScreen`, page-sized): hour and minute wheels, a round button per day to repeat (in the locale's week order, "Weekdays" or "Once" under them), a label and Snooze. Add or Save is the one action, and Delete Alarm sits at the bottom for an alarm being changed. Saving turns the alarm on.
 - `AlarmService` keeps the alarms and each one's next ring in Application Support (`alarms.json`). A repeating alarm rings on its days, and a one-time alarm turns off after it rings. When a person leaves the household, their alarms are removed within a minute.
 - At its time an alarm rings in the app, full screen and dark over everything (`AlarmRingingOverlay`): the time, whose alarm and its label, Snooze (nine minutes, when allowed) and Stop, and bells on a loop on their own audio claim, so a timer and an alarm never silence each other. It rings for everyone in the room, so anyone may snooze or stop it. It posts `.wake`, turns red at night, and stops by itself after ten minutes.
-- AlarmKit rings each alarm while HomePad is in the background or the iPad is locked, with a Snooze button that counts down nine minutes. Each alarm has one system alarm, set for its next ring one second late. In the foreground the service rings first and cancels it, as timers do, and an alarm stopped on the Lock Screen does not ring again in the app. One that came due while HomePad was closed rings on the next launch if it is less than ten minutes late.
+- AlarmKit rings each alarm while Airlie Home is in the background or the iPad is locked, with a Snooze button that counts down nine minutes. Each alarm has one system alarm, set for its next ring one second late. In the foreground the service rings first and cancels it, as timers do, and an alarm stopped on the Lock Screen does not ring again in the app. One that came due while Airlie Home was closed rings on the next launch if it is less than ten minutes late.
 - Widget `kitchen.nextAlarm` (personal, small and medium): the recognized person's next alarm, or their next few, on the Home Screen or a face. A tap opens Alarms.
 
 **Recipes app** (`recipes`)
@@ -86,7 +86,7 @@ Recipes, a weekly meal plan that fills Groceries, cooking mode, kitchen timers a
 
 **Recipe source: TheMealDB** (`Recipes/Catalog/`)
 - `RecipeCatalog` is the contract (search, one recipe, Discover picks, recognizing the catalog's own links). `MealDBCatalog` implements it with plain `URLSession`, and `MealDBRecipeMapper` turns a record into a `Recipe`.
-- No key is needed: TheMealDB's public key "1" is for development and personal use, which a household's own HomePad is. Their terms allow storing what the API returns as long as TheMealDB is credited, so every saved recipe has the source "TheMealDB" and links to its TheMealDB page. The original site, when TheMealDB names one, is kept in the summary ("Adapted from bbcgoodfood.com.").
+- No key is needed: TheMealDB's public key "1" is for development and personal use, which a household's own Airlie Home is. Their terms allow storing what the API returns as long as TheMealDB is credited, so every saved recipe has the source "TheMealDB" and links to its TheMealDB page. The original site, when TheMealDB names one, is kept in the summary ("Adapted from bbcgoodfood.com.").
 - An optional supporter key from TheMealDB goes in Settings > Kitchen > Recipe Search and lives in the keychain (`KitchenSecrets.mealDBKey`). It brings ten random picks per request for Discover instead of one.
 - Name search wants the words in order, so "curry chicken" falls back to searching each word and ranking recipes by how many of the words their title, kind, tags and ingredients contain.
 - Links to themealdb.com pages import through the API, since TheMealDB asks apps not to scrape its pages.
@@ -180,7 +180,7 @@ None beyond Apple frameworks (SwiftUI, AlarmKit, ActivityKit, WidgetKit, PhotosU
 -HomePadOpenApp recipes -KitchenDemo saved           the first result saved, its preview showing Saved
 -HomePadOpenApp recipes -KitchenDemo assistant       runs search_recipes then save_recipe like the assistant,
                                                      replies in the app's tmp/KitchenAssistantDemo.txt
--KitchenDemoCatalog offline                          TheMealDB answers as if HomePad were offline
+-KitchenDemoCatalog offline                          TheMealDB answers as if Airlie Home were offline
 -HomePadOpenApp recipes -KitchenDemo mealPlan        this week's plan, planned once with three demo recipes
                                                      (chili, tacos, a smoothie) and the samples, sharing ingredients
 -HomePadOpenApp recipes -KitchenDemo mealPlanGroceries   the same, with the week's merged shopping list open
@@ -202,7 +202,7 @@ None beyond Apple frameworks (SwiftUI, AlarmKit, ActivityKit, WidgetKit, PhotosU
 
 ## Needs real-device testing
 
-- AlarmKit on iPadOS: the alarm rings when HomePad is in the background or locked, the foreground hand-off to the overlay, and the Lock Screen Stop path.
+- AlarmKit on iPadOS: the alarm rings when Airlie Home is in the background or locked, the foreground hand-off to the overlay, and the Lock Screen Stop path.
 - Wake-up alarms the same way, plus the system Snooze button and how loud the bells are from across a bedroom.
 - Live Activities on iPad and on the iPhone companion, including the Dynamic Island layout.
 - Chime volume and the `.playback` claim alongside music on AirPlay speakers.
@@ -223,6 +223,6 @@ None beyond Apple frameworks (SwiftUI, AlarmKit, ActivityKit, WidgetKit, PhotosU
 - TheMealDB has about 800 recipes, so searches for less common dishes find nothing. The broader recipe APIs all need a key, and Spoonacular forbids keeping recipes longer than an hour.
 - Times on TheMealDB recipes are the sum of the times their steps state, a lower bound. They have no servings, so they cannot be scaled.
 - Each timer chip label is per step, so starting the same step's timer twice reuses the running one.
-- Each alarm has one system alarm, for its next ring. If HomePad stays in the background past it, the next one is set the next time HomePad comes to the front. A snooze started on the Lock Screen is taken over by the app when it comes to the front, and rings then if the alarm is still within its ten minutes.
+- Each alarm has one system alarm, for its next ring. If Airlie Home stays in the background past it, the next one is set the next time Airlie Home comes to the front. A snooze started on the Lock Screen is taken over by the app when it comes to the front, and rings then if the alarm is still within its ten minutes.
 - A raised palm does not stop or snooze alarms, so a sleeper's wave never turns one off.
 - Clock faces do not show the next alarm yet. The Next Alarm widget does, on any face with widgets.

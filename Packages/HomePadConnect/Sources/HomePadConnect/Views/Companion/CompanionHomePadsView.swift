@@ -2,12 +2,12 @@ import HomePadCore
 import HomePadUI
 import SwiftUI
 
-/// The companion's first tab: the household's HomePads, pairing and settings.
+/// The companion's first tab: the household's Airlie Homes, pairing and settings.
 struct CompanionHomePadsView: View {
     @Environment(ConnectRuntime.self) private var connect
     /// `-HomePadOpenApp devices` opens Devices & Sharing, for simulator screenshots.
     @State private var showsSettings = UserDefaults.standard.string(forKey: "HomePadOpenApp") == "devices"
-    /// `-HomePadOpenApp homepad` or `music` opens the first HomePad's remote or its
+    /// `-HomePadOpenApp homepad` or `music` opens the first Airlie Home's remote or its
     /// music as soon as it is found, for simulator screenshots.
     @State private var launchScreen = UserDefaults.standard.string(forKey: "HomePadOpenApp")
     @State private var openedRemote: PeerDevice?
@@ -21,18 +21,18 @@ struct CompanionHomePadsView: View {
                 if link.household == nil {
                     Section {
                         VStack(alignment: .leading, spacing: Theme.Spacing.s) {
-                            Label("Pair with Your HomePad", systemImage: "ipad.landscape.badge.play")
+                            Label("Pair with Your Airlie Home", systemImage: "ipad.landscape.badge.play")
                                 .font(.title3.bold())
-                            Text("On the HomePad, open Settings, Devices & Sharing and tap Show Pairing Code.")
+                            Text("On the Airlie Home, open Settings, Devices & Sharing and tap Show Pairing Code.")
                                 .foregroundStyle(.secondary)
                         }
                         .padding(.vertical, Theme.Spacing.xs)
                         NavigationLink("Enter Pairing Code") { JoinHouseholdView() }
                     }
                 } else {
-                    Section("My HomePads") {
+                    Section("My Airlie Homes") {
                         if link.homePads.isEmpty {
-                            Text("Looking for your HomePads on this network.").foregroundStyle(.secondary)
+                            Text("Looking for your Airlie Homes on this network.").foregroundStyle(.secondary)
                         }
                         ForEach(link.homePads) { peer in
                             NavigationLink {
@@ -52,7 +52,7 @@ struct CompanionHomePadsView: View {
                     Section { Label(problem, systemImage: "wifi.exclamationmark").foregroundStyle(.orange) }
                 }
             }
-            .navigationTitle(link.household?.name ?? "HomePad")
+            .navigationTitle(link.household?.name ?? "Airlie Home")
             .toolbar {
                 Button("Settings", systemImage: "gearshape") { showsSettings = true }
             }
@@ -77,7 +77,7 @@ struct CompanionHomePadsView: View {
 }
 
 extension CompanionHomePadsView {
-    /// Opens the screen `-HomePadOpenApp` asked for, once, when the first HomePad shows up.
+    /// Opens the screen `-HomePadOpenApp` asked for, once, when the first Airlie Home shows up.
     private func openLaunchScreen() {
         guard let screen = launchScreen, let first = link.homePads.first else { return }
         switch screen {

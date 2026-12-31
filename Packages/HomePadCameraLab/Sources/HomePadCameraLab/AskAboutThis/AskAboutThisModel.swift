@@ -96,6 +96,6 @@ final class AskAboutThisModel {
 
     /// Adds context so any provider answers in the right voice for a wall display.
     static func prompt(for question: String) -> String {
-        "\(question)\n\nThe attached photo was just taken with the back camera of a HomePad display in this home. Answer briefly and concretely, in a few sentences, for someone standing in front of it."
+        "\(question)\n\nThe attached photo was just taken with the back camera of an Airlie Home display in this home. Answer briefly and concretely, in a few sentences, for someone standing in front of it."
     }
 }

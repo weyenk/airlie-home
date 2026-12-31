@@ -2,9 +2,9 @@ import Foundation
 import HomePadCore
 
 /// What the person saved: favorites, the layout and the doorbell. Saved IDs
-/// can be another HomePad's HomeKit IDs, so every read turns them into this
-/// HomePad's (`localID(for:)`). A change saves this HomePad's IDs for what it
-/// can name and keeps the rest as saved, so nothing another HomePad picked is
+/// can be another Airlie Home's HomeKit IDs, so every read turns them into this
+/// Airlie Home's (`localID(for:)`). A change saves this Airlie Home's IDs for what it
+/// can name and keeps the rest as saved, so nothing another Airlie Home picked is
 /// lost here.
 extension UnifiedSmartHomeService {
     func localID(for id: String) -> String {
@@ -72,7 +72,7 @@ extension UnifiedSmartHomeService {
     }
 
     /// Moves favorites in the Favorites list, whose places count only the
-    /// accessories in the home. Favorites this HomePad cannot show stay saved, after them.
+    /// accessories in the home. Favorites this Airlie Home cannot show stay saved, after them.
     func moveFavorites(from source: IndexSet, to destination: Int) {
         var shown = favorites.map(\.id)
         shown.move(fromOffsets: source, toOffset: destination)
@@ -82,7 +82,7 @@ extension UnifiedSmartHomeService {
 
     // MARK: Doorbell
 
-    /// Which doorbell, camera and lock the person picked, as this HomePad knows them.
+    /// Which doorbell, camera and lock the person picked, as this Airlie Home knows them.
     var doorbell: DoorbellSettings {
         get { settings[SmartHomeSettings.doorbell].localized(by: localID(for:)) }
         set { settings[SmartHomeSettings.doorbell] = newValue }

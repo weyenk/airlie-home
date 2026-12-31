@@ -13,7 +13,7 @@ import SwiftUI
 /// pickers) shows one still that does not refresh. A face frosted behind the
 /// Home Screen shows refreshing stills instead of video. A feed covered by
 /// another camera screen or the doorbell shows one still. While the display
-/// sleeps or HomePad is in the background nothing plays, refreshes or
+/// sleeps or Airlie Home is in the background nothing plays, refreshes or
 /// downloads, and the feed starts again when it can be seen.
 struct CameraFeedView: View {
     @Environment(UnifiedSmartHomeService.self) private var service

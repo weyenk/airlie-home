@@ -24,8 +24,8 @@ import xml.etree.ElementTree as ET
 # Stacks from XCUITest's accessibility snapshots, not the app's own work.
 HARNESS = re.compile(r"XCTElementSnapshotRequest|_AXXMIGCopyParameterizedAttributeValue|accessibilityUserTestingSnapshot"
                      r"|XCTPerformOnMainRunLoop")
-# The app's own code: everything linked into the HomePad binary.
-APP_BINARY = "HomePad"
+# The app's own code: everything linked into the Airlie Home binary.
+APP_BINARY = "Airlie Home"
 
 
 def export(folder):
@@ -60,7 +60,7 @@ def samples(folder):
     result = []
     for row in rows:
         thread = resolve(row.find("thread"))
-        if thread is None or "HomePad" not in thread.get("fmt", ""):
+        if thread is None or "Airlie Home" not in thread.get("fmt", ""):
             continue
         time = resolve(row.find("sample-time"))
         weight = resolve(row.find("weight"))

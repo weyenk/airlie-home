@@ -25,7 +25,7 @@ final class SystemScreenBrightness: ScreenBrightnessControl {
 }
 
 /// Moves brightness smoothly toward a target instead of jumping, and remembers
-/// the user's own brightness so it can be restored when HomePad leaves the foreground.
+/// the user's own brightness so it can be restored when Airlie Home leaves the foreground.
 @MainActor
 final class BrightnessRamp {
     private let control: any ScreenBrightnessControl
@@ -41,13 +41,13 @@ final class BrightnessRamp {
 
     var current: Double { control.brightness }
 
-    /// Remembers the brightness the user had before HomePad took over.
+    /// Remembers the brightness the user had before Airlie Home took over.
     func saveUserBrightness() {
         savedUserBrightness = control.brightness
         target = nil
     }
 
-    /// Puts the user's brightness back (when HomePad goes to the background).
+    /// Puts the user's brightness back (when Airlie Home goes to the background).
     func restoreUserBrightness() {
         task?.cancel()
         isRamping = false

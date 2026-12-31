@@ -1,6 +1,6 @@
 import Foundation
 
-/// The 6-digit code a HomePad shows while it accepts a new device.
+/// The 6-digit code an Airlie Home shows while it accepts a new device.
 public enum PairingCode {
     public static let length = 6
     /// How long a code stays valid after the window opens.

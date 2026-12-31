@@ -1,6 +1,6 @@
 import Foundation
 
-/// HomePad's auto-brightness: the screen level for the room's light.
+/// Airlie Home's auto-brightness: the screen level for the room's light.
 ///
 /// The curve is Microsoft's default for Windows 11 adaptive brightness, its
 /// bucketed ambient light response. Each bucket maps a lux range to a share of

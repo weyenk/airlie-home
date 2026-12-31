@@ -2,7 +2,7 @@ import HomePadCore
 import HomePadUI
 import SwiftUI
 
-/// Drag ready providers into the order HomePad should try them when one fails.
+/// Drag ready providers into the order Airlie Home should try them when one fails.
 /// Save keeps the new order, and the close button leaves it as it was.
 struct FallbackOrderSheet: View {
     let readyProviders: [ProviderDescriptor]

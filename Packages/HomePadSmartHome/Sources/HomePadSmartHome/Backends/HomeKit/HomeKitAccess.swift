@@ -3,7 +3,7 @@ import Foundation
 import HomePadCore
 import Observation
 
-/// Whether HomePad may read Apple Home.
+/// Whether Airlie Home may read Apple Home.
 enum HomeKitAccess: Equatable, Sendable {
     /// The person has not asked to connect Apple Home yet, so no prompt was shown.
     case notRequested

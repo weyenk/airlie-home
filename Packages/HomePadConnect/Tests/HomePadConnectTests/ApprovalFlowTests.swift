@@ -5,7 +5,7 @@ import Testing
 @testable import HomePadConnect
 
 /// Use Personal Device from the gate's side to the phone and back, through
-/// the HomePad's approver and the phone's responder, in memory.
+/// the Airlie Home's approver and the phone's responder, in memory.
 @MainActor
 @Suite struct ApprovalFlowTests {
     // MARK: Linking
@@ -30,13 +30,13 @@ import Testing
         let kyle = try #require(loop.phone.states[loop.pad.id]?.members.first { $0.name == "Kyle" })
         await loop.phone.linkMember(kyle, on: loop.pad.id)
         await loop.settle()
-        // Asking is not enough: nothing is linked until it is allowed on the HomePad.
+        // Asking is not enough: nothing is linked until it is allowed on the Airlie Home.
         let pending = try #require(loop.approver.pendingLinks.first)
         #expect(pending.deviceName == "Kyle's iPhone")
         #expect(loop.approver.store.devices.isEmpty)
         #expect(loop.phone.states[loop.pad.id]?.pendingMemberID == kyle.id)
 
-        // Kyle is not recognized at the HomePad, so the iPad asks its owner, who fails.
+        // Kyle is not recognized at the Airlie Home, so the iPad asks its owner, who fails.
         loop.ownerPasses = false
         await loop.approver.allow(pending)
         #expect(loop.ownerAsked == 1)
@@ -139,7 +139,7 @@ import Testing
         async let outcome = loop.approver.requestApproval(for: loop.kyle.id, appID: "messages", appTitle: "Messages")
         await loop.settle()
         let request = try loop.lastRequest()
-        // The HomePad's clock passes the request's end before the answer arrives.
+        // The Airlie Home's clock passes the request's end before the answer arrives.
         loop.padClock = loop.padClock.addingTimeInterval(31)
         let signature = try loop.phoneKey.signature(for: request.signedBytes(for: .approve)).rawRepresentation
         let late = try loop.phoneLink.message(.approvalResponse, ApprovalResponse(requestID: request.id, decision: .approve, signature: signature))
@@ -208,7 +208,7 @@ import Testing
         try await loop.linkPhone(to: loop.kyle)
         loop.unreachable = [loop.phoneDevice.id]
         let outcome = await loop.approver.requestApproval(for: loop.kyle.id, appID: "messages", appTitle: "Messages")
-        #expect(outcome == .unavailable("Kyle's iPhone isn't reachable. Open HomePad on it, then try again."))
+        #expect(outcome == .unavailable("Kyle's iPhone isn't reachable. Open Airlie Home on it, then try again."))
     }
 
     @Test func closingTheGateWithdrawsTheRequest() async throws {
@@ -221,7 +221,7 @@ import Testing
         #expect(await task.value == .unavailable("Cancelled."))
         await loop.settle()
         #expect(loop.phone.prompt == nil)
-        // Approving now is too late: the request is closed on the HomePad.
+        // Approving now is too late: the request is closed on the Airlie Home.
         #expect(loop.sent(.approvalClosed).count == 1)
     }
 

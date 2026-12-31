@@ -42,7 +42,7 @@ struct PresenceSettingsPane: View {
                 if camera == .undetermined {
                     PermissionPrompt(
                         "Notice When Someone Is Nearby",
-                        message: "HomePad uses the front camera to wake up, adapt to your distance and recognize household members. Video is analyzed on this iPad and never stored or sent anywhere.",
+                        message: "Airlie Home uses the front camera to wake up, adapt to your distance and recognize household members. Video is analyzed on this iPad and never stored or sent anywhere.",
                         systemImage: "camera.fill", state: .ask, style: .row
                     ) { await presence.requestPermissions() }
                 } else if camera == .denied {
@@ -55,7 +55,7 @@ struct PresenceSettingsPane: View {
                 if microphone == .undetermined {
                     PermissionPrompt(
                         "Hear Alarms and Doorbells",
-                        message: "HomePad can listen for smoke alarms, doorbells and other sounds. Audio is analyzed on this iPad and never recorded.",
+                        message: "Airlie Home can listen for smoke alarms, doorbells and other sounds. Audio is analyzed on this iPad and never recorded.",
                         systemImage: "mic.fill", state: .ask, style: .row
                     ) { await presence.requestPermissions() }
                 } else if microphone == .denied {

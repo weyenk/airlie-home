@@ -3,8 +3,8 @@ import HomePadCore
 import HomePadShareKit
 
 /// Routes `homepad://` URLs. The app target posts every opened URL as
-/// `.custom(name: "openURL", payload: .string(url))`. On a HomePad the link acts
-/// locally. On a companion it is forwarded to the household's HomePads.
+/// `.custom(name: "openURL", payload: .string(url))`. On an Airlie Home the link acts
+/// locally. On a companion it is forwarded to the household's Airlie Homes.
 @MainActor
 final class DeepLinkHandler {
     private let services: AppServices

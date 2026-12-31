@@ -5,12 +5,12 @@ import HomePadCore
 import Testing
 @testable import HomePadSmartHome
 
-/// The service on this HomePad (the office, the M4) with favorites, a layout,
-/// a doorbell and widget picks saved on another HomePad (the kitchen, the
+/// The service on this Airlie Home (the office, the M4) with favorites, a layout,
+/// a doorbell and widget picks saved on another Airlie Home (the kitchen, the
 /// 11-inch), whose HomeKit IDs for the same objects differ. The demo
-/// accessories stand in for this HomePad's own.
+/// accessories stand in for this Airlie Home's own.
 @MainActor
-@Suite("Saved IDs from another HomePad", .serialized)
+@Suite("Saved IDs from another Airlie Home", .serialized)
 struct SavedIDTranslationTests {
     private typealias Entry = HomeKitDirectory.Entry
     let services: AppServices
@@ -28,7 +28,7 @@ struct SavedIDTranslationTests {
         service.homeKitIDs.receive(directory(Self.kitchenID), from: "kitchen")
     }
 
-    /// The kitchen's ID for one of this HomePad's objects.
+    /// The kitchen's ID for one of this Airlie Home's objects.
     static func kitchenID(_ id: String) -> String {
         "hk:kitchen-\(id)"
     }
@@ -67,7 +67,7 @@ struct SavedIDTranslationTests {
         // Unstarring the kitchen's lamp here takes it off, under either ID.
         service.setFavorite("demo:light.desk", isFavorite: false)
         #expect(service.favorites.map(\.id) == ["demo:lock.front"])
-        // Starring it again adds this HomePad's ID, and the unknown one stays saved.
+        // Starring it again adds this Airlie Home's ID, and the unknown one stays saved.
         service.setFavorite("demo:light.desk", isFavorite: true)
         #expect(service.favorites.map(\.id) == ["demo:lock.front", "demo:light.desk"])
         #expect(services.settings[SmartHomeSettings.favoriteAccessoryIDs] == [unknown, "demo:lock.front", "demo:light.desk"])
@@ -134,7 +134,7 @@ struct SavedIDTranslationTests {
             Issue.record("Saved favorites are shared")
             return
         }
-        // Another HomePad applies them, and reads back exactly what it applied.
+        // Another Airlie Home applies them, and reads back exactly what it applied.
         let other = SettingsStore(defaults: UserDefaults(suiteName: "homepad.smarthome.other.\(UUID().uuidString)")!)
         SmartHomeSharing.applyFavorites(content, settings: other)
         #expect(other[SmartHomeSettings.favoriteAccessoryIDs] == ["hk:a", "hk:b"])

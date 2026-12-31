@@ -57,7 +57,7 @@ struct PhotoWidgetView: View {
     }
 
     private var placeholder: String {
-        if photos.isDenied { return "Photos access is off for HomePad." }
+        if photos.isDenied { return "Photos access is off for Airlie Home." }
         if !photos.canShowPhotos { return "Open Photos to show your photos here." }
         return "Photos saved on this iPad show here."
     }

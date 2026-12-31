@@ -4,7 +4,7 @@ import SwiftUI
 
 /// The Calendar app: day, week and month views over the calendars the current
 /// viewer may see and left checked in the Calendars list, with Apple's event
-/// editor for adding and editing on the iPad's calendars, and HomePad's own
+/// editor for adding and editing on the iPad's calendars, and Airlie Home's own
 /// for the recognized person's phone calendars (`PhoneEventEditorSheet`).
 ///
 /// It reopens in the view and on the day it was left, for each person. The
@@ -135,7 +135,7 @@ struct CalendarAppView: View {
     }
 
     /// Apple's editor for the iPad's calendars. When new events go to the
-    /// person's own phone, HomePad's editor, which lists the phone's calendars.
+    /// person's own phone, Airlie Home's editor, which lists the phone's calendars.
     private func addEvent() {
         guard let backend = calendar.eventKitBackend, calendar.preferredCalendarForNewEvents()?.phone == nil else {
             phoneEditor = .new(selectedDate)

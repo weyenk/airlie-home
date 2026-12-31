@@ -31,7 +31,7 @@ enum HomeFirstEdit: Equatable {
 /// move with it and go when it is removed, and every change is saved as it
 /// is made. The sheet closes on its own when the widget is no longer there
 /// to change: removed, its module gone, or a personal widget whose owner is
-/// no longer recognized. Same on All HomePads on the page changes the same
+/// no longer recognized. Same on All Airlie Homes on the page changes the same
 /// settings, so its choice moves with the widget too, into a stack and out.
 struct HomeEditWidgetSheet: View {
     let request: HomeWidgetEditRequest

@@ -1,7 +1,7 @@
 import Foundation
 import HomePadCore
 
-/// How a HomePad that brings its own people joins a household that already
+/// How an Airlie Home that brings its own people joins a household that already
 /// has a setup. The household's setup wins. Each of this iPad's people is
 /// matched by name to the household's, takes the household's ID for them and
 /// keeps this iPad's face data under it. People the household lacks join it.
@@ -19,7 +19,7 @@ struct SetupJoinPlan: Equatable, Sendable {
     var newcomers: [UUID]
 
     /// Matches `local`, this iPad's people in their order, to `household`, the
-    /// household's. The same ID is a match first, as for a HomePad that shared
+    /// household's. The same ID is a match first, as for an Airlie Home that shared
     /// this setup before. Then names match one to one, ignoring case, accents
     /// and spacing, in the order of each list.
     static func make(local: [HouseholdMember], household: [SharedMember]) -> SetupJoinPlan {
@@ -54,22 +54,22 @@ struct SetupJoinPlan: Equatable, Sendable {
     }
 }
 
-/// Which of two HomePads keeps its setup when they first share one. A HomePad
+/// Which of two Airlie Homes keeps its setup when they first share one. An Airlie Home
 /// that already shares the household's setup always wins. Between two that do
-/// not yet, as when two HomePads that were set up apart start sharing, the one
+/// not yet, as when two Airlie Homes that were set up apart start sharing, the one
 /// that hosts the household wins, then the one installed first, then the
 /// lower device ID, so both decide the same way.
 struct SetupStanding: Codable, Hashable, Comparable, Sendable {
     /// It shares this household's setup already.
     var sharesSetup: Bool
     /// It showed a pairing code for the household, the first of which made the
-    /// household's key. Other devices join the HomePad that shows the code.
+    /// household's key. Other devices join the Airlie Home that shows the code.
     var hostsHousehold: Bool
-    /// When HomePad was installed on it, in milliseconds since 1970.
+    /// When Airlie Home was installed on it, in milliseconds since 1970.
     var installedAt: Int64
     var deviceID: String
 
-    /// True when the left HomePad gives way to the right one.
+    /// True when the left Airlie Home gives way to the right one.
     static func < (lhs: SetupStanding, rhs: SetupStanding) -> Bool {
         if lhs.sharesSetup != rhs.sharesSetup { return !lhs.sharesSetup }
         if lhs.hostsHousehold != rhs.hostsHousehold { return !lhs.hostsHousehold }

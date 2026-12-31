@@ -6,7 +6,7 @@ import PhotosUI
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// "Send to HomePad" from the companion: a link or recipe, a photo, or a note.
+/// "Send to Airlie Home" from the companion: a link or recipe, a photo, or a note.
 struct SendToHomePadView: View {
     @Environment(ConnectRuntime.self) private var connect
     @State private var targetID: String?
@@ -21,12 +21,12 @@ struct SendToHomePadView: View {
         Form {
             Section {
                 Picker("Send To", selection: $targetID) {
-                    Text("All HomePads").tag(String?.none)
+                    Text("All Airlie Homes").tag(String?.none)
                     ForEach(connect.link.homePads) { Text($0.name).tag(Optional($0.id)) }
                 }
             } footer: {
                 if connect.link.household == nil {
-                    Text("Pair with a HomePad first, in the HomePads tab.")
+                    Text("Pair with an Airlie Home first, in the Airlie Homes tab.")
                 }
             }
 
@@ -60,7 +60,7 @@ struct SendToHomePadView: View {
             }
 
             Section("Note") {
-                TextField("Leave a note on the HomePad", text: $note, axis: .vertical)
+                TextField("Leave a note on the Airlie Home", text: $note, axis: .vertical)
                     .lineLimit(2...6)
                 Button("Send Note", systemImage: "text.bubble.fill", action: sendNote)
                     .disabled(note.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || isSending)
@@ -70,7 +70,7 @@ struct SendToHomePadView: View {
                 Section { Label(result, systemImage: result.hasPrefix("Sent") ? "checkmark.circle.fill" : "exclamationmark.triangle.fill") }
             }
         }
-        .navigationTitle("Send to HomePad")
+        .navigationTitle("Send to Airlie Home")
     }
 
     private var sender: String { connect.link.identity.name }
@@ -105,7 +105,7 @@ struct SendToHomePadView: View {
         result = nil
         Task {
             let delivered = await connect.sharing.send(item, image: image, to: item.targetID)
-            let name = item.targetID.flatMap { connect.link.peer($0)?.name } ?? "your HomePads"
+            let name = item.targetID.flatMap { connect.link.peer($0)?.name } ?? "your Airlie Homes"
             result = delivered ? "Sent to \(name)." : "Could not reach \(name). Make sure you are on the same Wi-Fi."
             if delivered { onSuccess() }
             isSending = false

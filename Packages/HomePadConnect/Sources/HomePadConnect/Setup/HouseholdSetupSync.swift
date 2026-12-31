@@ -2,33 +2,33 @@ import Foundation
 import HomePadCore
 import Observation
 
-/// How the household setup sync reaches the household's other HomePads. The
+/// How the household setup sync reaches the household's other Airlie Homes. The
 /// live one is the peer link (`PeerLinkSetupTransport`). Tests join two
-/// HomePads in memory.
+/// Airlie Homes in memory.
 @MainActor
 protocol SetupTransport: AnyObject {
-    /// The household this HomePad belongs to now, nil before it is paired.
+    /// The household this Airlie Home belongs to now, nil before it is paired.
     var householdID: String? { get }
     func send(_ message: SetupMessage, to peerID: String)
-    /// Sends to every HomePad of the household it can reach.
+    /// Sends to every Airlie Home of the household it can reach.
     func broadcast(_ message: SetupMessage)
 }
 
-/// Shares the household's setup between its HomePads: the people, each
+/// Shares the household's setup between its Airlie Homes: the people, each
 /// person's and the guest Home Screen and wallpaper, the saved faces and
 /// Smart Rotation. Modules describe their documents (`SharedDocumentDescriptor`),
 /// and this keeps a versioned copy of each (`SetupLedger`) and trades them over
 /// the peer link.
 ///
 /// - A change on this iPad gets a new version (`SetupVersion`) and goes to the
-///   other HomePads at once. One that is off catches up when its session opens:
+///   other Airlie Homes at once. One that is off catches up when its session opens:
 ///   both send a hello with the versions they hold, then each sends what the
 ///   other lacks or holds older.
 /// - The last writer wins per document, deletions included. A document that
 ///   arrives is applied and recorded as read back, so it is never sent back as
 ///   a change of this iPad's own, and an older one is answered with the newer.
 ///   Nothing goes back and forth.
-/// - A HomePad that does not share the household's setup yet, such as one that
+/// - An Airlie Home that does not share the household's setup yet, such as one that
 ///   was set up on its own, joins it: the household's setup wins, its people
 ///   are matched by name (`SetupJoinPlan`), and what the household lacks is added.
 @MainActor
@@ -37,13 +37,13 @@ final class HouseholdSetupSync {
     /// Long enough to fold a burst of edits, such as paging through faces, into one message.
     static let localChangeDelay = Duration.milliseconds(600)
 
-    /// The HomePads this one synced with, most recent first.
+    /// The Airlie Homes this one synced with, most recent first.
     private(set) var syncedPeers: [SetupPeer] = []
-    /// True once this HomePad shares the household's setup.
+    /// True once this Airlie Home shares the household's setup.
     private(set) var sharesSetup = false
 
     @ObservationIgnored weak var transport: SetupTransport?
-    /// Told how many HomePads this one synced with whenever that number
+    /// Told how many Airlie Homes this one synced with whenever that number
     /// changes. Connect passes it on as `AppServices.homePadsSharingSetup`.
     @ObservationIgnored var onPeerCountChange: (@MainActor (Int) -> Void)?
     @ObservationIgnored private(set) var ledger: SetupLedger
@@ -51,10 +51,10 @@ final class HouseholdSetupSync {
     @ObservationIgnored private let file: SetupLedgerFile
     @ObservationIgnored private let deviceID: String
     @ObservationIgnored private let installedAt: Int64
-    /// The household this HomePad hosts, if any (`ConnectSettings.hostedHousehold`).
+    /// The household this Airlie Home hosts, if any (`ConnectSettings.hostedHousehold`).
     @ObservationIgnored private let hostedHousehold: @MainActor () -> String?
     @ObservationIgnored private let clock: () -> Date
-    /// Where each HomePad stood in its last hello.
+    /// Where each Airlie Home stood in its last hello.
     @ObservationIgnored private var standings: [String: SetupStanding] = [:]
     @ObservationIgnored private var pendingScan: Task<Void, Never>?
     @ObservationIgnored private let log = Log.make("HouseholdSetup")
@@ -76,12 +76,12 @@ final class HouseholdSetupSync {
         watchLocalChanges()
     }
 
-    /// When the setup was last traded with another HomePad.
+    /// When the setup was last traded with another Airlie Home.
     var lastSync: Date? { syncedPeers.first?.lastSync }
 
-    // MARK: Where this HomePad stands
+    // MARK: Where this Airlie Home stands
 
-    /// True when this HomePad shares the setup of the household it belongs to now.
+    /// True when this Airlie Home shares the setup of the household it belongs to now.
     var isJoined: Bool {
         guard let householdID = transport?.householdID else { return false }
         return ledger.householdID == householdID
@@ -123,7 +123,7 @@ final class HouseholdSetupSync {
         return changed
     }
 
-    /// Scans and sends what changed to the household's other HomePads.
+    /// Scans and sends what changed to the household's other Airlie Homes.
     func shareLocalChanges() {
         send(changes: scan())
     }
@@ -154,9 +154,9 @@ final class HouseholdSetupSync {
         }
     }
 
-    // MARK: Other HomePads
+    // MARK: Other Airlie Homes
 
-    /// A session with another HomePad of the household opened: say what this one holds.
+    /// A session with another Airlie Home of the household opened: say what this one holds.
     func connected(to peerID: String) {
         guard let householdID = transport?.householdID else { return }
         scan()
@@ -165,7 +165,7 @@ final class HouseholdSetupSync {
 
     func receive(_ message: SetupMessage, from peerID: String, name: String) {
         guard let householdID = transport?.householdID else { return }
-        // What this HomePad compares and sends is always its current setup.
+        // What this Airlie Home compares and sends is always its current setup.
         scan()
         switch message {
         case .hello(let hello):
@@ -186,10 +186,10 @@ final class HouseholdSetupSync {
         guard hello.householdID == householdID, hello.version == SetupHello.currentVersion else { return }
         standings[peerID] = hello.standing
         if !isJoined {
-            // The other HomePad's setup wins: wait for its complete set.
+            // The other Airlie Home's setup wins: wait for its complete set.
             if standing < hello.standing { return }
-            // This HomePad's setup wins, so the household's shared setup starts from it.
-            log.info("Starting the household's shared setup from this HomePad")
+            // This Airlie Home's setup wins, so the household's shared setup starts from it.
+            log.info("Starting the household's shared setup from this Airlie Home")
             if ledger.householdID != householdID { ledger.peers = [:] }
             ledger.householdID = householdID
             save()
@@ -200,7 +200,7 @@ final class HouseholdSetupSync {
             transport?.send(.documents(SetupDocuments(documents: everything, isComplete: true, standing: standing)), to: peerID)
             return
         }
-        // What it holds newer goes to this HomePad the same way, in answer to this one's hello.
+        // What it holds newer goes to this Airlie Home the same way, in answer to this one's hello.
         let newer = SetupMerge.newer(in: ledger.documents, than: hello.versions)
         if !newer.isEmpty { transport?.send(.documents(SetupDocuments(documents: newer)), to: peerID) }
     }
@@ -242,7 +242,7 @@ final class HouseholdSetupSync {
         ledger.householdID = householdID
         save()
         log.info("Joined the household's setup: \(plan.matches.count) people matched, \(plan.newcomers.count) added")
-        // What the household lacks is this HomePad's to share now: its other
+        // What the household lacks is this Airlie Home's to share now: its other
         // people, and their Home Screens and faces where the household had none.
         send(changes: scan())
         publishStatus()
@@ -262,8 +262,8 @@ final class HouseholdSetupSync {
     /// it came with, so the next scan finds nothing changed.
     private func apply(_ document: SetupDocument) {
         if isThisHomePadsOwn(document.key) {
-            // Only this HomePad writes it. Recorded as it came, so the next scan
-            // finds this HomePad's own copy different and sends it as newer.
+            // Only this Airlie Home writes it. Recorded as it came, so the next scan
+            // finds this Airlie Home's own copy different and sends it as newer.
             ledger.documents[document.key] = document
             return
         }
@@ -274,13 +274,13 @@ final class HouseholdSetupSync {
         case .none where document.isDeleted, .onlyThisHomePad:
             ledger.documents[document.key] = document
         case .none:
-            // This HomePad could not show it, as from a newer HomePad with a format it cannot read.
-            // It stays unrecorded, so the other HomePad sends it again after the next hello.
+            // This Airlie Home could not show it, as from a newer Airlie Home with a format it cannot read.
+            // It stays unrecorded, so the other Airlie Home sends it again after the next hello.
             log.error("Could not apply \(document.key.description, privacy: .public)")
         }
     }
 
-    /// True for a document only this HomePad writes (`HomePadDocumentKind`).
+    /// True for a document only this Airlie Home writes (`HomePadDocumentKind`).
     private func isThisHomePadsOwn(_ key: SetupKey) -> Bool {
         HomePadDocumentKind.split(key.kind)?.homePad == deviceID
     }

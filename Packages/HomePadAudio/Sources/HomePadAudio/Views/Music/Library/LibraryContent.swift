@@ -33,7 +33,7 @@ enum LibraryContent {
         if let library = media.memberMusic.shown { return MemberMusicTiles.state(kind, library, media) }
         if media.demo != nil { return .items(demo(kind, media)) }
         guard media.appleMusic.isAuthorized else {
-            return .empty("Allow HomePad to use Media and Apple Music to see your library. Listen Now has a Connect button.")
+            return .empty("Allow Airlie Home to use Media and Apple Music to see your library. Listen Now has a Connect button.")
         }
         let library = media.appleMusicLibrary
         if library.failed.contains(kind) {

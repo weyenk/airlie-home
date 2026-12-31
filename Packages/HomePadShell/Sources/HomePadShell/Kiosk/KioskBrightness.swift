@@ -3,16 +3,16 @@ import HomePadCore
 
 /// The kiosk's screen brightness, set by the Auto-Brightness choice.
 ///
-/// - HomePad: in use and on the face, the level for the room's light from
-///   `AutoBrightnessCurve`, which the brightness slider raises or lowers. HomePad holds
+/// - Airlie Home: in use and on the face, the level for the room's light from
+///   `AutoBrightnessCurve`, which the brightness slider raises or lowers. Airlie Home holds
 ///   that level: a change from outside, such as iPadOS auto-brightness left on,
 ///   is ramped back.
-/// - Off: HomePad's own level for each display condition.
+/// - Off: Airlie Home's own level for each display condition.
 /// - iPad: iPadOS auto-brightness drives the screen in use and on the face, and
-///   HomePad only dims below the system's level for nobody nearby, night and
+///   Airlie Home only dims below the system's level for nobody nearby, night and
 ///   sleep, and hands that level back afterwards.
 ///
-/// HomePad's levels ramp to each condition and follow the room calmly
+/// Airlie Home's levels ramp to each condition and follow the room calmly
 /// (`BrightnessStabilizer`). A level picked by hand in Control Center holds
 /// until the display condition changes.
 @MainActor
@@ -20,26 +20,26 @@ final class KioskBrightness {
     private let ramp: BrightnessRamp
     private let dependencies: KioskDependencies
     private var stabilizer = BrightnessStabilizer()
-    /// The system's brightness when HomePad started dimming, handed back on wake.
+    /// The system's brightness when Airlie Home started dimming, handed back on wake.
     private var systemLevelBeforeDimming: Double?
     private var manual: (value: Double, condition: DisplayCondition)?
     /// The choice at the last update, so a new one applies at once.
     private var choice: AutoBrightnessChoice?
-    /// When HomePad took over the screen, for `startupWait`.
+    /// When Airlie Home took over the screen, for `startupWait`.
     private var startedAt: Date?
     /// The room's last light reading, kept through camera gaps (`roomLightMemory`).
     private var lastRoomLux: (lux: Double, at: Date)?
     /// Holding the screen as it is until the first room reading.
     private var isWaitingForRoomLight = false
 
-    /// How long HomePad's auto-brightness waits for the camera's first room
+    /// How long Airlie Home's auto-brightness waits for the camera's first room
     /// reading after taking over, keeping the screen as it is. The reading
     /// comes about 6 s after launch (the camera starts, then settles 2 s).
     /// With the fixed In Use level meanwhile, the screen started at 80% and
     /// slowly ramped down to the room's level once the reading came.
     static let startupWait: TimeInterval = 20
     /// How long the last room reading counts while presence has none: the
-    /// camera stops while HomePad is inactive or another feature holds it
+    /// camera stops while Airlie Home is inactive or another feature holds it
     /// (Mirror, the camera apps), and presence forgets its reading then.
     static let roomLightMemory: TimeInterval = 30 * 60
 
@@ -51,13 +51,13 @@ final class KioskBrightness {
     /// Brightness right now, for sliders.
     var current: Double { ramp.current }
 
-    /// Remembers the brightness the user had before HomePad took over.
+    /// Remembers the brightness the user had before Airlie Home took over.
     func takeOver() {
         ramp.saveUserBrightness()
         startedAt = dependencies.clock()
     }
 
-    /// Puts the user's brightness back (HomePad went to the background).
+    /// Puts the user's brightness back (Airlie Home went to the background).
     func handBack() {
         ramp.restoreUserBrightness()
     }
@@ -68,7 +68,7 @@ final class KioskBrightness {
         ramp.ramp(to: value, duration: 0)
     }
 
-    /// Once the slider is let go with HomePad's auto-brightness on, the whole
+    /// Once the slider is let go with Airlie Home's auto-brightness on, the whole
     /// curve moves to the level picked, as on Windows: it is raised or lowered
     /// at every light level, not only this one. Only in use and on the face,
     /// where the curve applies unscaled.
@@ -107,7 +107,7 @@ final class KioskBrightness {
         if choice == .homePad, lux == nil, state.condition != .night, state.condition != .sleeping,
            let startedAt, now.timeIntervalSince(startedAt) < Self.startupWait {
             // Keep the screen as it is until the camera reads the room. After a
-            // relaunch that is HomePad's own level, which iPadOS keeps.
+            // relaunch that is Airlie Home's own level, which iPadOS keeps.
             isWaitingForRoomLight = true
             return
         }
@@ -154,7 +154,7 @@ final class KioskBrightness {
     private static var trace: DebugTrace { KioskController.trace }
 
     /// iPadOS auto-brightness drives the screen while it is in use or showing the
-    /// face. HomePad only lowers it for nobody nearby, night and sleep, relative to
+    /// face. Airlie Home only lowers it for nobody nearby, night and sleep, relative to
     /// the level the system had chosen, and gives that level back afterwards.
     private func followSystemBrightness(_ state: KioskState, levels: BrightnessLevels, cap: Double) {
         switch state.condition {

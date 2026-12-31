@@ -23,8 +23,8 @@ struct DocumentScannerView: View {
 
         var explanation: String {
             switch self {
-            case .recipe: "Scan a recipe card or a cookbook page. HomePad reads it and sends it to Kitchen."
-            case .events: "Scan a flyer, an invitation or a school letter. HomePad finds the dates on this iPad, and you choose what goes in your calendar."
+            case .recipe: "Scan a recipe card or a cookbook page. Airlie Home reads it and sends it to Kitchen."
+            case .events: "Scan a flyer, an invitation or a school letter. Airlie Home finds the dates on this iPad, and you choose what goes in your calendar."
             case .text: "Scan a letter, a manual or a label, then copy or share the text."
             }
         }

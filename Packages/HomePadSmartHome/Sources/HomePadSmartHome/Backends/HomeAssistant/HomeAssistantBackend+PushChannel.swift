@@ -4,7 +4,7 @@ import HomePadCore
 
 /// Home Assistant's local push: `mobile_app/push_notification_channel` on the
 /// WebSocket the backend already has, so `notify.mobile_app_<device>` reaches
-/// this HomePad without a push service. HAKit opens it again after every
+/// this Airlie Home without a push service. HAKit opens it again after every
 /// reconnect, as it does the other subscriptions.
 ///
 /// Confirmations are off. With them, Home Assistant closes the channel when an
@@ -23,7 +23,7 @@ extension HomeAssistantBackend {
         if let connection { openPushChannel(on: connection) }
     }
 
-    /// Opens the channel when this HomePad is a device. Called once per connection.
+    /// Opens the channel when this Airlie Home is a device. Called once per connection.
     func openPushChannel(on connection: HAConnection) {
         guard let webhookID = pushChannelWebhookID else { return }
         pushChannel = connection.subscribe(

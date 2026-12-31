@@ -1,6 +1,6 @@
 import Foundation
 
-/// The subset of Open-Meteo's `/v1/forecast` response HomePad requests,
+/// The subset of Open-Meteo's `/v1/forecast` response Airlie Home requests,
 /// fetched with `timeformat=unixtime` so every time is an absolute instant.
 /// Arrays may hold nulls at the end of the forecast range.
 struct OpenMeteoResponse: Decodable {
@@ -58,7 +58,7 @@ struct OpenMeteoResponse: Decodable {
 }
 
 extension OpenMeteoResponse {
-    /// Converts to HomePad's forecast model. Hours and days with a missing
+    /// Converts to Airlie Home's forecast model. Hours and days with a missing
     /// temperature are dropped rather than shown as zero.
     func forecast(placeName: String, fetchedAt: Date = Date()) -> WeatherForecast {
         let place = WeatherPlace(name: placeName, latitude: latitude, longitude: longitude, timeZoneID: timezone)

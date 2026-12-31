@@ -2,16 +2,16 @@ import Foundation
 import HomePadCore
 import Observation
 
-/// On a HomePad: each member's own Apple Music, linked from their iPhone.
+/// On an Airlie Home: each member's own Apple Music, linked from their iPhone.
 /// Installed as `services.memberMusic`, which the Music app reads.
 ///
 /// A token is taken only from a phone linked to that member here (Use
-/// Personal Device), only after this HomePad proved itself to the phone with
+/// Personal Device), only after this Airlie Home proved itself to the phone with
 /// its own key, and only on the session that proof went out on. Tokens live in
 /// this iPad's Keychain, one item per member, never synced and never restored
 /// to another device. They are deleted when the person turns sharing off on
 /// their phone, when that phone stops being linked to them, and when they
-/// leave the household. They move with the person when this HomePad joins a
+/// leave the household. They move with the person when this Airlie Home joins a
 /// household's setup and the person takes the household's ID.
 @MainActor
 @Observable
@@ -98,7 +98,7 @@ public final class AppleMusicLinks: MemberMusicService {
 
     // MARK: Messages
 
-    /// A linked phone asks this HomePad to prove itself. It signs only for the
+    /// A linked phone asks this Airlie Home to prove itself. It signs only for the
     /// member that phone is linked to here.
     func receive(_ request: MusicShareRequest, from peer: PeerDevice) {
         guard peer.kind.isCompanion, let sessionID = peer.sessionID else { return }
@@ -147,7 +147,7 @@ public final class AppleMusicLinks: MemberMusicService {
         send(.musicState, state(for: peer.id), to: peer)
     }
 
-    /// What this HomePad holds for one device.
+    /// What this Airlie Home holds for one device.
     func state(for deviceID: String, requestID: UUID? = nil, message: String? = nil) -> MusicLinkState {
         let member = approver.store.device(deviceID)?.memberID
         let record = member.flatMap { links[$0] }
@@ -171,7 +171,7 @@ public final class AppleMusicLinks: MemberMusicService {
         }
     }
 
-    /// A person took the household's ID for them as this HomePad joined its
+    /// A person took the household's ID for them as this Airlie Home joined its
     /// setup: their token and link move to it, so Apple Music stays theirs here.
     /// Their phone hears the old ID with its approval state and keeps sharing.
     func moveMember(from old: UUID, to new: UUID) {
@@ -222,7 +222,7 @@ public final class AppleMusicLinks: MemberMusicService {
         case .notLinked: return "This \(peer.kind.displayName) isn't linked to that person on \(name). Link it under Unlock With This \(peer.kind.displayName) first."
         case .notMember: return "That person is no longer in the household on \(name)."
         case .expired: return "\(name) didn't get your Apple Music in time. Try again."
-        case .notVerified: return "\(name) couldn't prove it is the HomePad you linked to."
+        case .notVerified: return "\(name) couldn't prove it is the Airlie Home you linked to."
         case .badToken: return "\(name) couldn't keep your Apple Music token. Try again."
         }
     }

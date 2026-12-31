@@ -2,8 +2,8 @@ import Foundation
 import HomePadCore
 import Observation
 
-/// Listens on device for the wake phrase ("Hey HomePad") and captures the
-/// request that follows. It only runs on a HomePad (`AppRole`), when the person turned it on, the
+/// Listens on device for the wake phrase ("Hey Airlie Home") and captures the
+/// request that follows. It only runs on an Airlie Home (`AppRole`), when the person turned it on, the
 /// microphone is allowed without a prompt, someone may be around, and no
 /// AirPlay music holds the long-form audio session.
 @MainActor
@@ -32,7 +32,7 @@ final class WakeWordMonitor {
     @ObservationIgnored private var command = ""
     /// The wake phrase setting, read on each check rather than on every
     /// partial transcript, which arrive several times a second.
-    @ObservationIgnored private var phrase = "Hey HomePad"
+    @ObservationIgnored private var phrase = "Hey Airlie Home"
     @ObservationIgnored private var loop: Task<Void, Never>?
 
     init(services: AppServices) {
@@ -53,8 +53,8 @@ final class WakeWordMonitor {
     /// Why the wake phrase is paused, or nil when it may listen.
     func pauseReason() -> String? {
         guard let services else { return "Unavailable" }
-        // The wake phrase is the HomePad's. A companion phone or Mac never listens for it.
-        if AppRole.current != .homePad { return "Only on a HomePad" }
+        // The wake phrase is the Airlie Home's. A companion phone or Mac never listens for it.
+        if AppRole.current != .homePad { return "Only on an Airlie Home" }
         let settings = services.settings
         if !settings[CoreSettings.wakeWordEnabled] { return "Off" }
         if !settings[CoreSettings.microphoneEnabled] { return "Microphone is off" }

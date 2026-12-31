@@ -91,7 +91,7 @@ enum MusicShelves {
 
     // MARK: Apple Music
 
-    /// Recently Played starts with what the person using HomePad played here,
+    /// Recently Played starts with what the person using Airlie Home played here,
     /// then the Apple Music account's history, which every person on this iPad shares.
     static func appleMusic(_ media: AudioMediaService) -> [MusicShelfModel] {
         let catalog = media.catalog

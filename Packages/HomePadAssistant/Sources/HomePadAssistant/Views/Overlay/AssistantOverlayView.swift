@@ -83,7 +83,7 @@ private struct AssistantOverlayContent: View {
             EmptyStateView(
                 "Add an AI Provider",
                 message: runtime.session.errorMessage
-                    ?? "HomePad can use Apple Intelligence on this iPad, or a provider you choose, such as ChatGPT, Claude or Gemini.",
+                    ?? "Airlie Home can use Apple Intelligence on this iPad, or a provider you choose, such as ChatGPT, Claude or Gemini.",
                 systemImage: "sparkles", actionTitle: "Set Up", action: runtime.openSetup
             )
         } else if runtime.phase == .listening {

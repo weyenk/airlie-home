@@ -1,7 +1,7 @@
 import HomePadUI
 import SwiftUI
 
-/// Internet radio: favorites, HomePad's picks, recently played, Radio Browser
+/// Internet radio: favorites, Airlie Home's picks, recently played, Radio Browser
 /// search and adding a stream by URL. Works without any account.
 struct RadioSection: View {
     @Environment(AudioMediaService.self) private var media
@@ -28,7 +28,7 @@ struct RadioSection: View {
             if !library.favorites.isEmpty {
                 stationRow("Favorites", library.favorites)
             }
-            stationRow("HomePad Picks", library.curated)
+            stationRow("Airlie Home Picks", library.curated)
             if !library.recents.isEmpty {
                 stationRow("Recently Played", library.recents)
             }

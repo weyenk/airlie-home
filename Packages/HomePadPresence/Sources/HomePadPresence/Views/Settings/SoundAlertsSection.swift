@@ -29,7 +29,7 @@ struct SoundAlertsSection: View {
         } header: {
             Text("Sound Alerts")
         } footer: {
-            Text("Listens on this iPad with Apple's sound classifier and never records. Carbon monoxide alarms have no separate sound model and are recognized as smoke alarms when they are recognized at all. Do not rely on HomePad in an emergency.")
+            Text("Listens on this iPad with Apple's sound classifier and never records. Carbon monoxide alarms have no separate sound model and are recognized as smoke alarms when they are recognized at all. Do not rely on Airlie Home in an emergency.")
         }
     }
 

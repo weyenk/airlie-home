@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Hold the big button to talk to every HomePad, or pick a room first.
+/// Hold the big button to talk to every Airlie Home, or pick a room first.
 struct WatchIntercomView: View {
     @Environment(WatchLink.self) private var link
     @State private var recorder = WatchRecorder()

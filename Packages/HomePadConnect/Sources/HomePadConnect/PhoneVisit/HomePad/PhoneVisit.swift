@@ -1,7 +1,7 @@
 import Foundation
 import HomePadCore
 
-/// On a HomePad: one visit of a recognized member whose phone shares some of
+/// On an Airlie Home: one visit of a recognized member whose phone shares some of
 /// their data with it. One wake, one challenge and one session serve every
 /// kind the phone shares. What each kind keeps lives in its own part
 /// (`PhoneVisitPart`), and everything here lives only as long as the visit.
@@ -11,7 +11,7 @@ final class PhoneVisit {
     let deviceID: String
     let deviceName: String
     let wakeTag: Data
-    /// What the phone said it shares with this HomePad, in its offers.
+    /// What the phone said it shares with this Airlie Home, in its offers.
     let kinds: Set<PhoneDataKind>
     /// What the phone opened to the granted session.
     var grantedKinds: Set<PhoneDataKind> = []
@@ -49,7 +49,7 @@ final class PhoneVisit {
     }
 }
 
-/// On a HomePad: one kind of a person's data a phone visit carries. Each
+/// On an Airlie Home: one kind of a person's data a phone visit carries. Each
 /// keeps its own state for the visit and its own encrypted cache.
 @MainActor
 protocol PhoneVisitPart: AnyObject {

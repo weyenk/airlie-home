@@ -4,7 +4,7 @@
 #   scripts/install-device.sh "Kyle's iPad Pro"
 set -euo pipefail
 root=${0:A:h:h}
-app="$root/.build/DerivedData/Build/Products/${DEVICE_CONFIG:-Release}-iphoneos/HomePad.app"
+app="$root/.build/DerivedData/Build/Products/${DEVICE_CONFIG:-Release}-iphoneos/Airlie Home.app"
 if [ -z "${1:-}" ]; then
   xcrun devicectl list devices
   echo "Pass a device name or identifier from the list above."

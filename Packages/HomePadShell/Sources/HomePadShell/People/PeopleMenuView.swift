@@ -64,7 +64,7 @@ struct PeopleMenuView: View {
     private var recognitionStartingNote: some View {
         HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.s) {
             ProgressView()
-            Text("Face recognition is starting. Until then HomePad shows guest content.")
+            Text("Face recognition is starting. Until then Airlie Home shows guest content.")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -107,7 +107,7 @@ struct PeopleMenuView: View {
     }
 
     private func addPerson() async {
-        let outcome = await AdminAuthorizer.authorize(household: household, reason: "Add a person to this HomePad")
+        let outcome = await AdminAuthorizer.authorize(household: household, reason: "Add a person to this Airlie Home")
         if outcome.isAllowed {
             authMessage = nil
             editor = .add

@@ -119,7 +119,7 @@ extension AudioMediaService {
     /// Plays a Recently Played entry of the member's own playlist again, while they are recognized.
     func playMemberRecent(_ recent: RecentMusicItem) async {
         guard let library = memberMusic.shown else {
-            lastError = "That playlist plays while HomePad recognizes the person it belongs to."
+            lastError = "That playlist plays while Airlie Home recognizes the person it belongs to."
             return
         }
         let item = library.snapshot.playlists.first { $0.id == recent.itemID } ?? MemberMusicItem(recent)
@@ -199,7 +199,7 @@ enum MemberMusicError: LocalizedError, Equatable {
         switch self {
         case .cannotPlay(let title, let reason): "\(title) can't play on this iPad: \(reason.lowercased())."
         case .notInThisCatalog(let title): "\(title) isn't available to the Apple Music account on this iPad."
-        case .unreadable(let title): "HomePad couldn't read the songs in \(title) right now."
+        case .unreadable(let title): "Airlie Home couldn't read the songs in \(title) right now."
         }
     }
 }

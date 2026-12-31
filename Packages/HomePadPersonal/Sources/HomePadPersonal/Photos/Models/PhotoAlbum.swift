@@ -1,7 +1,7 @@
 import Foundation
 import HomePadCore
 
-/// An album HomePad can show: a PhotoKit collection, the photos someone picked
+/// An album Airlie Home can show: a PhotoKit collection, the photos someone picked
 /// by hand, or a demo album in the simulator.
 public struct PhotoAlbum: Identifiable, Hashable, Sendable {
     public enum Kind: String, Codable, Sendable {

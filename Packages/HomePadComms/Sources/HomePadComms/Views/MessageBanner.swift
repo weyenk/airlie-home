@@ -3,7 +3,7 @@ import HomePadCore
 import HomePadUI
 import SwiftUI
 
-/// A banner for a new message, drawn by HomePad itself and only while the
+/// A banner for a new message, drawn by Airlie Home itself and only while the
 /// message's owner is recognized. Nothing goes to the lock screen.
 struct MessageBanner: View {
     @Environment(CommsRuntime.self) private var runtime

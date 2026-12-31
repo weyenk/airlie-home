@@ -4,22 +4,22 @@ import HomePadCore
 /// Each member's own music accounts: their Spotify account, and the Music
 /// Assistant user their requests go to.
 ///
-/// - Spotify uses the account of the member HomePad recognizes (`unlockedMember`),
+/// - Spotify uses the account of the member Airlie Home recognizes (`unlockedMember`),
 ///   else the household's. Picking someone by hand in People is not enough, as
 ///   for their messages and photos (`SpotifyAccountChoice`).
 /// - A member removed from the household loses their Spotify sign-in on this
 ///   iPad at once, token and record.
-/// - On the HomePad, a member's own iPhone hands over a Spotify sign-in made
+/// - On the Airlie Home, a member's own iPhone hands over a Spotify sign-in made
 ///   there (`SpotifyMemberAccounts`, called by the Connect module).
 extension AudioMediaService: SpotifyMemberAccounts {
-    /// Gives the Spotify service who HomePad recognizes. Called once from `init`.
+    /// Gives the Spotify service who Airlie Home recognizes. Called once from `init`.
     func wireMemberAccounts() {
         spotify.recognizedMember = { [weak self] in self?.services.household.unlockedMember?.id }
         spotify.memberName = { [weak self] id in self?.services.household.members.first { $0.id == id }?.name }
         spotify.onAccountChange = { [weak self] in self?.spotifyAccountDidChange() }
     }
 
-    /// Follows who HomePad recognizes and who is in the household. Called once
+    /// Follows who Airlie Home recognizes and who is in the household. Called once
     /// from `start()`, then on every change.
     func trackMemberAccounts() {
         let (members, user) = withObservationTracking {
@@ -43,7 +43,7 @@ extension AudioMediaService: SpotifyMemberAccounts {
         Task { await refreshSpotify() }
     }
 
-    /// New music belongs to whoever starts it. When HomePad recognizes someone
+    /// New music belongs to whoever starts it. When Airlie Home recognizes someone
     /// whose account is not the one in use, theirs takes over first, and what
     /// the last account played on this iPad pauses, so two never play here.
     func useSpotifyAccountForNewMusic() async {
@@ -89,7 +89,7 @@ extension AudioMediaService: SpotifyMemberAccounts {
 
     public func linkSpotify(code: String, verifier: String, for member: UUID, from deviceName: String) async throws -> SpotifyMemberAccount {
         guard services.household.members.contains(where: { $0.id == member }) else {
-            throw SpotifyError.signInFailed("That person isn't in this HomePad's household.")
+            throw SpotifyError.signInFailed("That person isn't in this Airlie Home's household.")
         }
         guard spotify.isEnabled else { throw SpotifyError.notSetUp }
         try await spotify.adopt(code: code, verifier: verifier, for: .member(member), signedInOn: deviceName)

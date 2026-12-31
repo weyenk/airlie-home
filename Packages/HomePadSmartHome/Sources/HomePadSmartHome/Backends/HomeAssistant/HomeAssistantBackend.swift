@@ -5,7 +5,7 @@ import Observation
 
 /// Home Assistant through HAKit. HAKit owns the WebSocket (auth, subscriptions,
 /// pings and reconnecting with backoff) and REST calls. This class keeps the
-/// entity states and registries, maps them to HomePad models, and runs commands.
+/// entity states and registries, maps them to Airlie Home models, and runs commands.
 @MainActor
 @Observable
 final class HomeAssistantBackend: SmartHomeBackendDriver {
@@ -46,13 +46,13 @@ final class HomeAssistantBackend: SmartHomeBackendDriver {
     /// Registry events come in bursts (an integration reloading renames or moves
     /// many entities at once), so one reload waits this long after the last of them.
     @ObservationIgnored var registryReloadDelay: Duration = .seconds(1)
-    /// This HomePad's `mobile_app` webhook while it is a device in Home Assistant.
+    /// This Airlie Home's `mobile_app` webhook while it is a device in Home Assistant.
     /// Setting it opens the push channel on the connection (`HomeAssistantBackend+PushChannel`).
     @ObservationIgnored var pushChannelWebhookID: String? {
         didSet { if pushChannelWebhookID != oldValue { reopenPushChannel() } }
     }
     @ObservationIgnored var pushChannel: HACancellable?
-    /// A notification Home Assistant sent this HomePad: `{"message", "title", "data"}`.
+    /// A notification Home Assistant sent this Airlie Home: `{"message", "title", "data"}`.
     @ObservationIgnored var onPushNotification: ((JSONValue) -> Void)?
     /// Home Assistant refused the push channel: whether it no longer knows the
     /// webhook, and its reason.

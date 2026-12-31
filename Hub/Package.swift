@@ -1,7 +1,7 @@
 // swift-tools-version: 6.2
 import PackageDescription
 
-// homepad-hub: the Mac side of HomePad's Messages.
+// homepad-hub: the Mac side of Airlie Home's Messages.
 // One process per Apple ID, run as that macOS user. See docs/COMMS.md.
 let package = Package(
     name: "HomePadHub",

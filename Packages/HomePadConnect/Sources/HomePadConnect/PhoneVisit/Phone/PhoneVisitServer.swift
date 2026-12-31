@@ -2,13 +2,13 @@ import Foundation
 import HomePadCore
 import Observation
 
-/// On an iPhone: opens visits from the HomePads its owner shares with, for
+/// On an iPhone: opens visits from the Airlie Homes its owner shares with, for
 /// the kinds they share with each (photos, calendars, reminders), and to
 /// nothing else.
 ///
-/// A HomePad gets a kind only on a session it opened with `PhoneGrantBook`:
+/// An Airlie Home gets a kind only on a session it opened with `PhoneGrantBook`:
 /// the phone is linked to the member it asks for, the person shares that
-/// kind with that HomePad, HomePad on this phone may read it, and the HomePad
+/// kind with that Airlie Home, Airlie Home on this phone may read it, and the Airlie Home
 /// signed a fresh challenge with the key the phone kept when it linked. Each
 /// part checks the grant again for every request, and every answer goes back
 /// on the session the request came in on. One Bluetooth listener wakes the
@@ -23,7 +23,7 @@ public final class PhoneVisitServer {
     @ObservationIgnored private(set) var parts: [any PhoneVisitServing] = []
     /// Answers on the session a request came in on. Tests keep it in memory.
     @ObservationIgnored var reply: @MainActor (PeerMessage, PeerDevice) throws -> Void
-    /// Sends an offer to a HomePad on whatever session is open.
+    /// Sends an offer to an Airlie Home on whatever session is open.
     @ObservationIgnored var transmit: @MainActor (PeerMessage, String) async throws -> Void
     @ObservationIgnored var now: () -> Date = Date.init
     /// Keeps the app running a little while it answers in the background.
@@ -86,19 +86,19 @@ public final class PhoneVisitServer {
 
     // MARK: Sharing
 
-    /// The member this phone is linked to on that HomePad.
+    /// The member this phone is linked to on that Airlie Home.
     func linkedMember(on homePadID: String) -> UUID? {
         approvals.linkedMember(on: homePadID)
     }
 
-    /// The tag this phone writes over Bluetooth for that HomePad: the one a
-    /// kind already shares with, or a new random one. One tag per HomePad, so
-    /// the HomePad wakes this phone the same way for every kind.
+    /// The tag this phone writes over Bluetooth for that Airlie Home: the one a
+    /// kind already shares with, or a new random one. One tag per Airlie Home, so
+    /// the Airlie Home wakes this phone the same way for every kind.
     func wakeTag(for homePadID: String) -> Data {
         parts.lazy.compactMap { $0.wakeTag(for: homePadID) }.first ?? Data(ApprovalRequest.randomNonce().prefix(ProximityWake.tagLength))
     }
 
-    /// A part's sharing changed for one HomePad: tell it, stop what it may no
+    /// A part's sharing changed for one Airlie Home: tell it, stop what it may no
     /// longer read, and keep Bluetooth only while something is shared.
     func sharingChanged(_ part: any PhoneVisitServing, with homePadID: String) async {
         let shared = part.sharedKinds(with: homePadID)
@@ -107,7 +107,7 @@ public final class PhoneVisitServer {
         updateWakeListener()
     }
 
-    /// Why the HomePad cannot wake this phone over Bluetooth, nil while
+    /// Why the Airlie Home cannot wake this phone over Bluetooth, nil while
     /// nothing is shared or all is well.
     public var wakeProblem: String? {
         _ = listenerRevision
@@ -116,7 +116,7 @@ public final class PhoneVisitServer {
 
     // MARK: Link state
 
-    /// Keeps the HomePad's key the first time the phone sees it linked, and
+    /// Keeps the Airlie Home's key the first time the phone sees it linked, and
     /// forgets it, and stops sharing everything, once the phone is no longer linked there.
     func noteLinkState(_ state: ApprovalLinkState, from homePadID: String) {
         var keys = services.settings[Self.homePadKeysKey]
@@ -130,7 +130,7 @@ public final class PhoneVisitServer {
             updateWakeListener()
             return
         }
-        // Kept from the first time only. A HomePad that later shows another
+        // Kept from the first time only. An Airlie Home that later shows another
         // key gets nothing until the person links again.
         if keys[homePadID] == nil, let key = state.homePadKey {
             keys[homePadID] = key
@@ -195,11 +195,11 @@ public final class PhoneVisitServer {
         endWindowIfIdle()
     }
 
-    /// The Bluetooth listener woke the app: find the HomePads again and wait
+    /// The Bluetooth listener woke the app: find the Airlie Homes again and wait
     /// for them to ask, inside the short time iOS gives a woken app.
     func wakeReceived() {
         guard !allWakeTags.isEmpty else { return }
-        log.info("Woken by a HomePad nearby")
+        log.info("Woken by an Airlie Home nearby")
         window.begin()
         if window.isInBackground { link.restart() }
     }
@@ -215,7 +215,7 @@ public final class PhoneVisitServer {
         )
     }
 
-    /// Answers a HomePad on the session its request came in on.
+    /// Answers an Airlie Home on the session its request came in on.
     func send<Content: Encodable>(_ type: PeerMessageType, _ content: Content, attachment: Data? = nil, to peer: PeerDevice) {
         do {
             try reply(try link.message(type, content, attachment: attachment), peer)
@@ -224,7 +224,7 @@ public final class PhoneVisitServer {
         }
     }
 
-    /// Sends an offer on whatever session is open with that HomePad.
+    /// Sends an offer on whatever session is open with that Airlie Home.
     func sendOffer<Content: Encodable>(_ type: PeerMessageType, _ offer: Content, to homePadID: String) async {
         guard let message = try? link.message(type, offer) else { return }
         try? await transmit(message, homePadID)
@@ -239,7 +239,7 @@ public final class PhoneVisitServer {
     }
 
     /// Bluetooth runs only while the person shares something with some
-    /// HomePad, so nobody is asked for Bluetooth who never turned this on.
+    /// Airlie Home, so nobody is asked for Bluetooth who never turned this on.
     func updateWakeListener() {
         let tags = allWakeTags
         if tags.isEmpty {
@@ -258,21 +258,21 @@ public final class PhoneVisitServer {
     }
 }
 
-/// On a phone: one kind of its owner's data it can share with HomePads, with
-/// the person's choices for each HomePad.
+/// On a phone: one kind of its owner's data it can share with Airlie Homes, with
+/// the person's choices for each Airlie Home.
 @MainActor
 protocol PhoneVisitServing: AnyObject {
     /// The kinds this part serves.
     var kinds: Set<PhoneDataKind> { get }
-    /// The kinds the person shares with that HomePad right now.
+    /// The kinds the person shares with that Airlie Home right now.
     func sharedKinds(with homePadID: String) -> Set<PhoneDataKind>
-    /// The kinds HomePad on this phone may read right now.
+    /// The kinds Airlie Home on this phone may read right now.
     var readableKinds: Set<PhoneDataKind> { get }
-    /// The wake tag kept with this part's choice for that HomePad, if any.
+    /// The wake tag kept with this part's choice for that Airlie Home, if any.
     func wakeTag(for homePadID: String) -> Data?
     /// Every wake tag this part keeps.
     var wakeTags: [Data] { get }
-    /// Tells that HomePad what this phone shares, after it connects or a choice changes.
+    /// Tells that Airlie Home what this phone shares, after it connects or a choice changes.
     func sendOffer(to homePadID: String) async
     /// The phone is no longer linked there: stop sharing and keep nothing.
     func stopSharing(with homePadID: String)

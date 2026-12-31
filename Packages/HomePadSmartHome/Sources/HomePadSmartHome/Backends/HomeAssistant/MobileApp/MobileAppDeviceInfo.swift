@@ -4,7 +4,7 @@ import HomePadCore
 import UIKit
 #endif
 
-/// The facts HomePad gives Home Assistant's `mobile_app` integration about this
+/// The facts Airlie Home gives Home Assistant's `mobile_app` integration about this
 /// iPad when it registers: the app, the model and the system. Nothing personal.
 struct MobileAppDeviceInfo: Equatable, Sendable {
     /// Home Assistant tells registrations apart by this and the device ID together.
@@ -33,7 +33,7 @@ struct MobileAppDeviceInfo: Equatable, Sendable {
         #endif
         return MobileAppDeviceInfo(
             appID: bundle.bundleIdentifier ?? "com.kruswicki.homepad",
-            appName: "HomePad",
+            appName: "Airlie Home",
             appVersion: bundle.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0",
             manufacturer: "Apple",
             model: modelIdentifier() ?? fallbackModel,
@@ -55,17 +55,17 @@ struct MobileAppDeviceInfo: Equatable, Sendable {
     }
 }
 
-/// What this HomePad is called in Home Assistant, from its room in Devices &
-/// Sharing, so each HomePad is its own device there.
+/// What this Airlie Home is called in Home Assistant, from its room in Devices &
+/// Sharing, so each Airlie Home is its own device there.
 enum MobileAppNaming {
-    /// "Kitchen HomePad", or "HomePad" before a room is picked.
+    /// "Kitchen Airlie Home", or "Airlie Home" before a room is picked.
     static func deviceName(room: String) -> String {
         let trimmed = room.trimmingCharacters(in: .whitespacesAndNewlines)
-        return trimmed.isEmpty ? "HomePad" : "\(trimmed) HomePad"
+        return trimmed.isEmpty ? "Airlie Home" : "\(trimmed) Airlie Home"
     }
 
     /// The notify action Home Assistant makes for the device, without its
-    /// domain: `mobile_app_kitchen_homepad`.
+    /// domain: `mobile_app_kitchen_airlie_home`.
     static func notifyService(deviceName: String) -> String {
         HAPlaySoundCall.notifyService(forDeviceNamed: deviceName)
     }

@@ -5,7 +5,7 @@ import Testing
 @testable import HomePadSmartHome
 
 /// WebSocket and REST payloads as Home Assistant sends them, decoded through HAKit's
-/// types and HomePad's adapters.
+/// types and Airlie Home's adapters.
 @Suite("Home Assistant message decoding")
 struct HAWebSocketDecodingTests {
     @Test func stateChangedEvent() throws {

@@ -131,7 +131,7 @@ struct CamerasFace: View {
     /// The cameras in the face's slots, in slot order and each once, skipping
     /// cameras that no longer exist. With none chosen, or none of them left,
     /// the home's first nine. `localID` reads a camera picked on another
-    /// HomePad as this one knows it.
+    /// Airlie Home as this one knows it.
     static func chosenCameras(_ configuration: FaceConfiguration, available: [HomeCamera],
                               localID: (String) -> String = { $0 }) -> [HomeCamera] {
         var seen = Set<String>()

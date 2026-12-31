@@ -14,10 +14,10 @@ enum NowPlayingVolumeTarget: Equatable {
     case appleMusicSpeakers
     /// The AirPlay speakers the Spotify app on this iPad plays to, on the
     /// iPad's system route (`AudioMediaService.spotifyVolume`). The Web API
-    /// sets no volume on a tablet, and the system volume follows HomePad's own
+    /// sets no volume on a tablet, and the system volume follows Airlie Home's own
     /// sound, which stays on the iPad.
     case spotifySpeakers
-    /// Apple's player where HomePad cannot read its speakers at all (an iPadOS
+    /// Apple's player where Airlie Home cannot read its speakers at all (an iPadOS
     /// without the shared output context). The AirPlay menu still has a slider
     /// for each speaker.
     case airPlayMenu
@@ -30,11 +30,11 @@ enum NowPlayingVolumeTarget: Equatable {
         [.appleMusicSpeakers, .spotifySpeakers, .system].contains(self)
     }
 
-    /// The target for music on an AirPlay route HomePad reads: its speakers when
+    /// The target for music on an AirPlay route Airlie Home reads: its speakers when
     /// they take a level. Speakers that read but refuse one are this iPad
     /// ("iPad, settable false" in the trace), whose level is the system volume.
     /// Showing the AirPlay menu there left Now Playing with no slider at all.
-    /// Only a route HomePad cannot read at all leaves the AirPlay menu.
+    /// Only a route Airlie Home cannot read at all leaves the AirPlay menu.
     static func airPlay(_ settable: NowPlayingVolumeTarget, canSetVolume: Bool, speakerName: String?) -> NowPlayingVolumeTarget {
         if canSetVolume { return settable }
         return speakerName == nil ? .airPlayMenu : .system

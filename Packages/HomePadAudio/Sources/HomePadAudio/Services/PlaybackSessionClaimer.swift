@@ -1,7 +1,7 @@
 import Foundation
 import HomePadCore
 
-/// Claims the shared audio session for what plays in HomePad's own session:
+/// Claims the shared audio session for what plays in Airlie Home's own session:
 /// radio, sleep sounds and the simulator demo. Apple Music and the library play
 /// in Apple's own player, which has its own session, so they claim nothing
 /// (`AudioMediaService.prepareToPlay`).

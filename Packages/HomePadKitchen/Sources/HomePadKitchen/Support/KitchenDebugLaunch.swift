@@ -16,7 +16,7 @@ import HomePadCore
 ///                                  would, and writes the replies to tmp/KitchenAssistantDemo.txt
 ///     -KitchenDemo mealPlan        this week's meal plan, planned with demo recipes once
 ///     -KitchenDemo mealPlanGroceries  the same, with the week's merged shopping list open
-///     -KitchenDemoCatalog offline  the catalog answers as if HomePad were offline
+///     -KitchenDemoCatalog offline  the catalog answers as if Airlie Home were offline
 ///     -KitchenDemoNoAlarms YES     turn background alarms off first, so the
 ///                                  AlarmKit permission prompt does not cover screenshots
 ///     -KitchenDemoTimers YES       the three timers of `timers` alongside any other mode,

@@ -4,7 +4,7 @@ import Testing
 import UIKit
 @testable import HomePadConnect
 
-/// The now-playing status a HomePad pushes, and the rules for when it pushes.
+/// The now-playing status an Airlie Home pushes, and the rules for when it pushes.
 @MainActor
 @Suite struct RemoteMediaStatusTests {
     private let outputs = [

@@ -139,7 +139,7 @@ final class RecordingAlarms: TimerAlarmScheduling {
         clock.advance(60)
         first.pause(paused.id)
 
-        clock.advance(120) // HomePad was closed for two minutes
+        clock.advance(120) // Airlie Home was closed for two minutes
         let second = makeService()
         #expect(second.timers.map(\.id) == [running.id, paused.id])
         #expect(second.timers[0].remaining(at: clock.now) == 420)

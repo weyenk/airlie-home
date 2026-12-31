@@ -30,7 +30,7 @@ struct EnrollmentView: View {
             intro(actionTitle: "Continue") { Task { await session.requestAccessAndBegin() } }
         case .denied:
             PermissionPrompt(
-                "Camera Access Is Off", message: "Allow camera access for HomePad in Settings to set up recognition.",
+                "Camera Access Is Off", message: "Allow camera access for Airlie Home in Settings to set up recognition.",
                 systemImage: "camera.fill", state: .denied
             )
         case .unavailable(let message):
@@ -42,7 +42,7 @@ struct EnrollmentView: View {
         case .finished:
             EmptyStateView(
                 "\(session.member.name) Is Set Up",
-                message: "HomePad will show \(session.member.name)'s personal content after recognizing their face.",
+                message: "Airlie Home will show \(session.member.name)'s personal content after recognizing their face.",
                 systemImage: "checkmark.circle.fill", actionTitle: "Done", action: close
             )
         case .failed(let message):
@@ -61,9 +61,9 @@ struct EnrollmentView: View {
                 )
                 .frame(width: 150, height: 150)
             }
-            Text("Keep Looking at HomePad")
+            Text("Keep Looking at Airlie Home")
                 .font(.largeTitle.bold())
-            Text("HomePad is learning the shape of your face from its depth, so it can recognize you in the dark too. \(session.depthLearned) of \(session.depthNeeded).")
+            Text("Airlie Home is learning the shape of your face from its depth, so it can recognize you in the dark too. \(session.depthLearned) of \(session.depthNeeded).")
                 .font(.title3)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)

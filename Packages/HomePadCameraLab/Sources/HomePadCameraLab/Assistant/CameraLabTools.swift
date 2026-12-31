@@ -15,7 +15,7 @@ enum CameraLabTools {
         AssistantTool(
             name: "look_with_camera",
             description: """
-            Take a photo with the HomePad's camera and get a description of it. Use it when the person asks about \
+            Take a photo with the Airlie Home's camera and get a description of it. Use it when the person asks about \
             something they are holding up or something in front of the display, for example "what is this", \
             "is this avocado ripe" or "what does this label say". Pass their question so the description focuses on it.
             """,
@@ -52,7 +52,7 @@ enum CameraLabTools {
     static func scanGroceries(_ lab: CameraLab) -> AssistantTool {
         AssistantTool(
             name: "scan_groceries",
-            description: "Open the grocery barcode scanner on the HomePad so the person can scan items into their Groceries list in Reminders.",
+            description: "Open the grocery barcode scanner on the Airlie Home so the person can scan items into their Groceries list in Reminders.",
             parameters: Schema.object([:])
         ) { _ in
             lab.router.open(.groceries)
@@ -65,7 +65,7 @@ enum CameraLabTools {
     static func securityCamera(_ lab: CameraLab) -> AssistantTool {
         AssistantTool(
             name: "security_camera",
-            description: "Turn HomePad's Security Camera mode on or off, or report its status and the last motion.",
+            description: "Turn Airlie Home's Security Camera mode on or off, or report its status and the last motion.",
             parameters: Schema.object([
                 "action": Schema.string("What to do.", enumValues: ["on", "off", "status"]),
             ], required: ["action"]),

@@ -20,7 +20,7 @@ struct EventReviewSheet: View {
             Form {
                 if !review.isRecognized {
                     Section {
-                        Label("Adding events needs someone HomePad recognizes. Look at the screen so it can see who you are.",
+                        Label("Adding events needs someone Airlie Home recognizes. Look at the screen so it can see who you are.",
                               systemImage: "person.crop.circle.badge.questionmark")
                             .font(.body)
                     }
@@ -28,7 +28,7 @@ struct EventReviewSheet: View {
                 if !review.hasCalendarAccess {
                     Section {
                         PermissionPrompt(feature: "Calendar", systemImage: "calendar",
-                                         reason: "HomePad adds the events you choose to a calendar on this iPad.",
+                                         reason: "Airlie Home adds the events you choose to a calendar on this iPad.",
                                          isDenied: review.accessWasRefused, style: .row) {
                             await review.requestCalendarAccess()
                         }

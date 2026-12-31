@@ -11,9 +11,9 @@ enum AppleMusicStatus: Equatable, Sendable {
     case ready
     /// Catalog requests work, or the account is not signed in, but nothing can play without a subscription.
     case needsSubscription
-    /// The developer token request failed: the MusicKit App Service is not enabled for HomePad's bundle ID.
+    /// The developer token request failed: the MusicKit App Service is not enabled for Airlie Home's bundle ID.
     case serviceNotEnabled
-    /// HomePad may not use Media and Apple Music. `canAsk` is true before the first prompt.
+    /// Airlie Home may not use Media and Apple Music. `canAsk` is true before the first prompt.
     case notAuthorized(canAsk: Bool)
     /// Apple Music did not answer.
     case offline
@@ -24,7 +24,7 @@ enum AppleMusicStatus: Equatable, Sendable {
         case .checking: "Checking"
         case .ready: "Ready"
         case .needsSubscription: "Needs Apple Music subscription"
-        case .serviceNotEnabled: "MusicKit not enabled for HomePad"
+        case .serviceNotEnabled: "MusicKit not enabled for Airlie Home"
         case .notAuthorized: "Not allowed"
         case .offline: "Offline"
         }
@@ -43,8 +43,8 @@ enum AppleMusicStatus: Equatable, Sendable {
             "Apple Music needs the MusicKit App Service turned on for com.kruswicki.homepad in the Apple Developer portal. Your synced library still plays."
         case .notAuthorized(let canAsk):
             canAsk
-                ? "Allow HomePad to use Media and Apple Music to play your music here."
-                : "Turn on Media and Apple Music for HomePad in the Settings app."
+                ? "Allow Airlie Home to use Media and Apple Music to play your music here."
+                : "Turn on Media and Apple Music for Airlie Home in the Settings app."
         case .offline:
             "Apple Music isn't reachable right now. Check the internet connection and try again."
         }

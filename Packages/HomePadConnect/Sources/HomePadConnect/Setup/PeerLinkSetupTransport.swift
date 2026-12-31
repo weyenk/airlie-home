@@ -1,7 +1,7 @@
 import Foundation
 import HomePadCore
 
-/// Carries the household setup sync over the peer link, between HomePads only.
+/// Carries the household setup sync over the peer link, between Airlie Homes only.
 /// Companions take no part: they have no Home Screen or faces of their own.
 @MainActor
 final class PeerLinkSetupTransport: SetupTransport {
@@ -30,7 +30,7 @@ final class PeerLinkSetupTransport: SetupTransport {
         Task { [link] in await link.broadcast(outgoing) { $0.kind == .homePad } }
     }
 
-    /// Hands the link's setup messages, and each session another HomePad opens, to `sync`.
+    /// Hands the link's setup messages, and each session another Airlie Home opens, to `sync`.
     func connect(_ sync: HouseholdSetupSync) {
         for type in [PeerMessageType.setupHello, .setupDocuments] {
             link.on(type) { [weak sync] message, peer in

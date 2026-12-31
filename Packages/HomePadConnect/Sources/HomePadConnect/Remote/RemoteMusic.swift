@@ -3,29 +3,29 @@ import HomePadCore
 import Observation
 import UIKit
 
-/// On a companion: the music of each HomePad it watches, pushed by the HomePad
+/// On a companion: the music of each Airlie Home it watches, pushed by the Airlie Home
 /// over the link (`media.status`), and the music commands to send back.
 ///
 /// Screens call `watch` when they appear and `stopWatching` when they go
-/// (`.watchesMusic(of:)` does both). While anything watches a HomePad, the
-/// HomePad pushes every change, and the watch is renewed after a reconnect.
+/// (`.watchesMusic(of:)` does both). While anything watches an Airlie Home, the
+/// Airlie Home pushes every change, and the watch is renewed after a reconnect.
 @MainActor
 @Observable
 public final class RemoteMusic {
-    /// A cover the HomePad sent as an attachment, decoded once.
+    /// A cover the Airlie Home sent as an attachment, decoded once.
     public struct Cover {
         public let key: String
         public let image: UIImage
     }
 
     public private(set) var statuses: [String: RemoteMediaStatus] = [:]
-    /// When each HomePad's status arrived. Progress moves on from there.
+    /// When each Airlie Home's status arrived. Progress moves on from there.
     public private(set) var receivedAt: [String: Date] = [:]
     public private(set) var covers: [String: Cover] = [:]
 
     @ObservationIgnored private let link: PeerLink
     @ObservationIgnored private let remote: RemoteHomePads
-    /// How many screens watch each HomePad.
+    /// How many screens watch each Airlie Home.
     @ObservationIgnored private var watchCounts: [String: Int] = [:]
 
     init(link: PeerLink, remote: RemoteHomePads) {
@@ -55,7 +55,7 @@ public final class RemoteMusic {
 
     // MARK: Watching
 
-    /// Starts watching a HomePad's music. Balance every call with `stopWatching`.
+    /// Starts watching an Airlie Home's music. Balance every call with `stopWatching`.
     public func watch(_ peerID: String) {
         watchCounts[peerID, default: 0] += 1
         if watchCounts[peerID] == 1 { sendWatching(true, to: peerID) }
@@ -81,8 +81,8 @@ public final class RemoteMusic {
 
     // MARK: Commands
 
-    /// Sends a music command to one HomePad and waits for its answer. Returns
-    /// the HomePad's sentence about it, such as "Playing Blue in Green.".
+    /// Sends a music command to one Airlie Home and waits for its answer. Returns
+    /// the Airlie Home's sentence about it, such as "Playing Blue in Green.".
     @discardableResult
     public func send(_ command: MediaCommand, to peerID: String) async throws -> String? {
         try await remote.perform(.media(command: command), on: peerID)

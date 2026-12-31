@@ -36,8 +36,8 @@ final class KioskHarness {
     var idleTimerDisabled: Bool?
     var interactionEndedCount = 0
 
-    /// - Parameter autoBrightness: `.off` (the default here) tests HomePad's fixed
-    ///   levels. The app's default is HomePad's auto-brightness.
+    /// - Parameter autoBrightness: `.off` (the default here) tests Airlie Home's fixed
+    ///   levels. The app's default is Airlie Home's auto-brightness.
     init(start: Date = TestDates.date(hour: 12), autoBrightness: AutoBrightnessChoice = .off) {
         let defaults = UserDefaults(suiteName: "homepad.shell.tests.\(UUID().uuidString)")!
         services = AppServices(settings: SettingsStore(defaults: defaults))

@@ -32,10 +32,10 @@ struct BrightnessLevels: Codable, Equatable, Sendable {
         }
     }
 
-    /// The brightness to ramp to for a kiosk state, with HomePad's own levels.
+    /// The brightness to ramp to for a kiosk state, with Airlie Home's own levels.
     /// - Parameters:
     ///   - state: Current kiosk state.
-    ///   - roomLux: The room's light with HomePad's auto-brightness, nil with
+    ///   - roomLux: The room's light with Airlie Home's auto-brightness, nil with
     ///     fixed levels. In use and on the face the screen then takes
     ///     `AutoBrightnessCurve`'s level, and with nobody nearby the same level
     ///     scaled by Nobody Nearby over In Use. Night and sleep keep their own.

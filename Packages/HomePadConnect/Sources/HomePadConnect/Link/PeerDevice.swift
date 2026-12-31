@@ -1,6 +1,6 @@
 import Foundation
 
-/// Another HomePad, iPhone or Mac seen on the network or connected to us.
+/// Another Airlie Home, iPhone or Mac seen on the network or connected to us.
 public struct PeerDevice: Identifiable, Hashable, Sendable {
     public var id: String
     public var name: String

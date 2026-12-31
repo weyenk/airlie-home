@@ -25,7 +25,7 @@ extension HomeAssistantBackend {
             return
         }
         let connection = makeConnection(HAConnectionConfiguration(
-            connectionInfo: { try? HAConnectionInfo(url: configuration.baseURL, userAgent: "HomePad") },
+            connectionInfo: { try? HAConnectionInfo(url: configuration.baseURL, userAgent: "Airlie Home") },
             fetchAuthToken: { completion in completion(.success(configuration.token)) }
         ))
         let observer = ConnectionObserver { [weak self] state in

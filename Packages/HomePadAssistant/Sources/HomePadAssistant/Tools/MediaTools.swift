@@ -23,7 +23,7 @@ enum MediaTools {
     static func control(_ context: ToolContext) -> AssistantTool {
         AssistantTool(
             name: "media_control",
-            description: "Pause, resume or skip what is playing on HomePad.",
+            description: "Pause, resume or skip what is playing on Airlie Home.",
             parameters: Schema.object(["action": Schema.string("What to do.", enumValues: ["play", "pause", "next", "previous"])], required: ["action"])
         ) { json in
             let media = try context.services.media
@@ -72,7 +72,7 @@ enum MediaTools {
     static func volume(_ context: ToolContext) -> AssistantTool {
         AssistantTool(
             name: "set_volume",
-            description: "Set HomePad's music volume. "
+            description: "Set Airlie Home's music volume. "
                 + "When asked to turn volume up or down without a specific number, adjust mildly by 5% to 10% (e.g. change: 7 or change: -7). "
                 + "Provide 'change' for relative adjustments (+5 to +10 for mild up, -5 to -10 for mild down, +20 to +30 for way up), "
                 + "or 'level' for an exact target (0 to 100).",

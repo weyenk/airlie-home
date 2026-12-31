@@ -2,7 +2,7 @@
 import PackageDescription
 
 // The shared item model and App Group outbox. Its own package so the
-// Send to HomePad Share extension links only this, not all of HomePadConnect.
+// Send to Airlie Home Share extension links only this, not all of HomePadConnect.
 let package = Package(
     name: "HomePadShareKit",
     platforms: [.iOS(.v26)],

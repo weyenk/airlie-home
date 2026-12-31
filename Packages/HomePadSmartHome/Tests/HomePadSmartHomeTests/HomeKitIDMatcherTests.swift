@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import HomePadSmartHome
 
-/// Two HomePads see the same home with different HomeKit IDs. The matcher
+/// Two Airlie Homes see the same home with different HomeKit IDs. The matcher
 /// pairs each object with its twin by home, room, name and kind, and pairs
 /// nothing it is not sure of.
 @Suite struct HomeKitIDMatcherTests {
@@ -71,7 +71,7 @@ import Testing
     }
 
     @Test func twoOfTheirsNeverPairWithOneOfOurs() {
-        // Their directory still has two lights where this HomePad has one.
+        // Their directory still has two lights where this Airlie Home has one.
         let kitchen = HomeKitDirectory(entries: [
             lamp("hk:K1", name: "Light", accessory: "Ceiling Fan"),
             lamp("hk:K2", name: "Light", accessory: "Floor Fan"),

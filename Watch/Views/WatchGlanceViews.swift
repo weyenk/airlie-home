@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Timers running on HomePads.
+/// Timers running on Airlie Homes.
 struct WatchTimersView: View {
     @Environment(WatchLink.self) private var link
 

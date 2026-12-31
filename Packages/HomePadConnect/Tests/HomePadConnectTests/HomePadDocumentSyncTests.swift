@@ -3,14 +3,14 @@ import HomePadCore
 import Testing
 @testable import HomePadConnect
 
-/// Each HomePad's own document (`HomePadDocumentDescriptor`), such as the
-/// names it knows its HomeKit accessories by: every HomePad keeps the latest
+/// Each Airlie Home's own document (`HomePadDocumentDescriptor`), such as the
+/// names it knows its HomeKit accessories by: every Airlie Home keeps the latest
 /// one of every other, and none overwrites another's.
 @MainActor
 @Suite struct HomePadDocumentSyncTests {
     private static let kind = "test.about"
 
-    /// What one test HomePad says about itself, and what it heard from the others.
+    /// What one test Airlie Home says about itself, and what it heard from the others.
     @MainActor
     private final class About {
         /// Nil while it is not known yet, which keeps what was shared.
@@ -110,7 +110,7 @@ import Testing
         #expect(split?.homePad == "ABC")
         #expect(HomePadDocumentKind.split("faces.library") == nil)
         #expect(HomePadDocumentKind.split("@ABC") == nil)
-        // An older HomePad reads the key as a household document of a kind it does not know.
+        // An older Airlie Home reads the key as a household document of a kind it does not know.
         #expect(SetupKey("smarthome.homeKitDirectory@ABC/household")?.owner == .household)
     }
 }

@@ -61,7 +61,7 @@ struct AssistantSettingsView: View {
         } header: {
             Text("Choosing a Provider")
         } footer: {
-            Text("If a provider cannot answer, HomePad tries the next one in the fallback order.")
+            Text("If a provider cannot answer, Airlie Home tries the next one in the fallback order.")
         }
     }
 

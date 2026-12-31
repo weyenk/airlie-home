@@ -18,7 +18,7 @@ struct FavoritesWidget: View {
     @ScaledMetric(relativeTo: .headline) private var tallestRow: CGFloat = 72
 
     var body: some View {
-        // Picked on any HomePad, so read as this HomePad knows them.
+        // Picked on any Airlie Home, so read as this Airlie Home knows them.
         let chosen = settings[FavoritesWidgetChoice.accessories].map { service.localIDs(for: $0) }
         let favorites = FavoritesWidgetChoice.shown(chosen, favorites: service.favorites, accessories: service.accessories)
         Group {

@@ -5,7 +5,7 @@ import HomePadCore
 /// recommends for mobile apps, which needs no client secret
 /// (https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow).
 /// The sign-in page and the callback are Core's `SpotifyPKCE`, since a member's
-/// iPhone signs in too and hands its code to this HomePad. Everything here
+/// iPhone signs in too and hands its code to this Airlie Home. Everything here
 /// builds requests and reads answers without side effects, so it is unit
 /// tested. `SpotifyService` sends them.
 enum SpotifyAuth {

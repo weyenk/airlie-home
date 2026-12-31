@@ -2,7 +2,7 @@ import Foundation
 import HomePadCore
 
 /// The kind of a peer-link message. A string-backed struct rather than an enum,
-/// so a newer HomePad can add types and older ones decode and ignore them.
+/// so a newer Airlie Home can add types and older ones decode and ignore them.
 public struct PeerMessageType: RawRepresentable, Codable, Hashable, Sendable, CustomStringConvertible {
     public let rawValue: String
     public init(rawValue: String) { self.rawValue = rawValue }
@@ -31,11 +31,11 @@ public struct PeerMessageType: RawRepresentable, Codable, Hashable, Sendable, Cu
     public static let statusRequest = PeerMessageType("status.request")
     public static let status = PeerMessageType("status")
     public static let command = PeerMessageType("command")
-    /// A HomePad's `CommandReply` to one command. `RemoteProtocol.music` and later.
+    /// An Airlie Home's `CommandReply` to one command. `RemoteProtocol.music` and later.
     public static let commandReply = PeerMessageType("command.reply")
-    /// A companion starts or stops watching a HomePad's music (`MediaSubscription`).
+    /// A companion starts or stops watching an Airlie Home's music (`MediaSubscription`).
     public static let mediaSubscribe = PeerMessageType("media.subscribe")
-    /// A HomePad's `RemoteMediaStatus`, pushed to companions that watch it.
+    /// An Airlie Home's `RemoteMediaStatus`, pushed to companions that watch it.
     public static let mediaStatus = PeerMessageType("media.status")
     public static let share = PeerMessageType("share")
     public static let intercomClip = PeerMessageType("intercom.clip")
@@ -46,15 +46,15 @@ public struct PeerMessageType: RawRepresentable, Codable, Hashable, Sendable, Cu
     // Personal device approval (`RemoteProtocol.personalDevices` and later).
     /// A phone or Mac asks to approve for a member, or to stop (`ApprovalLinkRequest`).
     public static let approvalLink = PeerMessageType("approval.link")
-    /// A phone or Mac asks a HomePad what it holds for it.
+    /// A phone or Mac asks an Airlie Home what it holds for it.
     public static let approvalStateRequest = PeerMessageType("approval.state.request")
-    /// A HomePad's `ApprovalLinkState` for the device it tells.
+    /// An Airlie Home's `ApprovalLinkState` for the device it tells.
     public static let approvalState = PeerMessageType("approval.state")
-    /// A HomePad asks a member's device to approve (`ApprovalRequest`).
+    /// An Airlie Home asks a member's device to approve (`ApprovalRequest`).
     public static let approvalRequest = PeerMessageType("approval.request")
     /// The device's answer (`ApprovalResponse`).
     public static let approvalResponse = PeerMessageType("approval.response")
-    /// A HomePad no longer waits for a request (`ApprovalClosed`).
+    /// An Airlie Home no longer waits for a request (`ApprovalClosed`).
     public static let approvalClosed = PeerMessageType("approval.closed")
 
     /// Types allowed before authentication. Everything else is dropped until the channel is sealed.
@@ -63,7 +63,7 @@ public struct PeerMessageType: RawRepresentable, Codable, Hashable, Sendable, Cu
     }
 }
 
-/// One message on the HomePad peer link: a small JSON body plus an optional
+/// One message on the Airlie Home peer link: a small JSON body plus an optional
 /// binary attachment (AAC audio for intercom, JPEG for shared photos).
 ///
 /// Typed bodies are plain `Codable` structs:

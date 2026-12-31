@@ -3,9 +3,9 @@ import HomePadUI
 import SwiftUI
 
 /// Control Center button for who sets the brightness for the room's light:
-/// HomePad, iPadOS, or nobody. Tapping cycles HomePad -> iPad -> Off -> HomePad,
+/// Airlie Home, iPadOS, or nobody. Tapping cycles Airlie Home -> iPad -> Off -> Airlie Home,
 /// with a context menu to choose directly. It sits beside the brightness slider,
-/// which raises or lowers HomePad's curve while HomePad's auto-brightness is on.
+/// which raises or lowers Airlie Home's curve while Airlie Home's auto-brightness is on.
 struct AutoBrightnessControlTile: View {
     @Environment(SettingsStore.self) private var settings
     @Environment(KioskController.self) private var kiosk
@@ -40,7 +40,7 @@ struct AutoBrightnessControlTile: View {
         .buttonStyle(.pressable)
         .accessibilityLabel("Auto-Brightness")
         .accessibilityValue(choice.title)
-        .accessibilityHint("Switches between HomePad, iPad and off")
+        .accessibilityHint("Switches between Airlie Home, iPad and off")
         .sensoryFeedback(.selection, trigger: choice)
         .contextMenu {
             ForEach(AutoBrightnessChoice.allCases) { option in

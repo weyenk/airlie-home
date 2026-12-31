@@ -1,7 +1,7 @@
 import Foundation
 import HomePadCore
 
-/// The sensors a HomePad gives Home Assistant: only what HomePad already knows
+/// The sensors an Airlie Home gives Home Assistant: only what Airlie Home already knows
 /// and shows. Faces, face data, photos and sound never leave the iPad.
 ///
 /// Home Assistant names each entity after the device and the sensor, for
@@ -79,7 +79,7 @@ enum MobileAppSensor: String, CaseIterable, Sendable {
 /// One sensor's value, as Home Assistant gets it.
 struct MobileAppSensorState: Equatable, Sendable {
     var sensor: MobileAppSensor
-    /// A boolean, a number, a string, or "unavailable" when HomePad cannot tell.
+    /// A boolean, a number, a string, or "unavailable" when Airlie Home cannot tell.
     var state: JSONValue
     var icon: String
     var attributes: [String: JSONValue] = [:]

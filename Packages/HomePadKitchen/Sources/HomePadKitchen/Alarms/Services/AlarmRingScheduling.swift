@@ -1,6 +1,6 @@
 import Foundation
 
-/// Rings wake-up alarms when HomePad is not in front, the way
+/// Rings wake-up alarms when Airlie Home is not in front, the way
 /// `TimerAlarmScheduling` does for timers. The in-app alert rings in the
 /// foreground, so each alarm's system copy is set a moment after the in-app one.
 @MainActor

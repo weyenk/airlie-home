@@ -5,7 +5,7 @@ import MusicKit
 /// Each household member's own queue, place and Recently Played on this iPad.
 /// Guests share the household's.
 ///
-/// - When HomePad recognizes another person while nothing plays here, that
+/// - When Airlie Home recognizes another person while nothing plays here, that
 ///   person's queue and place come back, paused. Music never starts on its own.
 /// - Music that plays keeps playing for whoever started it. New music started
 ///   by someone else becomes their queue, and the one it replaces is saved for
@@ -13,7 +13,7 @@ import MusicKit
 /// - Only Apple Music's queue moves between people. Radio, sleep sounds and the
 ///   synced library stay as they are.
 extension AudioMediaService {
-    /// Reads whose queue the player held when HomePad last ran, with that
+    /// Reads whose queue the player held when Airlie Home last ran, with that
     /// person's saved Up Next, shuffle and repeat. Called once at launch.
     func loadQueueOwner() {
         queueOwner = MusicQueueOwner(key: services.settings[AudioSettings.musicQueueOwner]) ?? .household
@@ -23,7 +23,7 @@ extension AudioMediaService {
         appleMusic.loadSavedQueue(state)
     }
 
-    /// Follows who uses HomePad. Called once from `start()`, then on every change.
+    /// Follows who uses Airlie Home. Called once from `start()`, then on every change.
     func trackQueueOwner() {
         let memberID = withObservationTracking {
             services.household.activeMemberID
@@ -35,7 +35,7 @@ extension AudioMediaService {
         memberDidChange(to: memberID)
     }
 
-    /// Another person uses HomePad now. Unless music plays here, their own queue
+    /// Another person uses Airlie Home now. Unless music plays here, their own queue
     /// and place come back, paused.
     func memberDidChange(to memberID: UUID?) {
         let owner = MusicQueueOwner(memberID: memberID)
@@ -59,7 +59,7 @@ extension AudioMediaService {
     }
 
     /// Before new music starts on this iPad: the queue it replaces is saved for
-    /// its owner, and the new one belongs to the person using HomePad.
+    /// its owner, and the new one belongs to the person using Airlie Home.
     func claimQueueForActiveMember() {
         let owner = activeOwner
         guard owner != queueOwner else { return }
@@ -85,12 +85,12 @@ extension AudioMediaService {
 
     // MARK: Recently played
 
-    /// The person using HomePad: a recognized member, or the household for guests.
+    /// The person using Airlie Home: a recognized member, or the household for guests.
     var activeOwner: MusicQueueOwner {
         MusicQueueOwner(memberID: services.household.activeMember?.id)
     }
 
-    /// What the person using HomePad played here lately, newest first.
+    /// What the person using Airlie Home played here lately, newest first.
     var memberRecents: [RecentMusicItem] {
         services.settings[activeOwner.stateKey]?.recents ?? []
     }

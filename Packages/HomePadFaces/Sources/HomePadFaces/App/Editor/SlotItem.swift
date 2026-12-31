@@ -37,8 +37,8 @@ struct SlotItem: Identifiable, Hashable {
         return items(for: gallery, services: services).first { $0.id == local }
     }
 
-    /// A saved slot value as this HomePad knows it. A face set up on another
-    /// HomePad names that HomePad's HomeKit IDs (`SmartHomeService.localID(for:)`).
+    /// A saved slot value as this Airlie Home knows it. A face set up on another
+    /// Airlie Home names that Airlie Home's HomeKit IDs (`SmartHomeService.localID(for:)`).
     @MainActor
     static func localID(_ id: String, gallery: SlotGallery, home: any SmartHomeService) -> String {
         switch gallery {

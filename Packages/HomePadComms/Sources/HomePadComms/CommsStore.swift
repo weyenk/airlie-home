@@ -16,7 +16,7 @@ public final class CommsStore {
     }
 
     public private(set) var phase: Phase = .locked
-    /// Newest first. Each `unreadCount` is the count HomePad shows: the hub's count with what the
+    /// Newest first. Each `unreadCount` is the count Airlie Home shows: the hub's count with what the
     /// person read on this iPad taken out (`ReadMarkers`). The list's dot, the icon badge and the
     /// Control Center tile all read it here, so they always agree.
     public private(set) var conversations: [CommsConversation] = []
@@ -42,7 +42,7 @@ public final class CommsStore {
     @ObservationIgnored private var saveTask: Task<Void, Never>?
     /// Messages that have already raised a banner, so a replay cannot raise one twice.
     @ObservationIgnored private var notifiedIDs: Set<String> = []
-    /// The hub's own unread count per conversation, before HomePad's read markers are applied.
+    /// The hub's own unread count per conversation, before Airlie Home's read markers are applied.
     @ObservationIgnored private var hubUnread: [String: Int] = [:]
     /// What this person has read on this iPad. Saved with their cache, wiped from memory on `lock()`.
     @ObservationIgnored private(set) var readMarkers = ReadMarkers()
@@ -229,7 +229,7 @@ public final class CommsStore {
 
     // MARK: Read state
 
-    /// The person has this conversation in front of them. HomePad counts it read through its newest
+    /// The person has this conversation in front of them. Airlie Home counts it read through its newest
     /// message at once and keeps it that way, whatever the Mac does (`ReadMarkers`).
     func markSeen(_ id: String) {
         guard let newest = newestDate(in: id) else { return }
@@ -241,14 +241,14 @@ public final class CommsStore {
 
     /// Marks the conversation read on this iPad (`markSeen`), then asks the Mac to mark it read in
     /// Messages, which reaches the person's other devices through iCloud. The Mac can do that only
-    /// while its screen is unlocked, and HomePad's dot does not wait for it.
+    /// while its screen is unlocked, and Airlie Home's dot does not wait for it.
     public func markRead(_ id: String) async {
         markSeen(id)
         try? await client?.markRead(id)
     }
 
     /// Shows a list of conversations from the hub (or the cache). The hub's counts are kept aside,
-    /// and each conversation shows HomePad's count.
+    /// and each conversation shows Airlie Home's count.
     private func show(_ list: [CommsConversation]) {
         hubUnread = Dictionary(list.map { ($0.id, $0.unreadCount) }, uniquingKeysWith: { first, _ in first })
         conversations = list
@@ -270,7 +270,7 @@ public final class CommsStore {
         if conversations[index].unreadCount != count { conversations[index].unreadCount = count }
     }
 
-    /// The date of the newest message HomePad knows of in a conversation, from the list or its thread.
+    /// The date of the newest message Airlie Home knows of in a conversation, from the list or its thread.
     private func newestDate(of conversation: CommsConversation) -> Date {
         max(conversation.lastMessageDate, threads[conversation.id]?.last?.date ?? .distantPast)
     }

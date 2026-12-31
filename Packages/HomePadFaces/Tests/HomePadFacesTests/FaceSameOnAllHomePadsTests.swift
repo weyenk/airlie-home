@@ -3,7 +3,7 @@ import HomePadCore
 import Testing
 @testable import HomePadFaces
 
-/// Same on All HomePads on a face: two iPads' face libraries, a Home
+/// Same on All Airlie Homes on a face: two iPads' face libraries, a Home
 /// Favorites widget on its own and a Reminders widget in a stack, and the
 /// saved faces carried between them as the shared setup carries them.
 @MainActor @Suite struct FaceSameOnAllHomePadsTests {
@@ -139,7 +139,7 @@ import Testing
         #expect(try reminders(bedroom) == "bedtime")
     }
 
-    /// An older HomePad decodes the faces as it always did and shows the
+    /// An older Airlie Home decodes the faces as it always did and shows the
     /// settings each widget had when the switch went off.
     @Test func anOlderHomePadReadsTheSharedCopy() throws {
         let (kitchen, _) = try twoIPadsWithTheirOwn()

@@ -3,9 +3,9 @@ import HomePadUI
 import SwiftUI
 import WebKit
 
-/// Music Assistant's own web UI as an optional, secondary panel, inside HomePad
+/// Music Assistant's own web UI as an optional, secondary panel, inside Airlie Home
 /// chrome. The native Music and Now Playing screens stay primary. CSS injected
-/// at document end gives it HomePad's page color (black in Dark, white in
+/// at document end gives it Airlie Home's page color (black in Dark, white in
 /// Light), system font, accent and corner radius so it does not look bolted on.
 struct MusicAssistantPanel: View {
     @Environment(AppServices.self) private var services
@@ -38,8 +38,8 @@ struct MusicAssistantPanel: View {
 private struct ThemedWebView: UIViewRepresentable {
     let url: URL
 
-    /// HomePad tokens for Music Assistant's Vuetify interface. The web view
-    /// reports HomePad's appearance as `prefers-color-scheme`, so the page
+    /// Airlie Home tokens for Music Assistant's Vuetify interface. The web view
+    /// reports Airlie Home's appearance as `prefers-color-scheme`, so the page
     /// follows Light and Dark like the rest of the app.
     static let css = """
     :root { color-scheme: light dark; --v-theme-primary: 255,55,95; }

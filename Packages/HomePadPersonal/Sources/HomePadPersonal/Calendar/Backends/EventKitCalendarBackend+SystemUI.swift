@@ -3,7 +3,7 @@ import Foundation
 
 /// What the EventKitUI controllers (event editor, calendar chooser) need.
 extension EventKitCalendarBackend {
-    /// The EventKit object behind an event shown in HomePad, for editing.
+    /// The EventKit object behind an event shown in Airlie Home, for editing.
     /// Matches the occurrence by start time so recurring events edit the right day.
     func ekEvent(for event: PersonalEvent) -> EKEvent? {
         guard let calendar = eventStore.calendar(withIdentifier: event.calendarID) else { return nil }

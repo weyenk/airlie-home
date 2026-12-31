@@ -13,7 +13,7 @@ struct RemindersSettingsSection: View {
                     ForEach(listNames, id: \.self) { Text($0).tag($0) }
                 }
             } footer: {
-                Text("\"Add milk\" and items from recipes go to this list. HomePad creates it and shares it with everyone if it does not exist yet.")
+                Text("\"Add milk\" and items from recipes go to this list. Airlie Home creates it and shares it with everyone if it does not exist yet.")
             }
         }
     }
