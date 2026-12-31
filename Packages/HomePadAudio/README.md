@@ -62,7 +62,7 @@ The iPad plays Apple Music only through its own Apple Account (Settings > Media 
 ### Kept on this iPad
 
 - The token lives in the Connect module's Keychain item, per member (see the Connect README).
-- The listings live in each member's encrypted cache (`MemberMusicCache`), the same way Messages keeps conversations: a random 256-bit key per member in this iPad's Keychain (`com.ksha23.homepad.music.cache`, this device only, never iCloud Keychain or a backup restored elsewhere) and one AES-GCM sealed file in `Application Support/HomePadAudio/MemberMusic`. It holds names, artwork addresses, IDs and the songs of the 20 playlists opened last, never the token. Music opens at once from it and refreshes behind it.
+- The listings live in each member's encrypted cache (`MemberMusicCache`), the same way Messages keeps conversations: a random 256-bit key per member in this iPad's Keychain (`com.kruswicki.homepad.music.cache`, this device only, never iCloud Keychain or a backup restored elsewhere) and one AES-GCM sealed file in `Application Support/HomePadAudio/MemberMusic`. It holds names, artwork addresses, IDs and the songs of the 20 playlists opened last, never the token. Music opens at once from it and refreshes behind it.
 - It is deleted, key and file, when the member's Apple Music is unlinked (they turned it off, their phone was unlinked, the token's phone left) or they leave the household. Writes and deletes go through one queue, so no write lands after a delete.
 - While the member is not recognized, nothing of theirs is held in memory.
 
@@ -285,7 +285,7 @@ Sources/HomePadAudio/
 
 All keys are `audio.*`, in `Settings/AudioSettings.swift`: `musicSource`, `musicAssistant.player` (where new music plays), `musicAssistant.lastActive`, `musicAssistant.url` (optional web panel), `music.recentSearches`, `music.queueOwner` and `music.member.<owner>` (each person's queue, place and Recently Played, on this iPad only), `spotify.enabled` (off by default), `spotify.account` and `spotify.account.<member UUID>` (each linked account's record, on this iPad only), `spotify.members` (the members with one), `spotify.thisIPadUser` (whose Spotify the app here has), `spotify.device` and `spotify.thisIPad` (read once into the household's record, from before members had accounts), `preferMicrophone`, `preferredSpeaker`, `promptForPreferredSpeaker`, `pauseOnHeadphonesDisconnect`, `sleep.defaultMinutes`, `sleep.presets`, `radio.favorites`, `radio.saved`, `radio.recents`, `appleMusic.resume`, `music.volumes` (the music volume per set of AirPlay speakers, on this iPad only) and `lastLocalSource`.
 
-Each person's own Apple Music adds no settings here. Their listings are in their encrypted cache, with its key in the Keychain (`com.ksha23.homepad.music.cache`, this device only), and their token in the Connect module's Keychain item.
+Each person's own Apple Music adds no settings here. Their listings are in their encrypted cache, with its key in the Keychain (`com.kruswicki.homepad.music.cache`, this device only), and their token in the Connect module's Keychain item.
 
 Where the Music app was left is kept by `MusicPlace` (`Browse/MusicPlace.swift`) in three keys of its own, on this iPad only: `audio.music.place.section`, `audio.music.place.libraryKind` and `audio.music.place.page` (the page on top by its source, kind and ID, as Recently Played keeps items). They are all in that one type so they can move to a shared state API in one place.
 
@@ -327,7 +327,7 @@ The simulator has no Home Assistant, no AirPlay speakers and no Apple Music play
 4. Check two speakers in Play On for multi-room. Uncheck the playing one to check `transfer_queue`.
 5. Now Playing, the pill, Control Center and the widget should follow that speaker, with artwork, progress and working transport.
 6. Ask the assistant "play Taylor Swift in the kitchen".
-7. Pick This iPad. Settings > Audio & AirPlay > Apple Music should read Ready once the MusicKit App Service is enabled for `com.ksha23.homepad`. Until then it should read "MusicKit not enabled for HomePad" and the synced library should still play.
+7. Pick This iPad. Settings > Audio & AirPlay > Apple Music should read Ready once the MusicKit App Service is enabled for `com.kruswicki.homepad`. Until then it should read "MusicKit not enabled for HomePad" and the synced library should still play.
 8. Skip tracks in Now Playing on both sources and check that nothing jumps.
 9. Up Next: play an album, add a song with Play Next and another with Play Later, drag one, remove one, then Clear. The song that plays must not restart. Then quit HomePad and play again: the edited queue comes back.
 10. Per person: with music paused, switch people in the People menu (or be recognized). Each person's own song comes back, paused. Switch while music plays: it keeps playing.

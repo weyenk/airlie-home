@@ -48,7 +48,7 @@ SIM = os.environ.get("HOMEPAD_SIM", "iPad Pro 13-inch (M5)")
 CLOCK = os.environ.get("HOMEPAD_README_CLOCK", "09:41")
 FAKE_CLOCK_SOURCE = os.path.join(ROOT, "scripts", "fake-clock", "FakeClock.c")
 FAKE_CLOCK_LIBRARY = os.path.join(ROOT, ".build", "fake-clock", "FakeClock.dylib")
-BUNDLE_ID = "com.ksha23.homepad"
+BUNDLE_ID = "com.kruswicki.homepad"
 # Capture in landscape (how a HomePad usually sits). The simulator cannot rotate,
 # so the shell lays itself out sideways and the capture is rotated back upright.
 LANDSCAPE = os.environ.get("HOMEPAD_README_PORTRAIT") is None

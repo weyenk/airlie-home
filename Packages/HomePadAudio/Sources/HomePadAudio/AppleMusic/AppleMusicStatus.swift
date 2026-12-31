@@ -40,7 +40,7 @@ enum AppleMusicStatus: Equatable, Sendable {
         case .needsSubscription:
             "Playing from the Apple Music catalog needs a subscription. Sign in to the Music app with an account that has one. Your synced library still plays."
         case .serviceNotEnabled:
-            "Apple Music needs the MusicKit App Service turned on for com.ksha23.homepad in the Apple Developer portal. Your synced library still plays."
+            "Apple Music needs the MusicKit App Service turned on for com.kruswicki.homepad in the Apple Developer portal. Your synced library still plays."
         case .notAuthorized(let canAsk):
             canAsk
                 ? "Allow HomePad to use Media and Apple Music to play your music here."

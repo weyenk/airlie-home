@@ -23,7 +23,7 @@ public final class PhoneCalendarsClient: PhoneCalendarsService, PhoneVisitPart {
     @ObservationIgnored var cache = PhoneCalendarsCache()
     /// Every write to the cache, in order, so a save never lands after the
     /// delete that forgets a person.
-    @ObservationIgnored let cacheQueue = DispatchQueue(label: "com.ksha23.homepad.phonecalendars.cache", qos: .utility)
+    @ObservationIgnored let cacheQueue = DispatchQueue(label: "com.kruswicki.homepad.phonecalendars.cache", qos: .utility)
     /// What this visit holds of the person's calendars.
     @ObservationIgnored var state: CalendarVisitState?
     @ObservationIgnored var calendar = Calendar.current

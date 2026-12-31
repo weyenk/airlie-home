@@ -76,7 +76,7 @@ struct PhoneCalendarsCache: Sendable {
     private let files: SealedMemberFiles
 
     init(directory: URL = PhoneCalendarsCache.defaultDirectory,
-         keychain: any SecretStore = KeychainStore(service: "com.ksha23.homepad.phonecalendars", synchronizable: false)) {
+         keychain: any SecretStore = KeychainStore(service: "com.kruswicki.homepad.phonecalendars", synchronizable: false)) {
         files = SealedMemberFiles(directory: directory, keychain: keychain)
     }
 

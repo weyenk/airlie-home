@@ -4,7 +4,7 @@ import SwiftUI
 
 /// The AI assistant: any provider (Apple on device, OpenAI, Claude, Gemini,
 /// Grok, Meta Muse, Mistral, DeepSeek, Groq, Perplexity, OpenRouter, Ollama,
-/// LM Studio), tool calling over the registry, voice in and out, the Siri-style
+/// LM Studio, oMLX), tool calling over the registry, voice in and out, the Siri-style
 /// overlay, the Assistant app and the AI Assistant settings pane.
 public enum AssistantModule: HomePadModule {
     public static let id = "assistant"

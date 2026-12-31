@@ -5,7 +5,7 @@ import Foundation
 /// key is saved, or type any model ID.
 public enum ProviderCatalog {
     public static let all: [ProviderDescriptor] = [
-        apple, openAI, anthropic, gemini, xAI, meta, mistral, deepSeek, groq, perplexity, openRouter, ollama, lmStudio,
+        apple, openAI, anthropic, gemini, xAI, meta, mistral, deepSeek, groq, perplexity, openRouter, ollama, lmStudio, omlx,
     ]
 
     public static func descriptor(_ id: String) -> ProviderDescriptor? {
@@ -112,5 +112,14 @@ public enum ProviderCatalog {
         systemImage: "laptopcomputer", wireFormat: .openAIChat,
         defaultBaseURL: URL(string: "http://localhost:1234/v1"), defaultModel: "openai/gpt-oss-20b",
         requiresAPIKey: false, allowsCustomBaseURL: true
+    )
+
+    // oMLX serves whatever MLX models are installed on the Mac, so the default
+    // is a small starting point; the settings sheet loads the server's live list.
+    static let omlx = ProviderDescriptor(
+        id: "omlx", displayName: "oMLX", summary: "MLX models on an Apple Silicon Mac. Enter its network address.",
+        systemImage: "memorychip", wireFormat: .openAIChat,
+        defaultBaseURL: URL(string: "http://localhost:8000/v1"), defaultModel: "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+        requiresAPIKey: false, optionalAPIKey: true, allowsCustomBaseURL: true
     )
 }

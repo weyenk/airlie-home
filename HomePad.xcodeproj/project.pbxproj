@@ -144,7 +144,7 @@
 		1E5D64009A498AC67E756FDA /* SettingsDialogUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsDialogUITests.swift; sourceTree = "<group>"; };
 		23350156ED19840EEEB226D5 /* TimerLiveActivityWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerLiveActivityWidget.swift; sourceTree = "<group>"; };
 		307D4D038B79DED9C016E09B /* WatchLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchLink.swift; sourceTree = "<group>"; };
-		30F692BB05B6ECB29F5229A5 /* HomePad.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = HomePad.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		30F692BB05B6ECB29F5229A5 /* HomePad.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HomePad.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		31B49DD11ED7D50F1EC293E6 /* HomePadKitchen */ = {isa = PBXFileReference; lastKnownFileType = folder; name = HomePadKitchen; path = Packages/HomePadKitchen; sourceTree = SOURCE_ROOT; };
 		37F56F137368255E778A2DFA /* HomePadWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomePadWatchApp.swift; sourceTree = "<group>"; };
 		3830C80E9A1B0FE054D3B3BE /* FaceEditUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FaceEditUITests.swift; sourceTree = "<group>"; };
@@ -181,10 +181,10 @@
 		A51BB94FB250E43FF1EE5D5C /* ShareComposeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareComposeView.swift; sourceTree = "<group>"; };
 		A7B0AA2757CC6FD50614E599 /* HomePadShell */ = {isa = PBXFileReference; lastKnownFileType = folder; name = HomePadShell; path = Packages/HomePadShell; sourceTree = SOURCE_ROOT; };
 		ADFA14A337FDB910BA0A6B81 /* FacesPerfUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FacesPerfUITests.swift; sourceTree = "<group>"; };
-		B1388869AE95218CF03B6301 /* HomePadShare.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = HomePadShare.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		B1388869AE95218CF03B6301 /* HomePadShare.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = HomePadShare.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		B4A4F76ED227AAE2DC036353 /* HomePadPersonal */ = {isa = PBXFileReference; lastKnownFileType = folder; name = HomePadPersonal; path = Packages/HomePadPersonal; sourceTree = SOURCE_ROOT; };
 		BD126A53431FA2C464DC682D /* HomePadUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = HomePadUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		C22E0687DB1527764DFB0ACB /* HomePadWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = HomePadWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		C22E0687DB1527764DFB0ACB /* HomePadWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = HomePadWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		C4654DB10164D9F1D8C0CB02 /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
 		CF20F9A2D571DA7D49A7652A /* WatchGlanceViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchGlanceViews.swift; sourceTree = "<group>"; };
 		DBFCAB0501EC01BA03DE403C /* ReadmeShotsUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadmeShotsUITests.swift; sourceTree = "<group>"; };
@@ -546,27 +546,23 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 1430;
+				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					03B5D0601286F7D39669FE69 = {
-						DevelopmentTeam = 35UB6472YK;
+						DevelopmentTeam = K9BGQ32P5T;
 						ProvisioningStyle = Automatic;
 						TestTargetID = F45A093808E3271E4420296D;
 					};
 					3505EAE6BAC880BA4617CEEB = {
-						DevelopmentTeam = 35UB6472YK;
 						ProvisioningStyle = Automatic;
 					};
 					6E7EFAFF311605A7853E8227 = {
-						DevelopmentTeam = 35UB6472YK;
 						ProvisioningStyle = Automatic;
 					};
 					6FB2E096745E25237EE3FA72 = {
-						DevelopmentTeam = 35UB6472YK;
 						ProvisioningStyle = Automatic;
 					};
 					F45A093808E3271E4420296D = {
-						DevelopmentTeam = 35UB6472YK;
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -739,12 +735,13 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = App/HomePad.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_TEAM = H4UA7XY5T2;
 				INFOPLIST_FILE = App/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.ksha23.homepad;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kruswicki.homepad;
 				PRODUCT_NAME = HomePad;
 				SDKROOT = iphoneos;
 				SUPPORTS_MACCATALYST = NO;
@@ -757,13 +754,14 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = Extensions/HomePadWidgets/HomePadWidgets.entitlements;
+				DEVELOPMENT_TEAM = H4UA7XY5T2;
 				INFOPLIST_FILE = Extensions/HomePadWidgets/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.ksha23.homepad.widgets;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kruswicki.homepad.widgets;
 				PRODUCT_NAME = HomePadWidgets;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
@@ -808,7 +806,7 @@
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = dwarf;
-				DEVELOPMENT_TEAM = 35UB6472YK;
+				DEVELOPMENT_TEAM = K9BGQ32P5T;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -849,7 +847,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.ksha23.homepad.uitests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kruswicki.homepad.uitests;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_TARGET_NAME = HomePad;
@@ -860,8 +858,9 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				DEVELOPMENT_TEAM = H4UA7XY5T2;
 				INFOPLIST_FILE = Watch/Info.plist;
-				PRODUCT_BUNDLE_IDENTIFIER = com.ksha23.homepad.watchkitapp;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kruswicki.homepad.watchkitapp;
 				PRODUCT_NAME = HomePadWatch;
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
@@ -874,13 +873,14 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = Extensions/HomePadShare/HomePadShare.entitlements;
+				DEVELOPMENT_TEAM = H4UA7XY5T2;
 				INFOPLIST_FILE = Extensions/HomePadShare/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.ksha23.homepad.share;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kruswicki.homepad.share;
 				PRODUCT_NAME = HomePadShare;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
@@ -892,13 +892,14 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = Extensions/HomePadShare/HomePadShare.entitlements;
+				DEVELOPMENT_TEAM = H4UA7XY5T2;
 				INFOPLIST_FILE = Extensions/HomePadShare/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.ksha23.homepad.share;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kruswicki.homepad.share;
 				PRODUCT_NAME = HomePadShare;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
@@ -910,13 +911,14 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = Extensions/HomePadWidgets/HomePadWidgets.entitlements;
+				DEVELOPMENT_TEAM = H4UA7XY5T2;
 				INFOPLIST_FILE = Extensions/HomePadWidgets/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.ksha23.homepad.widgets;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kruswicki.homepad.widgets;
 				PRODUCT_NAME = HomePadWidgets;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
@@ -961,7 +963,7 @@
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEVELOPMENT_TEAM = 35UB6472YK;
+				DEVELOPMENT_TEAM = K9BGQ32P5T;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -992,12 +994,13 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = App/HomePad.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_TEAM = H4UA7XY5T2;
 				INFOPLIST_FILE = App/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.ksha23.homepad;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kruswicki.homepad;
 				PRODUCT_NAME = HomePad;
 				SDKROOT = iphoneos;
 				SUPPORTS_MACCATALYST = NO;
@@ -1016,7 +1019,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.ksha23.homepad.uitests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kruswicki.homepad.uitests;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_TARGET_NAME = HomePad;
@@ -1027,8 +1030,9 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				DEVELOPMENT_TEAM = H4UA7XY5T2;
 				INFOPLIST_FILE = Watch/Info.plist;
-				PRODUCT_BUNDLE_IDENTIFIER = com.ksha23.homepad.watchkitapp;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kruswicki.homepad.watchkitapp;
 				PRODUCT_NAME = HomePadWatch;
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;

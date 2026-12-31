@@ -14,10 +14,17 @@ final class NaturalVoiceModel {
         case downloading(Double)
         case ready
         case failed(String)
+        /// A load on an earlier launch crashed the app: this device cannot run
+        /// the model (its GPU cannot compile the MLX kernels), so the Apple
+        /// voice speaks. Someone can still ask for another try.
+        case crashed
     }
 
     private(set) var state: State = .missing
     let fileURL: URL
+    /// Set from the moment a load starts until it ends: a crash mid-load leaves
+    /// it behind, and the next launch reads it instead of crashing again.
+    let markerURL: URL
     /// Called once a download has finished and checked out.
     @ObservationIgnored var onReady: (() -> Void)?
 
@@ -32,13 +39,16 @@ final class NaturalVoiceModel {
         let base = folder ?? FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
             .appendingPathComponent("Voices", isDirectory: true)
         fileURL = base.appendingPathComponent("kokoro-v1_0.safetensors")
-        if Self.looksComplete(fileURL) { state = .ready }
+        markerURL = base.appendingPathComponent("natural-load.attempted")
+        if Self.looksComplete(fileURL) {
+            state = FileManager.default.fileExists(atPath: markerURL.path) ? .crashed : .ready
+        }
     }
 
     /// Starts the download unless the model is here or already coming.
     func downloadIfNeeded() {
         switch state {
-        case .ready, .downloading: return
+        case .ready, .downloading, .crashed: return
         case .missing, .failed: break
         }
         state = .downloading(0)
@@ -53,6 +63,25 @@ final class NaturalVoiceModel {
             }
             self.download = nil
         }
+    }
+
+    /// Marks the start of a load. A crash before the load ends leaves the marker
+    /// behind, so the next launch sees `.crashed` instead of trying the load again.
+    func beginLoadAttempt() {
+        try? Data().write(to: markerURL)
+    }
+
+    /// The load ran to its end, success or thrown error, so no crash is in play:
+    /// drop the marker.
+    func finishLoadAttempt() {
+        try? FileManager.default.removeItem(at: markerURL)
+    }
+
+    /// Someone asked for another try after a crash: forget the marker and read
+    /// the state from the file again.
+    func clearCrash() {
+        try? FileManager.default.removeItem(at: markerURL)
+        state = Self.looksComplete(fileURL) ? .ready : .missing
     }
 
     private func fetch() async throws {

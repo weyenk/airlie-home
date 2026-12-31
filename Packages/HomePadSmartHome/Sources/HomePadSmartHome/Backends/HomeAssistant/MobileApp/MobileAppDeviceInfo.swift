@@ -32,7 +32,7 @@ struct MobileAppDeviceInfo: Equatable, Sendable {
         let fallbackModel = "Mac"
         #endif
         return MobileAppDeviceInfo(
-            appID: bundle.bundleIdentifier ?? "com.ksha23.homepad",
+            appID: bundle.bundleIdentifier ?? "com.kruswicki.homepad",
             appName: "HomePad",
             appVersion: bundle.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0",
             manufacturer: "Apple",

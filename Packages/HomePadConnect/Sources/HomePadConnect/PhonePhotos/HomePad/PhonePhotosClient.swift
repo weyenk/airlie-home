@@ -20,7 +20,7 @@ public final class PhonePhotosClient: PhonePhotosService, PhoneVisitPart {
     @ObservationIgnored var cache = PhonePhotosCache()
     /// Every write to the cache, in order, so a save never lands after the
     /// delete that forgets a person.
-    @ObservationIgnored let cacheQueue = DispatchQueue(label: "com.ksha23.homepad.phonephotos.cache", qos: .utility)
+    @ObservationIgnored let cacheQueue = DispatchQueue(label: "com.kruswicki.homepad.phonephotos.cache", qos: .utility)
     /// What this visit holds of the person's photos.
     @ObservationIgnored var state: PhotoVisitState?
     @ObservationIgnored let log = Log.make("PhonePhotos")

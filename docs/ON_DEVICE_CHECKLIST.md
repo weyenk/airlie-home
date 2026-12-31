@@ -16,7 +16,7 @@ Everything below builds, passes its unit tests, and was checked in the iPad simu
 
 ### Shell and kiosk
 - Brightness ramps and restore (the simulator ignores brightness), and how night mode feels in a dark bedroom.
-- Guided Access, and the Single App Mode button on a supervised iPad with an MDM profile allowing `com.ksha23.homepad`.
+- Guided Access, and the Single App Mode button on a supervised iPad with an MDM profile allowing `com.kruswicki.homepad`.
 - Edge swipes with real fingers, with and without Guided Access.
 - The system volume slider and AirPlay picker in Control Center.
 - Face ID sheets for admin panes and the recognition gate.
@@ -47,7 +47,7 @@ Everything below builds, passes its unit tests, and was checked in the iPad simu
 
 ### Audio
 - Multi-room AirPlay 2 with first and second generation HomePods, HomePod minis and Sonos.
-- Apple Music following HomePad's AirPlay route. Requires turning on MusicKit for `com.ksha23.homepad` in the Developer portal first.
+- Apple Music following HomePad's AirPlay route. Requires turning on MusicKit for `com.kruswicki.homepad` in the Developer portal first.
 - Sleep sounds to AirPods and AirPlay, and their behavior when AirPods disconnect.
 - Shazam from the shared microphone.
 - Playing on a HomePod or Sonos through Music Assistant.

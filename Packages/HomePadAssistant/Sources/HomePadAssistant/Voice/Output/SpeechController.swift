@@ -27,12 +27,67 @@ final class SpeechController {
     @ObservationIgnored private let audioSession: AudioSessionCoordinator
     /// OpenAI address and key when OpenAI voices are chosen and a key exists.
     @ObservationIgnored private let cloudCredentials: @MainActor () -> (URL, String)?
+    /// The server voice's provider address and key; a local server may have none.
+    @ObservationIgnored private let remoteCredentials: @MainActor () -> (URL, String?)?
     private static let owner = "assistant.speech"
 
-    init(settings: SettingsStore, audioSession: AudioSessionCoordinator, cloudCredentials: @escaping @MainActor () -> (URL, String)?) {
+    /// Where the server's speech model stands while Natural runs on a server.
+    enum RemoteVoiceState: Equatable {
+        /// No provider chosen, or nothing looked up yet.
+        case idle
+        case checking
+        case found(String)
+        /// The server serves no speech model.
+        case none
+        /// The server could not be asked, with the reason for the status line.
+        case unreachable(String)
+    }
+
+    /// The server's speech model, for the Settings status line and the router.
+    private(set) var remoteVoiceState: RemoteVoiceState = .idle
+    @ObservationIgnored private var remoteLookup: Task<Void, Never>?
+
+    init(settings: SettingsStore, audioSession: AudioSessionCoordinator,
+         cloudCredentials: @escaping @MainActor () -> (URL, String)?,
+         remoteCredentials: @escaping @MainActor () -> (URL, String?)?) {
         self.settings = settings
         self.audioSession = audioSession
         self.cloudCredentials = cloudCredentials
+        self.remoteCredentials = remoteCredentials
+    }
+
+    /// Resolves the server's speech model: a hand-typed ID wins, else the server's
+    /// model list is asked once. The answer needs a network round trip, so Settings
+    /// calls this when the toggle, provider or model field changes.
+    func refreshRemoteVoiceModel() {
+        guard let (url, key) = remoteCredentials() else {
+            remoteVoiceState = .idle
+            return
+        }
+        let typed = settings[AssistantSettings.voiceServerModel].trimmingCharacters(in: .whitespacesAndNewlines)
+        if !typed.isEmpty {
+            remoteVoiceState = .found(typed)
+            return
+        }
+        guard remoteLookup == nil else { return }
+        remoteVoiceState = .checking
+        remoteLookup = Task { [weak self] in
+            let result = await RemoteVoiceDiscovery.lookup(baseURL: url, apiKey: key, transport: URLSessionTransport())
+            guard let self, !Task.isCancelled else { return }
+            self.remoteLookup = nil
+            switch result {
+            case .model(let id): self.remoteVoiceState = .found(id)
+            case .noSpeechModel: self.remoteVoiceState = .none
+            case .unreachable(let message): self.remoteVoiceState = .unreachable(message)
+            }
+        }
+    }
+
+    /// The chosen server changed: forget its model and look again.
+    func remoteProviderChanged() {
+        remoteLookup?.cancel()
+        remoteLookup = nil
+        refreshRemoteVoiceModel()
     }
 
     /// Queues a sentence. Answer Markdown (the bold key facts) is dropped, so no voice reads asterisks.
@@ -97,15 +152,25 @@ final class SpeechController {
     /// The simulator has no GPU for it and keeps the Apple voice.
     func prepareNaturalVoice() {
         #if !targetEnvironment(simulator)
-        guard settings[AssistantSettings.voiceEngine] == .natural, !isNaturalLoaded, naturalLoad == nil else { return }
+        // On a server, the voice never loads here: no download, no GPU, no crash.
+        guard settings[AssistantSettings.voiceEngine] == .natural,
+              !settings[AssistantSettings.voiceServerOn],
+              !isNaturalLoaded, naturalLoad == nil else { return }
         naturalModel.onReady = { [weak self] in self?.prepareNaturalVoice() }
         guard naturalModel.state == .ready else {
-            naturalModel.downloadIfNeeded()
+            // A load that crashed the app leaves this device alone: the Apple
+            // voice speaks, and Settings offers another try.
+            if naturalModel.state != .crashed { naturalModel.downloadIfNeeded() }
             return
         }
         let modelURL = naturalModel.fileURL
+        // The marker survives a crash mid-load, so the next launch knows this
+        // device could not run the model instead of crashing again.
+        naturalModel.beginLoadAttempt()
         naturalLoad = Task { [weak self, kokoro] in
             let loaded = (try? await kokoro.load(modelURL: modelURL)) != nil
+            // The load ran to its end, so no crash is in play: drop the marker.
+            self?.naturalModel.finishLoadAttempt()
             self?.isNaturalLoaded = loaded
             self?.naturalLoad = nil
         }
@@ -128,9 +193,28 @@ final class SpeechController {
         if settings[AssistantSettings.voiceEngine] == .openAI, let (url, key) = cloudCredentials() {
             return CloudSpeechOutput(baseURL: url, apiKey: key, voice: settings[AssistantSettings.cloudVoice])
         }
+        if let remote = remoteIfReady() { return remote }
         if let natural = naturalIfReady() { return natural }
         system.voiceIdentifier = settings[AssistantSettings.voiceIdentifier]
         system.rate = settings[AssistantSettings.speakingRate]
         return system
+    }
+
+    /// The server's Kokoro voice when Natural runs on a server and its speech model
+    /// is known. Nil falls through to the device or the Apple voice; a first ask
+    /// with nothing resolved yet starts the lookup, so later sentences can use it.
+    private func remoteIfReady() -> RemoteSpeechOutput? {
+        guard settings[AssistantSettings.voiceEngine] == .natural,
+              settings[AssistantSettings.voiceServerOn],
+              let (url, key) = remoteCredentials() else { return nil }
+        guard case .found(let model) = remoteVoiceState else {
+            if remoteVoiceState == .idle { refreshRemoteVoiceModel() }
+            return nil
+        }
+        return RemoteSpeechOutput(
+            baseURL: url, apiKey: key, model: model,
+            voiceKey: settings[AssistantSettings.naturalVoice].fileKey,
+            speed: settings[AssistantSettings.speakingRate].multiplier
+        )
     }
 }

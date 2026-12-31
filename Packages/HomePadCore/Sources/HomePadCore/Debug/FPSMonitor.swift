@@ -48,7 +48,7 @@ public final class FPSMonitor: ObservableObject {
     private var sessions: [String: Session] = [:]
     private var displayLink: CADisplayLink?
     private var nominalInterval: CFTimeInterval = 1.0 / 120.0
-    private let logger = Logger(subsystem: "com.ksha23.homepad", category: "Performance")
+    private let logger = Logger(subsystem: "com.kruswicki.homepad", category: "Performance")
     private let trace = DebugTrace(file: "fps-trace.txt", argument: "HomePadAudioTrace")
 
     private init() {}

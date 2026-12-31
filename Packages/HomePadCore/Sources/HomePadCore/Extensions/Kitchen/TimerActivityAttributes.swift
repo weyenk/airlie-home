@@ -71,7 +71,7 @@ public struct TimerActivityAttributes: ActivityAttributes {
     // MARK: Shared snapshot for widgets
 
     /// App Group shared by the app and the widget extension.
-    public static let appGroup = "group.com.ksha23.homepad"
+    public static let appGroup = "group.com.kruswicki.homepad"
     /// UserDefaults key (in the App Group) holding the latest `ContentState` as JSON.
     public static let snapshotKey = "kitchen.timers.snapshot"
     /// WidgetKit kind of the Home Screen timers widget, for timeline reloads.

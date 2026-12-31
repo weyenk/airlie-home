@@ -8,7 +8,7 @@ root=${0:A:h:h}
 app="$root/.build/DerivedData/Build/Products/Debug-iphonesimulator/HomePad.app"
 xcrun simctl boot "$sim" 2>/dev/null || true
 xcrun simctl install "$sim" "$app"
-xcrun simctl launch --terminate-running-process "$sim" com.ksha23.homepad "$@" >/dev/null
+xcrun simctl launch --terminate-running-process "$sim" com.kruswicki.homepad "$@" >/dev/null
 sleep ${HOMEPAD_SHOT_DELAY:-4}
 xcrun simctl io "$sim" screenshot "$out" >/dev/null 2>&1
 echo "$out"

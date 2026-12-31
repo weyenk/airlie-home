@@ -4,7 +4,7 @@ import HomePadCore
 import Observation
 
 /// Mirrors the Family Board to the iCloud private database (container
-/// `iCloud.com.ksha23.homepad`, custom zone "FamilyBoard") so devices signed in
+/// `iCloud.com.kruswicki.homepad`, custom zone "FamilyBoard") so devices signed in
 /// to the same Apple Account share notes even when they are not on the same Wi-Fi.
 ///
 /// It never blocks the board: with no iCloud account, no entitlement or no
@@ -29,7 +29,7 @@ public final class CloudBoardSync {
         }
     }
 
-    public static let containerID = "iCloud.com.ksha23.homepad"
+    public static let containerID = "iCloud.com.kruswicki.homepad"
     public private(set) var status = Status.off
 
     /// Called with every note fetched from iCloud.

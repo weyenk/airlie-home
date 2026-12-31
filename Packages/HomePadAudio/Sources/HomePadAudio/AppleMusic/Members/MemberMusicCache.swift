@@ -83,7 +83,7 @@ struct MemberMusicCache: Sendable {
     private let keychain: any MemberMusicSecrets
 
     init(directory: URL = MemberMusicCache.defaultDirectory,
-         keychain: any MemberMusicSecrets = KeychainStore(service: "com.ksha23.homepad.music.cache", synchronizable: false,
+         keychain: any MemberMusicSecrets = KeychainStore(service: "com.kruswicki.homepad.music.cache", synchronizable: false,
                                                            thisDeviceOnly: true)) {
         self.directory = directory
         self.keychain = keychain

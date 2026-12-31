@@ -52,7 +52,7 @@ final class FakeMobileAppTransport: MobileAppTransport {
 }
 
 extension MobileAppDeviceInfo {
-    static let test = MobileAppDeviceInfo(appID: "com.ksha23.homepad", appName: "HomePad", appVersion: "1.4",
+    static let test = MobileAppDeviceInfo(appID: "com.kruswicki.homepad", appName: "HomePad", appVersion: "1.4",
                                           manufacturer: "Apple", model: "iPad16,3", osName: "iPadOS", osVersion: "26.1")
 }
 

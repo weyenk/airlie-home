@@ -45,13 +45,13 @@ struct GuidedAccessSection: View {
                 Autonomous Single App Mode lets HomePad lock itself in with no triple-click, \
                 and come back after a restart. iPadOS only allows it on a supervised iPad \
                 with a configuration profile whose autonomousSingleAppModePermittedAppIDs \
-                restriction lists com.ksha23.homepad.
+                restriction lists com.kruswicki.homepad.
                 """)
                 NumberedSteps(steps: [
                     "On a Mac, install Apple Configurator from the App Store.",
                     "Back up the iPad, then connect it with a cable.",
                     "In Apple Configurator choose Prepare, pick Manual Configuration and turn on Supervise Devices. This erases the iPad.",
-                    "Install a profile with the restriction above, from Apple Configurator or from any MDM service.",
+                    "Install a profile with the restriction above — docs/homepad-kiosk.mobileconfig in the HomePad repo works — from Apple Configurator or from any MDM service.",
                     "Install HomePad again, then tap Start Autonomous Single App Mode here.",
                 ])
             }

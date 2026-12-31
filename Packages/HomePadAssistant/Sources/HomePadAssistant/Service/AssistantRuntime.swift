@@ -53,11 +53,23 @@ public final class AssistantRuntime: AssistantService {
         services.household.onMemberIDChange { [weak history] old, new in history?.moveMember(from: old, to: new) }
         self.toolContext = ToolContext(services: services, registry: registry, confirmations: confirmations)
         let providers = ProviderStore(settings: services.settings, keychain: services.keychain)
-        self.speech = SpeechController(settings: services.settings, audioSession: services.audioSession) {
-            let openAI = ProviderCatalog.openAI
-            guard let key = providers.apiKey(for: openAI), let url = providers.baseURL(for: openAI) else { return nil }
-            return (url, key)
-        }
+        self.speech = SpeechController(
+            settings: services.settings,
+            audioSession: services.audioSession,
+            cloudCredentials: {
+                let openAI = ProviderCatalog.openAI
+                guard let key = providers.apiKey(for: openAI), let url = providers.baseURL(for: openAI) else { return nil }
+                return (url, key)
+            },
+            remoteCredentials: {
+                // The voice server is a chat provider: same address and key, but
+                // a local server may have no key at all.
+                let id = services.settings[AssistantSettings.voiceServerProvider]
+                guard let descriptor = ProviderCatalog.descriptor(id),
+                      let url = providers.baseURL(for: descriptor) else { return nil }
+                return (url, providers.apiKey(for: descriptor))
+            }
+        )
         self.wake = WakeWordMonitor(services: services)
         self.bargeIn = BargeInMonitor(services: services)
     }
