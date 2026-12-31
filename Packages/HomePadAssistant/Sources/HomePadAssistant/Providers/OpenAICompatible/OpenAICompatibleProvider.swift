@@ -2,7 +2,7 @@ import Foundation
 import HomePadCore
 
 /// One client for every OpenAI-compatible endpoint: OpenAI, xAI, Mistral,
-/// DeepSeek, Groq, Perplexity, OpenRouter, Ollama, LM Studio and custom servers.
+/// DeepSeek, Groq, Perplexity, OpenRouter, Ollama, LM Studio, oMLX and custom servers.
 public struct OpenAICompatibleProvider: HTTPChatProvider {
     public let config: ProviderConfig
     let transport: HTTPTransport

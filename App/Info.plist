@@ -27,7 +27,7 @@
 	<array>
 		<dict>
 			<key>CFBundleURLName</key>
-			<string>com.ksha23.homepad</string>
+			<string>com.kruswicki.homepad</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>homepad</string>
@@ -96,10 +96,10 @@
 	<true/>
 	<key>NSUserActivityTypes</key>
 	<array>
-		<string>com.ksha23.homepad.recipe</string>
-		<string>com.ksha23.homepad.nowplaying</string>
-		<string>com.ksha23.homepad.assistant</string>
-		<string>com.ksha23.homepad.camera</string>
+		<string>com.kruswicki.homepad.recipe</string>
+		<string>com.kruswicki.homepad.nowplaying</string>
+		<string>com.kruswicki.homepad.assistant</string>
+		<string>com.kruswicki.homepad.camera</string>
 	</array>
 	<key>PHPhotoLibraryPreventAutomaticLimitedAccessAlert</key>
 	<true/>

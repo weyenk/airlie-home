@@ -32,13 +32,14 @@ class Generator {
     numKernels = resblockKernelSizes.count
     numUpsamples = upsampleRates.count
 
-    let upsampleScaleNum = MLX.product(MLXArray(upsampleRates)) * genIstftHopSize
-    let upsampleScaleNumVal: Int = upsampleScaleNum.item()
+    // Plain integer math: MLX.product on an int array dispatches a GPU reduce
+    // kernel that fails to compile on older GPUs (A12X), crashing the app.
+    let upsampleScaleNumVal = upsampleRates.reduce(1, *) * genIstftHopSize
 
     mSource = SourceModuleHnNSF(
       weights: weights,
       samplingRate: KokoroTTS.Constants.samplingRate,
-      upsampleScale: upsampleScaleNum.item(),
+      upsampleScale: Float(upsampleScaleNumVal),
       harmonicNum: 8,
       voicedThreshold: 10
     )
@@ -79,7 +80,7 @@ class Generator {
 
       let cCur = ch
       if i + 1 < upsampleRates.count {
-        let strideF0: Int = MLX.product(MLXArray(upsampleRates)[(i + 1)...]).item()
+        let strideF0: Int = upsampleRates[(i + 1)...].reduce(1, *)
         noiseConvs.append(
           Conv1dInference(
             inputChannels: genIstftNFft + 2,

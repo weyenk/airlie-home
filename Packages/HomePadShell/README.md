@@ -221,7 +221,7 @@ All of these keep working for other modules' screenshots. Any navigation argumen
 ## Needs real-device testing
 
 - Brightness ramps and restore (`UIScreen.brightness` does nothing in the simulator), and how they feel at night.
-- Idle timer, Guided Access, and `requestGuidedAccessSession` on a supervised iPad with an MDM profile allowing `com.ksha23.homepad`.
+- Idle timer, Guided Access, and `requestGuidedAccessSession` on a supervised iPad with an MDM profile allowing `com.kruswicki.homepad`.
 - Edge swipes with `defersSystemGestures`, with and without Guided Access, and the passive touch observer with real fingers. Over a cover (Music's player) too, which asks for the same deferral itself (`coverHomeBar()`).
 - `MPVolumeView` and the AirPlay picker (the simulator shows no slider). Whether `MPVolumeView` still draws its own route button next to `AVRoutePickerView`.
 - Face ID sheets for admin panes and the recognition gate, and Use Personal Device with a real iPhone.

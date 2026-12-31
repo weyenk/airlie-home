@@ -13,7 +13,7 @@
 set -u
 sim=$1
 out=$2
-bundle=com.ksha23.homepad
+bundle=com.kruswicki.homepad
 # Seconds the app waits on the Home Screen before Faces opens, for Instruments to attach.
 delay=15
 

@@ -19,7 +19,7 @@ enum ProximityWake {
     static let wake = CBUUID(string: "8F3C4A53-2D61-4E8B-9C6A-6B1F0E7D4A21")
     static let hello = CBUUID(string: "8F3C4A54-2D61-4E8B-9C6A-6B1F0E7D4A21")
     /// So iOS can hand the phone's Bluetooth state back after it ended the app.
-    static let restoreIdentifier = "com.ksha23.homepad.wake"
+    static let restoreIdentifier = "com.kruswicki.homepad.wake"
     static let tagLength = 16
 
     /// Splits a `hello` write into its tags.

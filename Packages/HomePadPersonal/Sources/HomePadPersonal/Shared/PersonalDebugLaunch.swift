@@ -13,7 +13,7 @@ import HomePadCore
 ///                                          or none) for whoever is active a second after launch
 ///     -HomePadSeedCalendars YES            simulator: turn demo data off and add real "Canvas" and
 ///                                          "Family" calendars (grant access first with
-///                                          `xcrun simctl privacy <sim> grant calendar com.ksha23.homepad`)
+///                                          `xcrun simctl privacy <sim> grant calendar com.kruswicki.homepad`)
 ///     -HomePadPhotosAlbum "Summer Trips"   open Photos on an album, by title or kind (library, favorites)
 ///     -HomePadPhotosSlideshow YES          start the Photos slideshow
 ///     -HomePadPhotosViewer 5               with -HomePadPhotosAlbum, open that album's fifth photo full screen

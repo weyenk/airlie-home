@@ -3,7 +3,7 @@
 name: HomePad
 
 options:
-  bundleIdPrefix: com.ksha23
+  bundleIdPrefix: com.kruswicki
   deploymentTarget:
     iOS: "26.0"
   createIntermediateGroups: true
@@ -12,7 +12,7 @@ options:
 
 settings:
   base:
-    DEVELOPMENT_TEAM: 35UB6472YK
+    DEVELOPMENT_TEAM: K9BGQ32P5T
     CODE_SIGN_STYLE: Automatic
     SWIFT_VERSION: "5.0"
     MARKETING_VERSION: "0.1.0"
@@ -62,7 +62,7 @@ targets:
       - target: HomePadWatch
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.ksha23.homepad
+        PRODUCT_BUNDLE_IDENTIFIER: com.kruswicki.homepad
         PRODUCT_NAME: HomePad
         TARGETED_DEVICE_FAMILY: "1,2"
         SUPPORTS_MACCATALYST: NO
@@ -129,12 +129,12 @@ targets:
         NSFaceIDUsageDescription: HomePad uses Face ID to unlock settings for household admins.
         NSAlarmKitUsageDescription: HomePad uses alarms so your wake-up alarms and kitchen timers ring even when the app is in the background.
         NSUserActivityTypes:
-          - com.ksha23.homepad.recipe
-          - com.ksha23.homepad.nowplaying
-          - com.ksha23.homepad.assistant
-          - com.ksha23.homepad.camera
+          - com.kruswicki.homepad.recipe
+          - com.kruswicki.homepad.nowplaying
+          - com.kruswicki.homepad.assistant
+          - com.kruswicki.homepad.camera
         CFBundleURLTypes:
-          - CFBundleURLName: com.ksha23.homepad
+          - CFBundleURLName: com.kruswicki.homepad
             CFBundleURLSchemes:
               - homepad
         LSApplicationQueriesSchemes:
@@ -152,12 +152,12 @@ targets:
         com.apple.developer.homekit: true
         com.apple.developer.weatherkit: true
         com.apple.developer.icloud-container-identifiers:
-          - iCloud.com.ksha23.homepad
+          - iCloud.com.kruswicki.homepad
         com.apple.developer.icloud-services:
           - CloudKit
         com.apple.developer.ubiquity-kvstore-identifier: $(TeamIdentifierPrefix)$(CFBundleIdentifier)
         com.apple.security.application-groups:
-          - group.com.ksha23.homepad
+          - group.com.kruswicki.homepad
         aps-environment: development
 
   HomePadWidgets:
@@ -171,7 +171,7 @@ targets:
       - sdk: SwiftUI.framework
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.ksha23.homepad.widgets
+        PRODUCT_BUNDLE_IDENTIFIER: com.kruswicki.homepad.widgets
         PRODUCT_NAME: HomePadWidgets
         TARGETED_DEVICE_FAMILY: "1,2"
         SKIP_INSTALL: YES
@@ -187,7 +187,7 @@ targets:
       path: Extensions/HomePadWidgets/HomePadWidgets.entitlements
       properties:
         com.apple.security.application-groups:
-          - group.com.ksha23.homepad
+          - group.com.kruswicki.homepad
 
   HomePadShare:
     type: app-extension
@@ -199,7 +199,7 @@ targets:
       - package: HomePadUI
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.ksha23.homepad.share
+        PRODUCT_BUNDLE_IDENTIFIER: com.kruswicki.homepad.share
         PRODUCT_NAME: HomePadShare
         TARGETED_DEVICE_FAMILY: "1,2"
         SKIP_INSTALL: YES
@@ -221,7 +221,7 @@ targets:
       path: Extensions/HomePadShare/HomePadShare.entitlements
       properties:
         com.apple.security.application-groups:
-          - group.com.ksha23.homepad
+          - group.com.kruswicki.homepad
 
   HomePadWatch:
     type: application
@@ -231,7 +231,7 @@ targets:
       - path: Watch
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.ksha23.homepad.watchkitapp
+        PRODUCT_BUNDLE_IDENTIFIER: com.kruswicki.homepad.watchkitapp
         PRODUCT_NAME: HomePadWatch
         SKIP_INSTALL: YES
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
@@ -242,7 +242,7 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         WKApplication: true
-        WKCompanionAppBundleIdentifier: com.ksha23.homepad
+        WKCompanionAppBundleIdentifier: com.kruswicki.homepad
         NSMicrophoneUsageDescription: HomePad records short intercom messages on your watch and sends them to your HomePads through your iPhone.
 
   HomePadUITests:
@@ -256,7 +256,7 @@ targets:
       base:
         TEST_TARGET_NAME: HomePad
         GENERATE_INFOPLIST_FILE: YES
-        PRODUCT_BUNDLE_IDENTIFIER: com.ksha23.homepad.uitests
+        PRODUCT_BUNDLE_IDENTIFIER: com.kruswicki.homepad.uitests
 
 schemes:
   HomePad:
@@ -264,7 +264,7 @@ schemes:
       targets:
         HomePad: all
     run:
-      config: Debug
+      config: Release
     test:
       config: Debug
       targets:

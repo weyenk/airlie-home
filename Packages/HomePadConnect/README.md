@@ -243,7 +243,7 @@ The iPad plays Apple Music only through its own Apple Account, and no app can si
 1. Link the iPhone to themselves in the HomePad's remote (Unlock With This iPhone, above).
 2. Turn on **Show my Apple Music on Kitchen** in the Use My Apple Music card (`AppleMusicCard`), under Show My Photos. iOS asks for Apple Music access the first time.
 
-The card says what it does, that plays there count toward the iPad's Apple Music account and not theirs, that songs they uploaded cannot play there, and that the token goes over the home network only, stays on that iPad and is deleted when they turn it off. It notes when Sync Library is off, since then the HomePad sees no library. Kyle has nothing else to do beyond what Apple Music on the iPad already needs: the MusicKit App Service on for `com.ksha23.homepad`, which makes the developer token on both devices.
+The card says what it does, that plays there count toward the iPad's Apple Music account and not theirs, that songs they uploaded cannot play there, and that the token goes over the home network only, stays on that iPad and is deleted when they turn it off. It notes when Sync Library is off, since then the HomePad sees no library. Kyle has nothing else to do beyond what Apple Music on the iPad already needs: the MusicKit App Service on for `com.kruswicki.homepad`, which makes the developer token on both devices.
 
 **The token.** On the iPhone, `MusicKitUserTokens` asks `MusicAuthorization.request()` if needed, then `DefaultMusicTokenProvider().developerToken(options:)` and `userToken(for:options:)` (`MusicUserTokenProvider`, iOS 15 and later, the same in the iOS 26 and 27 SDKs). `.ignoreCache` asks for a fresh one when a HomePad found the old one turned down.
 
@@ -261,7 +261,7 @@ The card says what it does, that plays there count toward the iPad's Apple Music
 
 **On the HomePad** (`AppleMusicLinks`, installed as `services.memberMusic`):
 
-- One Keychain item per member (`com.ksha23.homepad.music.tokens`, account `token.<member>`), this device only: never iCloud Keychain, and not restored to another device from a backup (`KeychainStore(thisDeviceOnly:)`). The link record (`connect.music.links`: the phone, its name, when the token came, whether a new one is needed) holds nothing secret.
+- One Keychain item per member (`com.kruswicki.homepad.music.tokens`, account `token.<member>`), this device only: never iCloud Keychain, and not restored to another device from a backup (`KeychainStore(thisDeviceOnly:)`). The link record (`connect.music.links`: the phone, its name, when the token came, whether a new one is needed) holds nothing secret.
 - The token is deleted when the person turns it off, when the phone that sent it stops being linked to them (Stop Unlocking, Personal Devices, or a link to someone else), when they leave the household, and when the API turns it down. The Audio module deletes their encrypted listing cache at the same moments.
 - Nothing logs, shows or sends on a token. `MusicTokenHandoff` leaves it out of its descriptions. The only place it goes is the `Music-User-Token` header of requests to `api.music.apple.com`.
 
@@ -348,14 +348,14 @@ The iPhone and Mac companions control each HomePad's music, through the HomePad'
 Target `HomePadShare` in `Extensions/HomePadShare`, linking only `HomePadShareKit` (a nested package in `ShareKit/`). The flow:
 
 1. In any app's share sheet, Send to HomePad reads the URL, text or image, guesses recipe or link from the URL, and offers the HomePads the app last saw (`Outbox/targets.json`).
-2. It writes the item to `group.com.ksha23.homepad/Outbox/<id>.json` (and `<id>.jpg`) and posts the Darwin notification `com.ksha23.homepad.outbox.didEnqueue`.
+2. It writes the item to `group.com.kruswicki.homepad/Outbox/<id>.json` (and `<id>.jpg`) and posts the Darwin notification `com.kruswicki.homepad.outbox.didEnqueue`.
 3. The app delivers the outbox over the peer link when that notification arrives, when it becomes active, and on `homepad://outbox`. Items stay queued until a HomePad accepts them.
 
 The extension never touches the household key or the network, which keeps it small and keeps secrets in the app.
 
 ### Handoff (`Handoff/`)
 
-- Advertises `com.ksha23.homepad.recipe` (with the recipe's `webpageURL`, so Safari on a Mac can open it), `com.ksha23.homepad.nowplaying` (with an Apple Music search URL) and `com.ksha23.homepad.assistant`.
+- Advertises `com.kruswicki.homepad.recipe` (with the recipe's `webpageURL`, so Safari on a Mac can open it), `com.kruswicki.homepad.nowplaying` (with an Apple Music search URL) and `com.kruswicki.homepad.assistant`.
 - Kitchen and the assistant announce content by posting `HomePadEvent.handoffRecipe(title:url:)` or `.handoffAssistant(prompt:answer:)` (in Core, see below). Now playing comes from `services.media`.
 - Activities handed to HomePad post `.handoffReceived(activityType:payload:)` with the user info as JSON.
 
@@ -383,7 +383,7 @@ The app posts `.custom(name: "openURL", ...)`. `DeepLinkHandler` routes:
 - Notes keep their paper colors and black text in either appearance, like real sticky notes, while the board, the sheet and the options around them follow it. The selected color's ring and a lit Pin to Top use the primary color.
 - At night every note is drawn on white paper, so the red night tint gives each the same readable red. Blue and green paper would go black under it.
 - A note from another device fades in while the others move to make room.
-- Sync over the peer link (full state on connect, after each edit, and a reply from a device that holds newer notes) and through the CloudKit private database (`iCloud.com.ksha23.homepad`, custom zone `FamilyBoard`) for devices on the same Apple Account.
+- Sync over the peer link (full state on connect, after each edit, and a reply from a device that holds newer notes) and through the CloudKit private database (`iCloud.com.kruswicki.homepad`, custom zone `FamilyBoard`) for devices on the same Apple Account.
 - `BoardMerge` is last-writer-wins per note with tombstones, deterministic tie breaks, and 30-day tombstone pruning. Commutative, associative and idempotent, and tested as such.
 - CloudKit fails gracefully: no iCloud account, a missing entitlement or no network only changes the status line in Settings.
 - Also a Family Board widget (medium and large) with the board's notes at widget size: columns that aim for 150 points, at most three lines a note, and the time as "12m ago". It shows as many whole notes as its frame holds, so a tall slot on a face fills with notes and a short one never spills. The header counts the notes that did not fit, and gives way when keeping it would cost a note.
@@ -411,7 +411,7 @@ At the end of each remote, Unlock With This iPhone links the iPhone to a person 
 
 ### Apple Watch app
 
-Target `HomePadWatch` in `Watch/` (watchOS 26 SwiftUI, bundle `com.ksha23.homepad.watchkitapp`), embedded in the iOS app and built by the default scheme. Three vertical pages: intercom push to talk (records with `AVAudioRecorder` and hands the file to the iPhone with `transferFile`), a timers glance and scene buttons. The iPhone's `WatchBridge` answers over WatchConnectivity and forwards clips over the peer link. The watch keys are mirrored in `Watch/WatchProtocol.swift` and `Watch/WatchBridge.swift`.
+Target `HomePadWatch` in `Watch/` (watchOS 26 SwiftUI, bundle `com.kruswicki.homepad.watchkitapp`), embedded in the iOS app and built by the default scheme. Three vertical pages: intercom push to talk (records with `AVAudioRecorder` and hands the file to the iPhone with `transferFile`), a timers glance and scene buttons. The iPhone's `WatchBridge` answers over WatchConnectivity and forwards clips over the peer link. The watch keys are mirrored in `Watch/WatchProtocol.swift` and `Watch/WatchBridge.swift`.
 
 ### Assistant tools
 
@@ -505,7 +505,7 @@ The Spotify handoff adds no settings. The phone reads the HomePad keys phone pho
 
 The shared setup's ledger is a file, Application Support/HomePadConnect/HouseholdSetup.json, not a setting.
 
-The household key lives in the keychain (`connect.household`), never in settings. A companion's approval key lives in its own keychain item (`com.ksha23.homepad.approval`), this device only. A HomePad's own key (`com.ksha23.homepad.identity`) and each member's photo and calendar cache keys (`com.ksha23.homepad.phonephotos`, `com.ksha23.homepad.phonecalendars`) are Keychain items that never sync. Each member's Music User Token is a Keychain item of its own (`com.ksha23.homepad.music.tokens`), this device only.
+The household key lives in the keychain (`connect.household`), never in settings. A companion's approval key lives in its own keychain item (`com.kruswicki.homepad.approval`), this device only. A HomePad's own key (`com.kruswicki.homepad.identity`) and each member's photo and calendar cache keys (`com.kruswicki.homepad.phonephotos`, `com.kruswicki.homepad.phonecalendars`) are Keychain items that never sync. Each member's Music User Token is a Keychain item of its own (`com.kruswicki.homepad.music.tokens`), this device only.
 
 The app's Info.plist has `NSBluetoothAlwaysUsageDescription` and the `bluetooth-central` background mode for the wake, and its photo library, calendars and reminders texts say what the iPhone does with them. No entitlement is needed.
 

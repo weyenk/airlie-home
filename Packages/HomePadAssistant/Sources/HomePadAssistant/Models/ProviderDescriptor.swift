@@ -39,7 +39,10 @@ public struct ProviderDescriptor: Identifiable, Hashable, Sendable {
     /// Shown in the model picker before the live list loads.
     public let suggestedModels: [String]
     public let requiresAPIKey: Bool
-    /// Local servers (Ollama, LM Studio) and gateways let the user change the address.
+    /// Providers that also work without a key but accept one when the server
+    /// requires auth, such as oMLX served on a network address.
+    public let optionalAPIKey: Bool
+    /// Local servers (Ollama, LM Studio, oMLX) and gateways let the user change the address.
     public let allowsCustomBaseURL: Bool
     public let supportsImages: Bool
     public let supportsTools: Bool
@@ -51,8 +54,8 @@ public struct ProviderDescriptor: Identifiable, Hashable, Sendable {
     public init(
         id: String, displayName: String, summary: String, systemImage: String, wireFormat: WireFormat,
         defaultBaseURL: URL? = nil, defaultModel: String, suggestedModels: [String] = [],
-        requiresAPIKey: Bool = true, allowsCustomBaseURL: Bool = false, supportsImages: Bool = true,
-        supportsTools: Bool = true, keyURL: URL? = nil,
+        requiresAPIKey: Bool = true, optionalAPIKey: Bool = false, allowsCustomBaseURL: Bool = false,
+        supportsImages: Bool = true, supportsTools: Bool = true, keyURL: URL? = nil,
         extraHeaders: [String: String] = [:], quirks: Set<ProviderQuirk> = []
     ) {
         self.id = id
@@ -64,6 +67,7 @@ public struct ProviderDescriptor: Identifiable, Hashable, Sendable {
         self.defaultModel = defaultModel
         self.suggestedModels = suggestedModels.isEmpty ? [defaultModel] : suggestedModels
         self.requiresAPIKey = requiresAPIKey
+        self.optionalAPIKey = optionalAPIKey
         self.allowsCustomBaseURL = allowsCustomBaseURL
         self.supportsImages = supportsImages
         self.supportsTools = supportsTools

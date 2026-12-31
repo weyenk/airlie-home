@@ -41,6 +41,28 @@ import Testing
         #expect(!NaturalVoiceModel.looksComplete(file), "a file of the wrong size is not the model")
     }
 
+    @MainActor @Test func theLoadMarkerIsDroppedWhenTheLoadEnds() throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("natural-voice-\(UUID())")
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let model = NaturalVoiceModel(folder: folder)
+        model.beginLoadAttempt()
+        #expect(FileManager.default.fileExists(atPath: model.markerURL.path), "the marker is here while the load runs")
+        model.finishLoadAttempt()
+        #expect(!FileManager.default.fileExists(atPath: model.markerURL.path), "a load that ended leaves no marker")
+    }
+
+    @MainActor @Test func clearCrashForgetsTheMarkerAndRereadsTheFile() throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("natural-voice-\(UUID())")
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let model = NaturalVoiceModel(folder: folder)
+        model.beginLoadAttempt()
+        model.clearCrash()
+        #expect(!FileManager.default.fileExists(atPath: model.markerURL.path))
+        #expect(model.state == .missing, "with no model file, a cleared crash reads as missing")
+    }
+
     /// The voices file in the package sources.
     private static func voicesInPackage() -> URL? {
         let url = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()

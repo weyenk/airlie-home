@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>PayloadType</key>
+			<string>com.apple.applicationaccess</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+			<key>PayloadIdentifier</key>
+			<string>com.kruswicki.homepad.kiosk.restrictions</string>
+			<key>PayloadUUID</key>
+			<string>D9C6CCF3-6728-4789-9D1A-9C5BD4298E81</string>
+			<key>autonomousSingleAppModePermittedAppIDs</key>
+			<array>
+				<string>com.kruswicki.homepad</string>
+			</array>
+		</dict>
+	</array>
+	<key>PayloadDisplayName</key>
+	<string>HomePad Kiosk</string>
+	<key>PayloadIdentifier</key>
+	<string>com.kruswicki.homepad.kiosk</string>
+	<key>PayloadOrganization</key>
+	<string>HomePad</string>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadUUID</key>
+	<string>AFB9B95D-00C3-46E3-AA8A-556465FB1BA7</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+</dict>
+</plist>

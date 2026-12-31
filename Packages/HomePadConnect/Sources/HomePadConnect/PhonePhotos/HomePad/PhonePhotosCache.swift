@@ -22,7 +22,7 @@ struct PhonePhotosCache: Sendable {
     private let files: SealedMemberFiles
 
     init(directory: URL = PhonePhotosCache.defaultDirectory,
-         keychain: any SecretStore = KeychainStore(service: "com.ksha23.homepad.phonephotos", synchronizable: false)) {
+         keychain: any SecretStore = KeychainStore(service: "com.kruswicki.homepad.phonephotos", synchronizable: false)) {
         files = SealedMemberFiles(directory: directory, keychain: keychain)
     }
 

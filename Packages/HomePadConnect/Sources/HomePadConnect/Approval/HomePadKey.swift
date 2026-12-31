@@ -23,7 +23,7 @@ struct HomePadKey {
 
     /// The key kept in this iPad's Keychain, made on first use. Nil only when
     /// the Keychain refuses to store it.
-    static func stored(in keychain: KeychainStore = KeychainStore(service: "com.ksha23.homepad.identity", synchronizable: false)) -> HomePadKey? {
+    static func stored(in keychain: KeychainStore = KeychainStore(service: "com.kruswicki.homepad.identity", synchronizable: false)) -> HomePadKey? {
         let account = "homepad.signing"
         if let text = keychain.string(for: account), let raw = Data(base64Encoded: text),
            let key = try? P256.Signing.PrivateKey(rawRepresentation: raw) {

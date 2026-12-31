@@ -55,14 +55,14 @@ Requirements: Xcode 27, an iPad on iPadOS 26 or later, and Kyle's developer team
 
 Development-signed builds stay valid for a year on the paid team, then need a rebuild.
 
-**One-time portal step for Apple Music:** in the Apple Developer portal, open Identifiers, select `com.ksha23.homepad`, and turn on **MusicKit** under App Services. Without it, Apple Music search and playback fail, while radio and sleep sounds still work.
+**One-time portal step for Apple Music:** in the Apple Developer portal, open Identifiers, select `com.kruswicki.homepad`, and turn on **MusicKit** under App Services. Without it, Apple Music search and playback fail, while radio and sleep sounds still work.
 
 ## Make it always on
 
 - Keep the iPad on power. Turn on the battery charge limit (Settings > Battery) to protect the battery.
 - **Guided Access** keeps HomePad in front: Settings > Accessibility > Guided Access, then triple-click the top button inside HomePad.
 - **Shortcuts automation**: in Shortcuts, add a personal automation that opens HomePad when the charger connects.
-- **Single App Mode** (strongest lock): supervise the iPad with Apple Configurator and allow `com.ksha23.homepad`. HomePad can then lock itself in with the button in Settings > Kiosk & Display.
+- **Single App Mode** (strongest lock): supervise the iPad with Apple Configurator and allow `com.kruswicki.homepad` — `docs/homepad-kiosk.mobileconfig` is the profile that does it. HomePad can then lock itself in with the button in Settings > Kiosk & Display.
 
 The Kiosk & Display settings pane explains each option and shows its status.
 
@@ -138,7 +138,7 @@ Put widgets on any face and arrange them on the face itself, like the iPad's Hom
 
 ![An answer with its key facts in bold and source chips, a calendar answer, a confirmation before unlocking the door, the Assistant app, and Claude's settings](docs/images/assistant.jpg)
 
-- Providers: Apple Intelligence on device, Claude, ChatGPT, Gemini, Grok, Meta Muse, Mistral, DeepSeek, Groq, Perplexity, OpenRouter, and local models through Ollama or LM Studio. If one fails, the next one answers.
+- Providers: Apple Intelligence on device, Claude, ChatGPT, Gemini, Grok, Meta Muse, Mistral, DeepSeek, Groq, Perplexity, OpenRouter, and local models through Ollama, LM Studio or oMLX. If one fails, the next one answers.
 - Say "Hey HomePad" or pull down from the top. Speech is recognized on the iPad, and answers are spoken sentence by sentence as they stream. Say "stop" or tap to interrupt.
 - It can see and do things: control several devices at once ("lights off and the thermostat to 68"), run scenes, check the weather and calendars, add reminders, start timers, set alarms, play music and announce over intercom.
 - It knows what is on screen. Say "unlock this door" while a camera is up, or "add these ingredients to my shopping list" on a recipe. Personal screens, such as a calendar day, count only once you are recognized.

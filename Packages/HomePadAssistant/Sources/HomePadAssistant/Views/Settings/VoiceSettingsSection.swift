@@ -12,7 +12,13 @@ struct VoiceSettingsSection: View {
         let settings = services.settings
         let hasOpenAIKey = services.keychain.has(ProviderCatalog.openAI.keychainAccount)
         let engine = settings[AssistantSettings.voiceEngine]
+        let serverOn = settings[AssistantSettings.voiceServerOn]
         let speech = (services.assistant as? AssistantRuntime)?.speech
+        // The voice server is a chat provider: whichever are connected and speak
+        // the OpenAI shape. Discovery says which actually serve a speech model.
+        let serverProviders = ProviderStore(settings: services.settings, keychain: services.keychain)
+            .readyProviders
+            .filter { $0.wireFormat == .openAIChat || $0.wireFormat == .openAIResponses }
         Section {
             Toggle("Speak Answers", isOn: settings.binding(AssistantSettings.speakResponses))
             LabeledSegmentedPicker(
@@ -29,7 +35,31 @@ struct VoiceSettingsSection: View {
                 Picker("Voice", selection: settings.binding(AssistantSettings.naturalVoice)) {
                     ForEach(NaturalVoice.allCases) { Text($0.displayName).tag($0) }
                 }
-                if let speech { NaturalVoiceStatus(speech: speech) }
+                Toggle("Run on a Server", isOn: settings.binding(AssistantSettings.voiceServerOn))
+                    .onChange(of: serverOn) { _, on in
+                        guard on, let speech else { return }
+                        if settings[AssistantSettings.voiceServerProvider].isEmpty, let first = serverProviders.first {
+                            settings[AssistantSettings.voiceServerProvider] = first.id
+                        }
+                        speech.refreshRemoteVoiceModel()
+                    }
+                if serverOn, let speech {
+                    Picker("Server", selection: settings.binding(AssistantSettings.voiceServerProvider)) {
+                        ForEach(serverProviders) { provider in
+                            Text(provider.displayName).tag(provider.id)
+                        }
+                    }
+                    .onChange(of: settings[AssistantSettings.voiceServerProvider]) { _, _ in
+                        speech.remoteProviderChanged()
+                    }
+                    RemoteVoiceStatus(speech: speech)
+                    TextField("Voice Model ID", text: settings.binding(AssistantSettings.voiceServerModel))
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                        .onSubmit { speech.refreshRemoteVoiceModel() }
+                } else if let speech {
+                    NaturalVoiceStatus(speech: speech)
+                }
             default:
                 Picker("Voice", selection: settings.binding(AssistantSettings.voiceIdentifier)) {
                     Text("Automatic").tag("")
@@ -64,14 +94,15 @@ struct VoiceSettingsSection: View {
         case .system:
             "Apple voices are private and work offline. Automatic uses the best one on this iPad. Download Premium voices in the Settings app under Accessibility, Read & Speak, Voices."
         case .natural:
-            "Natural is a neural voice that runs on this iPad: private and offline after a one-time 330 MB download. The Apple voice speaks until it is ready."
+            "Natural is a neural voice that runs on this iPad: private and offline after a one-time 330 MB download. The Apple voice speaks until it is ready. Or run it on a server you control: the same voice, computed on your machine, with nothing to download here."
         case .openAI:
             "OpenAI voices send answers to OpenAI to be read aloud."
         }
     }
 }
 
-/// Where the Natural voice stands: downloading, getting ready, or ready.
+/// Where the Natural voice stands: downloading, getting ready, ready, or unable
+/// to run on this device.
 private struct NaturalVoiceStatus: View {
     let speech: SpeechController
 
@@ -91,6 +122,15 @@ private struct NaturalVoiceStatus: View {
                 Text(message).foregroundStyle(.secondary)
                 Button("Try Again") { speech.prepareNaturalVoice() }
             }
+        case .crashed:
+            VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                Text("The Natural voice cannot run on this iPad, so the Apple voice speaks. A software update may make it work.")
+                    .foregroundStyle(.secondary)
+                Button("Try Again") {
+                    speech.naturalModel.clearCrash()
+                    speech.prepareNaturalVoice()
+                }
+            }
         case .missing:
             Button("Download Natural Voice (330 MB)") { speech.prepareNaturalVoice() }
         case .ready:
@@ -104,5 +144,35 @@ private struct NaturalVoiceStatus: View {
             }
         }
         #endif
+    }
+}
+
+/// Where the server's speech model stands: being found, found, or why not.
+private struct RemoteVoiceStatus: View {
+    let speech: SpeechController
+
+    var body: some View {
+        switch speech.remoteVoiceState {
+        case .idle:
+            EmptyView()
+        case .checking:
+            HStack(spacing: Theme.Spacing.xs) {
+                ProgressView()
+                Text("Looking for a voice model on the server")
+            }
+        case .found(let model):
+            Label("Voice model: \(model)", systemImage: "checkmark.circle.fill")
+        case .none:
+            VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                Text("No voice model found on this server. Pick another server, or type a model ID below.")
+                    .foregroundStyle(.secondary)
+                Button("Look Again") { speech.refreshRemoteVoiceModel() }
+            }
+        case .unreachable(let message):
+            VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                Text(message).foregroundStyle(.secondary)
+                Button("Look Again") { speech.refreshRemoteVoiceModel() }
+            }
+        }
     }
 }

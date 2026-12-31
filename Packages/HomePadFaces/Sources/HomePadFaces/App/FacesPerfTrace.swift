@@ -16,7 +16,7 @@ import SwiftUI
 /// while nothing records them.
 @MainActor
 enum FacesPerfTrace {
-    private static let signposter = OSSignposter(subsystem: "com.ksha23.homepad", category: .pointsOfInterest)
+    private static let signposter = OSSignposter(subsystem: "com.kruswicki.homepad", category: .pointsOfInterest)
     private static var intervals: [String: OSSignpostIntervalState] = [:]
     private static let countsFrames = PhotoTrace.trace.isEnabled
 

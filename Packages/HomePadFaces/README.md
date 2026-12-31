@@ -318,9 +318,9 @@ The folder gets the trace (`faces.trace`, to open in Instruments), the test's lo
 
 On an iPad:
 
-- Launch with `-HomePadFacesTrace YES` (`xcrun devicectl device process launch --device <id> com.ksha23.homepad -HomePadFacesTrace YES`), or copy an empty file to Documents/HomePadFacesTrace.on to keep it on across restarts for a day (HomePadCore's `DebugTrace`).
+- Launch with `-HomePadFacesTrace YES` (`xcrun devicectl device process launch --device <id> com.kruswicki.homepad -HomePadFacesTrace YES`), or copy an empty file to Documents/HomePadFacesTrace.on to keep it on across restarts for a day (HomePadCore's `DebugTrace`).
 - Use the Faces app: open it, scroll My Faces and the gallery, open the editor and swipe its pages, drag a widget.
-- Fetch the frame rates with `xcrun devicectl device copy from --device <id> --domain-type appDataContainer --domain-identifier com.ksha23.homepad --source Documents/fps-trace.txt --destination fps-trace.txt`. Each line is one step: `Faces.open`, `Faces.myFaces` and `Faces.gallery` (one for each scroll), `Faces.editor`, `Faces.editor.page`, `Faces.editor.distance` and `Faces.editor.widgetDrag`, with the average and lowest frame rate, the hitches (frames over 1.25 times the frame time) and the longest. Opening Faces, the gallery and the editor count from when they are built, so their lines include building them.
+- Fetch the frame rates with `xcrun devicectl device copy from --device <id> --domain-type appDataContainer --domain-identifier com.kruswicki.homepad --source Documents/fps-trace.txt --destination fps-trace.txt`. Each line is one step: `Faces.open`, `Faces.myFaces` and `Faces.gallery` (one for each scroll), `Faces.editor`, `Faces.editor.page`, `Faces.editor.distance` and `Faces.editor.widgetDrag`, with the average and lowest frame rate, the hitches (frames over 1.25 times the frame time) and the longest. Opening Faces, the gallery and the editor count from when they are built, so their lines include building them.
 - For a profile, `xcrun xctrace record --template 'Time Profiler' --instrument 'Points of Interest' --instrument Hitches --device <id> --attach HomePad` while doing the same.
 
 ## Structure

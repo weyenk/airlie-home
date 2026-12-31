@@ -21,7 +21,7 @@ final class MemberAppleMusic {
     @ObservationIgnored private unowned let services: AppServices
     @ObservationIgnored var cache = MemberMusicCache()
     /// Every cache write and delete, in order, so a save never lands after the delete that forgets a person.
-    @ObservationIgnored private let cacheQueue = DispatchQueue(label: "com.ksha23.homepad.membermusic.cache", qos: .utility)
+    @ObservationIgnored private let cacheQueue = DispatchQueue(label: "com.kruswicki.homepad.membermusic.cache", qos: .utility)
     @ObservationIgnored var makeAPI: (String) -> AppleMusicAPI = { AppleMusicAPI(userToken: $0) }
     /// `-HomePadMemberMusicDemo YES`: the recognized member has a made-up Apple Music.
     @ObservationIgnored private let isDemo: Bool

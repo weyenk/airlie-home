@@ -20,6 +20,14 @@ public enum AssistantSettings {
     static let voiceEngine = SettingKey<VoiceEngine>("assistant.voice.engine", default: .system)
     static let cloudVoice = SettingKey<CloudVoice>("assistant.voice.cloudVoice", default: .marin)
     static let naturalVoice = SettingKey<NaturalVoice>("assistant.voice.natural", default: .heart)
+    /// Natural can run on a server you control instead of the device: the chosen
+    /// provider's `/audio/speech` synthesizes the voice, and the device never
+    /// downloads the model. Off by default.
+    static let voiceServerOn = SettingKey<Bool>("assistant.voice.serverOn", default: false)
+    /// The provider that synthesizes while `voiceServerOn` is set. Empty picks none.
+    static let voiceServerProvider = SettingKey<String>("assistant.voice.serverProvider", default: "")
+    /// A voice model ID typed by hand; empty finds one on the server's model list.
+    static let voiceServerModel = SettingKey<String>("assistant.voice.serverModel", default: "")
     static let listeningPatience = SettingKey<ListeningPatience>("assistant.voice.patience", default: .normal)
     /// Keep listening after an answer that ends with a question.
     static let followUpListening = SettingKey<Bool>("assistant.voice.followUp", default: true)
@@ -85,8 +93,8 @@ public enum SpeakingRate: String, Codable, CaseIterable, Identifiable, Sendable 
 public enum VoiceEngine: String, Codable, CaseIterable, Identifiable, Sendable {
     /// Installed system voices, the best one automatically. Private, works offline.
     case system
-    /// Kokoro, a neural voice that runs on the iPad. Private and offline, after a
-    /// one-time 330 MB download that starts when this is chosen.
+    /// Kokoro, a neural voice that runs on the iPad after a one-time 330 MB
+    /// download, or on a server you choose (see `voiceServerOn`).
     case natural
     /// OpenAI text to speech. Needs an OpenAI key and sends answers to OpenAI.
     case openAI

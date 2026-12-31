@@ -35,7 +35,7 @@ struct ProviderDetailView: View {
                     Toggle("Use \(descriptor.displayName)", isOn: enabledBinding)
                         .disabled(!(status == .ready || status == .off))
                 }
-                if descriptor.requiresAPIKey { keySection }
+                if descriptor.requiresAPIKey || descriptor.optionalAPIKey { keySection }
                 if descriptor.wireFormat != .appleOnDevice {
                     ProviderAddressSection(descriptor: descriptor, draft: $addressDraft) { save(address: $0) }
                     modelSection
@@ -63,9 +63,13 @@ struct ProviderDetailView: View {
             }
             if let url = descriptor.keyURL { Link("Get an API Key", destination: url) }
         } header: {
-            Text("API Key")
+            Text(descriptor.requiresAPIKey ? "API Key" : "Server API Key (optional)")
         } footer: {
-            Text("Stored in the keychain and shared with your other devices through iCloud Keychain. Never shown again after saving.")
+            if descriptor.requiresAPIKey {
+                Text("Stored in the keychain and shared with your other devices through iCloud Keychain. Never shown again after saving.")
+            } else {
+                Text("Only needed when the server requires auth, such as oMLX served on a network address. Stored in the keychain and shared through iCloud Keychain.")
+            }
         }
     }
 

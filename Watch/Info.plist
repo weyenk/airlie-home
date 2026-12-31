@@ -25,6 +25,6 @@
 	<key>WKApplication</key>
 	<true/>
 	<key>WKCompanionAppBundleIdentifier</key>
-	<string>com.ksha23.homepad</string>
+	<string>com.kruswicki.homepad</string>
 </dict>
 </plist>

@@ -85,7 +85,7 @@ struct HomeAssistantDeviceTests {
         let body = try #require(transport.registrations.first)
         #expect(body["device_id"] == "test-device")
         #expect(body["device_name"] == "Kitchen HomePad")
-        #expect(body["app_id"] == "com.ksha23.homepad")
+        #expect(body["app_id"] == "com.kruswicki.homepad")
         #expect(body["os_version"] == "26.1")
         #expect(body["supports_encryption"] == false)
         #expect(body["app_data"]?["push_websocket_channel"] == true)

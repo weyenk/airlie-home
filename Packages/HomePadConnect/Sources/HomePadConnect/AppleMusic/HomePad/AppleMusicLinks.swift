@@ -23,7 +23,7 @@ public final class AppleMusicLinks: MemberMusicService {
     @ObservationIgnored private let approver: PersonalDeviceApprover
     /// Where the tokens are kept. Tests keep them in memory.
     @ObservationIgnored var secrets: any SecretStore = KeychainStore(
-        service: "com.ksha23.homepad.music.tokens", synchronizable: false, thisDeviceOnly: true
+        service: "com.kruswicki.homepad.music.tokens", synchronizable: false, thisDeviceOnly: true
     )
     /// Answers on the session a message came in on. Tests keep it in memory.
     @ObservationIgnored var reply: @MainActor (PeerMessage, PeerDevice) throws -> Void

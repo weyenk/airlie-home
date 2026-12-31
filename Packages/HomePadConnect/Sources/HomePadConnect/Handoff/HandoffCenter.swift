@@ -12,10 +12,10 @@ import Observation
 @Observable
 public final class HandoffCenter {
     public enum ActivityType {
-        public static let recipe = "com.ksha23.homepad.recipe"
-        public static let nowPlaying = "com.ksha23.homepad.nowplaying"
-        public static let assistant = "com.ksha23.homepad.assistant"
-        public static let camera = "com.ksha23.homepad.camera"
+        public static let recipe = "com.kruswicki.homepad.recipe"
+        public static let nowPlaying = "com.kruswicki.homepad.nowplaying"
+        public static let assistant = "com.kruswicki.homepad.assistant"
+        public static let camera = "com.kruswicki.homepad.camera"
     }
 
     public struct Recipe: Equatable {

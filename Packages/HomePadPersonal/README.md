@@ -319,7 +319,7 @@ The simulator has no accounts, so demo data is on by default there: calendars, r
 -HomePadUncheckCalendars "Work"       leave exactly these calendars unchecked (comma separated, or none) for whoever is active
 -HomePadCalendarReport YES            write calendar-report.txt (every calendar, why it shows, whether it is checked) to Documents, in every build
 -HomePadSeedCalendars YES             simulator: turn demo data off and add real "Canvas" and "Family" calendars
-                                      (grant access first: xcrun simctl privacy <sim> grant calendar com.ksha23.homepad)
+                                      (grant access first: xcrun simctl privacy <sim> grant calendar com.kruswicki.homepad)
 -HomePadWeatherCity "Madison, WI"     real weather for a city (WeatherKit, then Open-Meteo)
 -HomePadPersonalGallery YES           adds debug apps personal.widgets and personal.settings
 -HomePadPhotosAlbum "Summer Trips"    open Photos on an album, by title or kind (library, favorites)
@@ -330,7 +330,7 @@ The simulator has no accounts, so demo data is on by default there: calendars, r
 
 All but `-HomePadCalendarReport` work in debug builds only. Find My, Photos and the personal widgets need a recognized member: add the shell's `-HomePadDemoContent YES -HomePadMember Alex -HomePadRecognized YES` (Alex is an admin, so Find My shows every demo device, and the first admin, so Alex owns the photo library). `-HomePadMember Sam` shows Photos as another member sees it, with the Family Shared album only. The demo albums hold photos only, so a video and its length badge need the simulator's own library (below).
 
-`-personal.demoData '<66616c7365>'` (the JSON `false` as property list data) turns demo data off for one launch, so Photos reads the simulator's own library. `xcrun simctl addmedia` adds photos to it. `xcrun simctl privacy <sim> grant photos com.ksha23.homepad` writes a grant with `auth_version` 1, but PhotoKit's read and write check on the iOS 26 simulator asks for version 2, so the app still asks for access. Setting `auth_version=2` on that row of the simulator's `data/Library/TCC/TCC.db` makes the grant count. Reboot the simulator after changing a row, because tccd caches it.
+`-personal.demoData '<66616c7365>'` (the JSON `false` as property list data) turns demo data off for one launch, so Photos reads the simulator's own library. `xcrun simctl addmedia` adds photos to it. `xcrun simctl privacy <sim> grant photos com.kruswicki.homepad` writes a grant with `auth_version` 1, but PhotoKit's read and write check on the iOS 26 simulator asks for version 2, so the app still asks for access. Setting `auth_version=2` on that row of the simulator's `data/Library/TCC/TCC.db` makes the grant count. Reboot the simulator after changing a row, because tccd caches it.
 
 ## Needs testing on a real iPad
 

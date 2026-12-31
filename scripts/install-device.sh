@@ -11,4 +11,4 @@ if [ -z "${1:-}" ]; then
   exit 1
 fi
 xcrun devicectl device install app --device "$1" "$app"
-xcrun devicectl device process launch --device "$1" com.ksha23.homepad
+xcrun devicectl device process launch --device "$1" com.kruswicki.homepad

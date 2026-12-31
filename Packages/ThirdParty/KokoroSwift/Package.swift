@@ -2,10 +2,12 @@
 import PackageDescription
 
 // KokoroSwift 1.0.11 (github.com/mlalma/kokoro-ios, MIT, see LICENSE), vendored.
-// One change: config.json lives in KokoroData/ instead of a top-level Resources/
+// Two changes: config.json lives in KokoroData/ instead of a top-level Resources/
 // folder, which codesign rejects in iOS resource bundles ("bundle format
-// unrecognized"). KokoroConfig.swift looks there. It also links MLXSimulatorShims
-// so the app still builds for the simulator.
+// unrecognized"); KokoroConfig.swift looks there. And Generator.swift computes
+// its upsample factors with plain integer math instead of MLX.product, whose
+// int32 reduce kernel fails to compile on older GPUs (A12X), crashing at load.
+// It also links MLXSimulatorShims so the app still builds for the simulator.
 let package = Package(
     name: "KokoroSwift",
     platforms: [.iOS(.v18), .macOS(.v15)],

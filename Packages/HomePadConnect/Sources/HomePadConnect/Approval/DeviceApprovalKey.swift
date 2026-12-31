@@ -123,7 +123,7 @@ private enum ApprovalKeychain {
         case software = "approval.software"
     }
 
-    private static let service = "com.ksha23.homepad.approval"
+    private static let service = "com.kruswicki.homepad.approval"
 
     static func read(_ item: Item) -> Data? {
         var query = base(item)

@@ -4,7 +4,7 @@ import os
 /// around each one: an event where an open, a close, a swipe or a swipe's spring back starts, and one
 /// where the window lands. Signposts cost next to nothing while nothing records them.
 enum ZoomSignposts {
-    private static let signposter = OSSignposter(subsystem: "com.ksha23.homepad", category: .pointsOfInterest)
+    private static let signposter = OSSignposter(subsystem: "com.kruswicki.homepad", category: .pointsOfInterest)
 
     /// What happened to the window.
     enum Event {
