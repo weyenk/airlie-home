@@ -76,7 +76,7 @@ extension EnvironmentValues {
 public extension EnvironmentValues {
     /// The app's own color, the tint of its icon. The one prominent action in
     /// its header is filled with it. The shell sets it from the app's
-    /// `AppDescriptor.tint`. HomePad's accent color outside apps.
+    /// `AppDescriptor.tint`. Airlie Home's accent color outside apps.
     @Entry var appAccent: Color = .accentColor
 }
 

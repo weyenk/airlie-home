@@ -103,7 +103,7 @@ struct FaceFrost: View {
 
 /// A plain blur of whatever is drawn behind it, without a material's tint.
 /// It uses `CABackdropLayer` with a `gaussianBlur` `CAFilter`, private classes
-/// found by name, as HomePad does for AirPlay volume. If iPadOS ever drops
+/// found by name, as Airlie Home does for AirPlay volume. If iPadOS ever drops
 /// them, it falls back to the thinnest dark material.
 struct BackdropBlur: View {
     var radius: CGFloat

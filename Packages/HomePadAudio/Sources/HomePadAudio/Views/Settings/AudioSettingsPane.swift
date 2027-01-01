@@ -24,7 +24,7 @@ struct AudioSettingsPane: View {
             } header: {
                 Text("AirPlay and Microphone")
             } footer: {
-                Text("Apple Music and your library play on as many HomePods as you pick in AirPlay, with the microphone on, and HomePad sets their volume. This setting is for radio and sleep sounds. With it on, your wake word works while they play, on one AirPlay speaker at a time. Turn it off to play them on several HomePods at once. The wake word then pauses while they play.")
+                Text("Apple Music and your library play on as many HomePods as you pick in AirPlay, with the microphone on, and Airlie Home sets their volume. This setting is for radio and sleep sounds. With it on, your wake word works while they play, on one AirPlay speaker at a time. Turn it off to play them on several HomePods at once. The wake word then pauses while they play.")
             }
             Section {
                 Toggle("Artwork Fills the Screen", isOn: settings.binding(AudioSettings.nowPlayingFullScreenArtwork))
@@ -53,11 +53,11 @@ struct AudioSettingsPane: View {
         } header: {
             Text("AirPlay From This iPad")
         } footer: {
-            Text("When music starts somewhere else, HomePad offers your preferred speaker with one tap. Pick it once in AirPlay so it shows up in this list.")
+            Text("When music starts somewhere else, Airlie Home offers your preferred speaker with one tap. Pick it once in AirPlay so it shows up in this list.")
         }
     }
 
-    /// Speakers HomePad knows by name: the current route, Home Assistant speakers and the saved choice.
+    /// Speakers Airlie Home knows by name: the current route, Home Assistant speakers and the saved choice.
     private func speakerNames(_ settings: SettingsStore) -> [String] {
         var names = media.routes.ports.filter { $0.kind == .airPlay }.map(\.name)
         names += media.outputs.filter { $0.kind == .homeAssistantPlayer }.map(\.name)

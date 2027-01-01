@@ -1,7 +1,7 @@
 import Foundation
 import HomePadCore
 
-/// The sensing paths HomePad can run.
+/// The sensing paths Airlie Home can run.
 enum BackendKind: String, Sendable {
     /// Every kind except the simulator opens a real camera.
     var usesCamera: Bool { self != .simulated }

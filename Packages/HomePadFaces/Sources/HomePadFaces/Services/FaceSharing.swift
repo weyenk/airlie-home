@@ -1,7 +1,7 @@
 import Foundation
 import HomePadCore
 
-/// The faces HomePads in one household share (Core's `SharedDocumentDescriptor`,
+/// The faces Airlie Homes in one household share (Core's `SharedDocumentDescriptor`,
 /// carried by Connect): each owner's saved faces with every option, widget
 /// layout, stack and mini widget, which face is current, and the Smart
 /// Rotation rules. They used to go through iCloud key-value storage, which
@@ -13,7 +13,7 @@ import HomePadCore
 /// needs at its size (`FaceGrid.blocked`), and a widget that has no room there
 /// steps down or waits, without changing what was saved (`FaceWidgetBoard`).
 ///
-/// A face widget with Same on All HomePads off keeps its own settings on each
+/// A face widget with Same on All Airlie Homes off keeps its own settings on each
 /// iPad (Core's `WidgetSettingsOnEachHomePad.swift`), and so does each widget
 /// in a stack whose switch is off.
 @MainActor
@@ -23,7 +23,7 @@ enum FaceSharing {
 
     static func register(runtime: FacesRuntime, services: AppServices, in registry: ModuleRegistry) {
         let settings = services.settings
-        // Shared by the household now. An older HomePad on the same Apple Account may still write these to iCloud.
+        // Shared by the household now. An older Airlie Home on the same Apple Account may still write these to iCloud.
         for name in [FaceLibrary.storageKey.name, RotationStore.storageKey.name, CoreSettings.defaultFaceID.name] {
             settings.stopICloudSync(forKeyNamed: name)
         }
@@ -51,8 +51,8 @@ enum FaceSharing {
 
     // MARK: Saved faces
 
-    /// An owner's own faces as HomePads share them (`FaceLibrary.sharedList`).
-    /// A widget with Same on All HomePads off carries the shared copy of its
+    /// An owner's own faces as Airlie Homes share them (`FaceLibrary.sharedList`).
+    /// A widget with Same on All Airlie Homes off carries the shared copy of its
     /// settings, not this iPad's own.
     static func readLibrary(_ owner: FaceOwner, library: FaceLibrary) -> SharedDocumentValue {
         guard let list = library.sharedList(for: owner),
@@ -60,8 +60,8 @@ enum FaceSharing {
         return .content(content.sharingWidgetSettings())
     }
 
-    /// Saves faces another HomePad shared (`FaceLibrary.applyShared`). A
-    /// widget with Same on All HomePads off keeps this iPad's own settings,
+    /// Saves faces another Airlie Home shared (`FaceLibrary.applyShared`). A
+    /// widget with Same on All Airlie Homes off keeps this iPad's own settings,
     /// from the faces this iPad shows for the owner now, which for a person
     /// with no faces of their own yet are the household's.
     static func applyLibrary(_ content: JSONValue?, for owner: FaceOwner, library: FaceLibrary) {
@@ -85,7 +85,7 @@ extension FaceOwner {
 /// What a Photos face picked from this iPad's photo library: an album, single
 /// photos or one photo with its framing. They name photos by this iPad's
 /// identifiers, so they stay on it. The source kind is shared, so a face set
-/// to an album here shows that kind on the other HomePads, where someone picks
+/// to an album here shows that kind on the other Airlie Homes, where someone picks
 /// the album from their library.
 enum FacePhotoPicks {
     static let valueKeys = [PhotoSourcePage.albumIDKey, PhotoSourcePage.albumTitleKey, PhotoSourcePage.singleKey,

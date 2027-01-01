@@ -4,7 +4,7 @@ import UIKit
 
 /// Live Guided Access status, a setup guide, and a button that asks iPadOS for
 /// Autonomous Single App Mode (works only on a supervised iPad whose MDM
-/// profile allows HomePad).
+/// profile allows Airlie Home).
 struct GuidedAccessSection: View {
     @State private var isEnabled = UIAccessibility.isGuidedAccessEnabled
     @State private var isRequesting = false
@@ -15,7 +15,7 @@ struct GuidedAccessSection: View {
             LabeledContent("Status") {
                 HStack(spacing: Theme.Spacing.xs) {
                     Image(systemName: isEnabled ? "lock.fill" : "lock.open")
-                    Text(isEnabled ? "Locked to HomePad" : "Off")
+                    Text(isEnabled ? "Locked to Airlie Home" : "Off")
                 }
                 .foregroundStyle(isEnabled ? .green : .secondary)
             }
@@ -26,7 +26,7 @@ struct GuidedAccessSection: View {
                     "Tap Passcode Settings and set a Guided Access passcode. Turn on Face ID too if you like.",
                     "Set Display Auto-Lock to Never.",
                     "Turn on Accessibility Shortcut so a triple-click starts Guided Access.",
-                    "Come back to HomePad and triple-click the top button, then tap Start.",
+                    "Come back to Airlie Home and triple-click the top button, then tap Start.",
                     "To leave, triple-click again and enter the passcode.",
                 ])
             }
@@ -42,7 +42,7 @@ struct GuidedAccessSection: View {
             }
             DisclosureGroup("How Autonomous Single App Mode Works") {
                 Text("""
-                Autonomous Single App Mode lets HomePad lock itself in with no triple-click, \
+                Autonomous Single App Mode lets Airlie Home lock itself in with no triple-click, \
                 and come back after a restart. iPadOS only allows it on a supervised iPad \
                 with a configuration profile whose autonomousSingleAppModePermittedAppIDs \
                 restriction lists com.kruswicki.homepad.
@@ -51,14 +51,14 @@ struct GuidedAccessSection: View {
                     "On a Mac, install Apple Configurator from the App Store.",
                     "Back up the iPad, then connect it with a cable.",
                     "In Apple Configurator choose Prepare, pick Manual Configuration and turn on Supervise Devices. This erases the iPad.",
-                    "Install a profile with the restriction above — docs/homepad-kiosk.mobileconfig in the HomePad repo works — from Apple Configurator or from any MDM service.",
-                    "Install HomePad again, then tap Start Autonomous Single App Mode here.",
+                    "Install a profile with the restriction above — docs/homepad-kiosk.mobileconfig in the Airlie Home repo works — from Apple Configurator or from any MDM service.",
+                    "Install Airlie Home again, then tap Start Autonomous Single App Mode here.",
                 ])
             }
         } header: {
             Text("Guided Access")
         } footer: {
-            Text("Guided Access keeps HomePad on screen and blocks the Home gesture, so the iPad works like a dedicated home display.")
+            Text("Guided Access keeps Airlie Home on screen and blocks the Home gesture, so the iPad works like a dedicated home display.")
         }
         .onReceive(NotificationCenter.default.publisher(for: UIAccessibility.guidedAccessStatusDidChangeNotification)) { _ in
             isEnabled = UIAccessibility.isGuidedAccessEnabled
@@ -71,10 +71,10 @@ struct GuidedAccessSection: View {
             isRequesting = false
             isEnabled = UIAccessibility.isGuidedAccessEnabled
             if success {
-                result = enable ? "HomePad is now locked in single app mode." : "Single app mode ended."
+                result = enable ? "Airlie Home is now locked in single app mode." : "Single app mode ended."
             } else {
                 result = """
-                iPadOS declined. This iPad is not supervised with a profile that allows HomePad. \
+                iPadOS declined. This iPad is not supervised with a profile that allows Airlie Home. \
                 Use Guided Access above instead.
                 """
             }

@@ -22,7 +22,7 @@ public enum AssistantError: LocalizedError, Sendable, Equatable {
         case .http(let status, let message):
             Self.describe(status: status, message: message)
         case .badResponse(let detail):
-            "The AI provider sent a response HomePad could not read. \(detail)"
+            "The AI provider sent a response Airlie Home could not read. \(detail)"
         case .streamError(let message):
             message
         case .refused:
@@ -30,7 +30,7 @@ public enum AssistantError: LocalizedError, Sendable, Equatable {
         case .microphoneDisabled:
             "The microphone is turned off in Control Center."
         case .permissionDenied(let what):
-            "HomePad does not have permission to use \(what). You can allow it in the Settings app."
+            "Airlie Home does not have permission to use \(what). You can allow it in the Settings app."
         case .speechUnavailable(let reason):
             reason
         }

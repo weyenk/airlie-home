@@ -131,7 +131,7 @@ public final class CloudBoardSync {
     private func fail(_ error: Error) {
         log.error("Board iCloud sync failed: \(error.localizedDescription, privacy: .public)")
         if let ckError = error as? CKError, [.notAuthenticated, .permissionFailure, .badContainer, .missingEntitlement].contains(ckError.code) {
-            status = .unavailable("iCloud sync is not available for HomePad on this device.")
+            status = .unavailable("iCloud sync is not available for Airlie Home on this device.")
             loop?.cancel()
             loop = nil
         } else {

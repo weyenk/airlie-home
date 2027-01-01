@@ -1,7 +1,7 @@
 import Foundation
 import HomePadCore
 
-/// On a HomePad: a linked phone whose owner shares some of their data with it.
+/// On an Airlie Home: a linked phone whose owner shares some of their data with it.
 struct SharedPhone: Codable, Equatable, Sendable {
     /// The member the phone was linked to when it offered. An offer counts
     /// only while the phone is still linked to the same member.
@@ -36,7 +36,7 @@ struct SharedPhone: Codable, Equatable, Sendable {
     }
 }
 
-/// Which phones share what, kept in this HomePad's settings: device IDs,
+/// Which phones share what, kept in this Airlie Home's settings: device IDs,
 /// member IDs, random tags and kinds, nothing personal. The key kept its name
 /// from when photos were the only kind.
 enum SharedPhones {

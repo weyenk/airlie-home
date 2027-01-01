@@ -2,11 +2,11 @@ import Foundation
 import HomePadCore
 import Observation
 
-/// On a HomePad: visits to the recognized person's own iPhone, for every kind
+/// On an Airlie Home: visits to the recognized person's own iPhone, for every kind
 /// of their data it shares (photos, calendars, reminders).
 ///
 /// A visit starts when a member is recognized here (`household.unlockedMember`)
-/// and one of their linked phones shares something. The HomePad wakes that
+/// and one of their linked phones shares something. The Airlie Home wakes that
 /// phone over Bluetooth once, opens it on the peer link with one signed
 /// challenge, and lets each part fetch what it needs first, in order. Then it
 /// tells the phone it needs nothing more. The visit ends, and every part drops
@@ -100,7 +100,7 @@ final class PhoneVisitClient {
     }
 
     /// Ends the visit: nothing of the person stays in memory, and the phone
-    /// hears that the HomePad needs nothing more.
+    /// hears that the Airlie Home needs nothing more.
     func endVisit() {
         guard let visit else { return }
         self.visit = nil
@@ -183,7 +183,7 @@ final class PhoneVisitClient {
         }
     }
 
-    /// A person took the household's ID for them as this HomePad joined its
+    /// A person took the household's ID for them as this Airlie Home joined its
     /// setup: their phones keep sharing under it. What is saved under the old
     /// ID is pruned with the next household change and fills again on a visit.
     func moveMember(from old: UUID, to new: UUID) {
@@ -224,7 +224,7 @@ final class PhoneVisitClient {
     }
 }
 
-/// On a HomePad: wakes phones over Bluetooth.
+/// On an Airlie Home: wakes phones over Bluetooth.
 @MainActor
 protocol PhoneWaking: AnyObject {
     func start()

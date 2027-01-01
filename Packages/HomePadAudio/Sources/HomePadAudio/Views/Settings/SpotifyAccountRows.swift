@@ -5,7 +5,7 @@ import SwiftUI
 
 /// Spotify Setup's accounts: the household's, for guests and anyone without
 /// their own, then each member's. A member signs in on their own iPhone, or
-/// here while HomePad recognizes them, so nobody signs in as someone else.
+/// here while Airlie Home recognizes them, so nobody signs in as someone else.
 struct SpotifyAccountRows: View {
     @Environment(AudioMediaService.self) private var media
     @Environment(AppServices.self) private var services
@@ -61,12 +61,12 @@ struct SpotifyAccountRows: View {
         case .household:
             return "For guests, and for anyone without their own account."
         case .member:
-            return "\(title) signs in on their own iPhone: in HomePad, open this HomePad and choose Sign In to Spotify. Or here, while this HomePad recognizes \(title)."
+            return "\(title) signs in on their own iPhone: in Airlie Home, open this Airlie Home and choose Sign In to Spotify. Or here, while this Airlie Home recognizes \(title)."
         }
     }
 
     /// The household's account signs in here at any time. A member's only while
-    /// HomePad recognizes that member, so nobody links someone else's.
+    /// Airlie Home recognizes that member, so nobody links someone else's.
     private func canSignInHere(_ owner: SpotifyAccountOwner) -> Bool {
         switch owner {
         case .household: true
@@ -104,7 +104,7 @@ struct MusicAssistantUsersSection: View {
             } header: {
                 Text("Music Assistant Users")
             } footer: {
-                Text("While HomePad recognizes someone, Music Assistant searches, shows the library and plays as their Music Assistant user, with the music sources that user may use, such as their own Spotify account. Add the users and their sources in Music Assistant, under Settings, User Management. Needs Home Assistant 2026.8 or later. Leave empty to use HomePad's Home Assistant user.")
+                Text("While Airlie Home recognizes someone, Music Assistant searches, shows the library and plays as their Music Assistant user, with the music sources that user may use, such as their own Spotify account. Add the users and their sources in Music Assistant, under Settings, User Management. Needs Home Assistant 2026.8 or later. Leave empty to use Airlie Home's Home Assistant user.")
             }
         }
     }

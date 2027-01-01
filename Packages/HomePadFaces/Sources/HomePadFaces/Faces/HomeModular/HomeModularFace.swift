@@ -45,7 +45,7 @@ struct HomeModularFace: View {
         let palette = FacePalette.resolve(configuration.colors(Self.color), condition: condition)
         let home = services.smartHome
         let isClassic = configuration.value(Self.style) == "classic"
-        // The face may have been set up on another HomePad, whose HomeKit IDs differ.
+        // The face may have been set up on another Airlie Home, whose HomeKit IDs differ.
         let cameraID = configuration.slot("camera").map { home.localID(for: $0) }
         let chosen = Self.tileSlots.compactMap { configuration.slot($0.id) }.map { HomeTile.localID($0, in: home) }
         let camera = isClassic ? HomeTile.camera(cameraID, in: home.cameras) : nil

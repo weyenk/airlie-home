@@ -93,14 +93,14 @@ final class SpotifyAccountBook {
     private(set) var records: [SpotifyAccountOwner: SpotifyAccountRecord] = [:]
     /// The accounts with a refresh token on this iPad.
     private(set) var signedIn: Set<SpotifyAccountOwner> = []
-    /// Whose Spotify the Spotify app on this iPad was signed in to when HomePad
+    /// Whose Spotify the Spotify app on this iPad was signed in to when Airlie Home
     /// last saw it in an account's device list.
     private(set) var thisIPadUser: SpotifyUser?
 
     @ObservationIgnored private let settings: SettingsStore
     @ObservationIgnored private let secrets: any SpotifySecrets
 
-    /// The members with a record, so a member removed while HomePad was not running is still found.
+    /// The members with a record, so a member removed while Airlie Home was not running is still found.
     static let membersKey = SettingKey<[UUID]>("audio.spotify.members", default: [])
     static let thisIPadUserKey = SettingKey<SpotifyUser?>("audio.spotify.thisIPadUser", default: nil)
 
@@ -211,7 +211,7 @@ final class SpotifyAccountBook {
         settings[Self.thisIPadUserKey] = user
     }
 
-    /// A person took the household's ID for them as this HomePad joined its
+    /// A person took the household's ID for them as this Airlie Home joined its
     /// setup: their account, its token and its device choice move to it, so
     /// they stay signed in.
     func moveMember(from old: UUID, to new: UUID) {
@@ -237,7 +237,7 @@ final class SpotifyAccountBook {
     }
 }
 
-/// Which account Spotify uses, for whoever HomePad recognizes. Pure, so it is tested.
+/// Which account Spotify uses, for whoever Airlie Home recognizes. Pure, so it is tested.
 enum SpotifyAccountChoice {
     /// A recognized member's own account, else the household's, else none.
     /// A member who has none uses the household's.

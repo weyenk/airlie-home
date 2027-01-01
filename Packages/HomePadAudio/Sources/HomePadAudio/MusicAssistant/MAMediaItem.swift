@@ -119,7 +119,7 @@ struct MAMediaItem: Identifiable, Hashable, Sendable {
         return String(uri[..<range.lowerBound])
     }
 
-    /// A friendly provider name for a small label, when Music Assistant reports one HomePad knows.
+    /// A friendly provider name for a small label, when Music Assistant reports one Airlie Home knows.
     var providerName: String? {
         switch provider {
         case "apple_music": "Apple Music"

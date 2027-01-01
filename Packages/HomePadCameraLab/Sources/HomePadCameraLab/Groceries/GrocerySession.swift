@@ -139,7 +139,7 @@ final class GrocerySession {
         items[index].status = .adding
         let calendar = services.calendar
         if !calendar.hasAccess, !(await calendar.requestAccess()) {
-            setStatus(.failed("HomePad needs access to Reminders. Allow it in Settings."), for: id)
+            setStatus(.failed("Airlie Home needs access to Reminders. Allow it in Settings."), for: id)
             return
         }
         guard let title = items.first(where: { $0.id == id })?.reminderTitle else { return }

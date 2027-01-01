@@ -4,18 +4,18 @@ import HomePadCore
 import Observation
 
 /// Spotify as an optional third music source, through Spotify's Web API and
-/// Spotify Connect. HomePad cannot play Spotify itself: iOS lets no app draw
+/// Spotify Connect. Airlie Home cannot play Spotify itself: iOS lets no app draw
 /// or host another app, and Spotify's audio needs the Spotify app or a Connect
-/// device. So HomePad browses, searches and controls, and the Spotify app on
+/// device. So Airlie Home browses, searches and controls, and the Spotify app on
 /// this iPad plays by default. Its sound follows the iPad's AirPlay, so it
 /// reaches the HomePods. Any other Connect device can be picked instead.
 ///
 /// Each member can link their own Spotify account, and the household can link
-/// one for guests (`SpotifyAccountBook`). While HomePad recognizes a member
+/// one for guests (`SpotifyAccountBook`). While Airlie Home recognizes a member
 /// with an account, everything here uses theirs (`owner`), else the
 /// household's. Music that plays keeps its account until it stops.
 ///
-/// Setup, once: a Spotify developer app with HomePad's redirect URI, its client
+/// Setup, once: a Spotify developer app with Airlie Home's redirect URI, its client
 /// ID in Settings (kept in the keychain), and a sign-in, here or on a member's
 /// own iPhone. Playback control needs Premium. Spotify's limits for personal
 /// apps are in the README.
@@ -30,7 +30,7 @@ final class SpotifyService {
         /// Turned off in Settings.
         case off
         case needsClientID
-        /// No account is linked for whoever uses HomePad.
+        /// No account is linked for whoever uses Airlie Home.
         case signedOut
         case signingIn
         case ready
@@ -78,18 +78,18 @@ final class SpotifyService {
     @ObservationIgnored var lastPlayingAt: Date?
     /// True while Spotify is the music source, from the media service.
     @ObservationIgnored var isSelected: () -> Bool = { false }
-    /// The member HomePad recognizes now, from the media service.
+    /// The member Airlie Home recognizes now, from the media service.
     @ObservationIgnored var recognizedMember: () -> UUID? = { nil }
     /// A member's name, for saying whose Spotify this iPad has.
     @ObservationIgnored var memberName: (UUID) -> String? = { _ in nil }
     /// The account in use changed. The media service reads Spotify again.
     @ObservationIgnored var onAccountChange: () -> Void = {}
-    /// True while another app's audio plays on this iPad, which tells HomePad
+    /// True while another app's audio plays on this iPad, which tells Airlie Home
     /// that a tablet Spotify plays on is this one (`SpotifyThisIPad`).
     @ObservationIgnored var otherAppPlaysHere: () -> Bool = { false }
-    /// True while HomePad's own players play, from the media service.
+    /// True while Airlie Home's own players play, from the media service.
     @ObservationIgnored var homePadPlays: () -> Bool = { false }
-    /// The devices listed when HomePad opened Spotify here, until that wake ends.
+    /// The devices listed when Airlie Home opened Spotify here, until that wake ends.
     @ObservationIgnored var wakeBaseline: Set<String>?
     /// When Spotify last played on this iPad, to measure how long it stays a
     /// Connect device after it stops (in the audio trace).
@@ -152,7 +152,7 @@ final class SpotifyService {
     var accountName: String? { currentRecord?.user?.name }
 
     /// True when Spotify is offered as a music source: it is on, and an
-    /// account is linked for whoever uses HomePad.
+    /// account is linked for whoever uses Airlie Home.
     var isOffered: Bool { isEnabled && owner != nil }
 
     var status: Status {
@@ -169,7 +169,7 @@ final class SpotifyService {
 
     /// Where the Spotify app on this iPad stands as a Connect device.
     enum HereState: Equatable {
-        /// HomePad has not yet learned which device is this iPad.
+        /// Airlie Home has not yet learned which device is this iPad.
         case unknown
         /// Learned, and not in the device list: closed, or asleep after it stopped.
         case notOpen
@@ -194,7 +194,7 @@ final class SpotifyService {
 
     // MARK: The account in use
 
-    /// Uses the account for whoever HomePad recognizes (`SpotifyAccountChoice`).
+    /// Uses the account for whoever Airlie Home recognizes (`SpotifyAccountChoice`).
     /// Music from the account in use keeps it until it stops, unless someone
     /// starts new music (`startsNewMusic`).
     func followRecognizedMember(startsNewMusic: Bool = false) {
@@ -204,13 +204,13 @@ final class SpotifyService {
         use(next)
     }
 
-    /// The account for whoever HomePad recognizes now. It differs from `owner`
+    /// The account for whoever Airlie Home recognizes now. It differs from `owner`
     /// while the last account's music plays on.
     var wantedOwner: SpotifyAccountOwner? {
         SpotifyAccountChoice.wanted(recognized: recognizedMember(), linked: accounts.owners)
     }
 
-    /// The name of the account kept while its music plays, when HomePad
+    /// The name of the account kept while its music plays, when Airlie Home
     /// recognizes someone else, for a line that says so.
     var keptForPlayingMusic: String? {
         guard let owner, owner != wantedOwner else { return nil }
@@ -317,7 +317,7 @@ final class SpotifyService {
     func signOut() { signOut(.household) }
 
     /// Removes an account's refresh token and record from this iPad. The next
-    /// account for whoever uses HomePad takes over at once.
+    /// account for whoever uses Airlie Home takes over at once.
     func signOut(_ owner: SpotifyAccountOwner) {
         accounts.remove(owner)
         if self.owner == owner { use(wantedOwner) }

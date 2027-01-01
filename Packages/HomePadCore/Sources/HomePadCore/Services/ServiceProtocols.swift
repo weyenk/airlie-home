@@ -24,10 +24,10 @@ public protocol SmartHomeService: AnyObject {
     /// Latest still image for a camera, JPEG.
     func snapshot(cameraID: HomeCamera.ID) async throws -> Data?
     func setFavorite(_ accessoryID: HomeAccessory.ID, isFavorite: Bool)
-    /// The ID this HomePad knows an accessory, scene or camera by, for an ID
-    /// that may have been saved on another HomePad, such as a favorite or a
+    /// The ID this Airlie Home knows an accessory, scene or camera by, for an ID
+    /// that may have been saved on another Airlie Home, such as a favorite or a
     /// face's tile picked there. HomeKit gives the same accessory a different
-    /// identifier on every iPad. Returns `id` itself when it is this HomePad's
+    /// identifier on every iPad. Returns `id` itself when it is this Airlie Home's
     /// own or nothing here matches it. Compare saved IDs through this, never
     /// with `==` against `accessories`.
     func localID(for id: String) -> String
@@ -73,7 +73,7 @@ public extension SmartHomeService {
 
     func localID(for id: String) -> String { id }
 
-    /// Saved IDs as this HomePad knows them, in order and each once.
+    /// Saved IDs as this Airlie Home knows them, in order and each once.
     func localIDs(for ids: [String]) -> [String] {
         var seen = Set<String>()
         return ids.map { localID(for: $0) }.filter { seen.insert($0).inserted }
@@ -87,7 +87,7 @@ public extension SmartHomeService {
         localIDs(for: favoriteAccessoryIDs).compactMap { id in accessories.first { $0.id == id } }
     }
 
-    /// The accessory a saved ID names, here or on another HomePad.
+    /// The accessory a saved ID names, here or on another Airlie Home.
     func accessory(_ id: HomeAccessory.ID) -> HomeAccessory? {
         let id = localID(for: id)
         return accessories.first { $0.id == id }
@@ -190,7 +190,7 @@ public protocol PresenceService: AnyObject {
     /// True when the device has a TrueDepth (Face ID) camera.
     var hasTrueDepth: Bool { get }
     /// True while face recognition loads its models after launch, when nobody
-    /// can be recognized yet and HomePad shows guest content. A few seconds on
+    /// can be recognized yet and Airlie Home shows guest content. A few seconds on
     /// most launches, up to a minute after the iPad was turned on.
     var isRecognitionStarting: Bool { get }
 
@@ -271,7 +271,7 @@ public extension WeatherService {
 
 @MainActor
 public protocol IntercomService: AnyObject {
-    /// Other HomePads and companion devices reachable on the network.
+    /// Other Airlie Homes and companion devices reachable on the network.
     var peers: [String] { get }
     /// Send a short spoken announcement (recorded audio) or text to everyone, or to one peer.
     func announce(text: String, audio: Data?, to peer: String?) async throws

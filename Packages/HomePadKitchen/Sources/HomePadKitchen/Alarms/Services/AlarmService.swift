@@ -5,13 +5,13 @@ import Observation
 /// Wake-up alarms: each person's list, when each rings next, and which ring now.
 ///
 /// - Alarms persist across launches, with the next ring of each, so one that
-///   came due while HomePad was closed still rings if it is less than
+///   came due while Airlie Home was closed still rings if it is less than
 ///   `ringWindow` late.
 /// - At its time an alarm rings in the app (`AlarmRingingOverlay`) and posts
 ///   `.wake`. Stop sets up the next day it repeats, or turns a one-time alarm
 ///   off. Snooze rings again in nine minutes. An alarm nobody answers stops
 ///   after `ringWindow`.
-/// - AlarmKit rings each alarm while HomePad is in the background
+/// - AlarmKit rings each alarm while Airlie Home is in the background
 ///   (`AlarmRingScheduling`). In the foreground the service rings first and
 ///   cancels the system alarm.
 @MainActor
@@ -27,7 +27,7 @@ public final class AlarmService {
     public private(set) var ringing: [UUID: Date] = [:]
 
     /// How long an alarm rings before it stops by itself, and how late one
-    /// that came due while HomePad was closed may still ring.
+    /// that came due while Airlie Home was closed may still ring.
     static let ringWindow: TimeInterval = 10 * 60
 
     @ObservationIgnored private let store: AlarmStateStore
@@ -131,7 +131,7 @@ public final class AlarmService {
     }
 
     /// Keeps a person's alarms theirs under the ID the household knows them
-    /// by, after this HomePad joined a household that already had them.
+    /// by, after this Airlie Home joined a household that already had them.
     public func moveOwner(from old: UUID, to new: UUID) {
         guard alarms.contains(where: { $0.ownerID == old }) else { return }
         for index in alarms.indices where alarms[index].ownerID == old {

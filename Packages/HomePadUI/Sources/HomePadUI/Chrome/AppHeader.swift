@@ -34,7 +34,7 @@ public struct AppHeader<TitleAccessory: View, Accessory: View>: View {
     ///     full-bleed screen that shows its title elsewhere, such as the recipe card.
     ///   - onBack: Shows a back button before the title. Nil hides it.
     ///   - backLabel: What VoiceOver reads for the back button, usually the previous screen's name.
-    ///   - onClose: Overrides the shell's close action. Leave nil inside HomePad.
+    ///   - onClose: Overrides the shell's close action. Leave nil inside Airlie Home.
     ///   - accessory: The toolbar before the close button: `GlassIconButton`s,
     ///     `GlassCapsuleButton`s, `HeaderMenu`s and `ToolbarGroup`s, without a stack around them.
     ///   - titleAccessory: Controls right after the title that change what the

@@ -24,7 +24,7 @@ struct PhotoGridView: View {
 
     var body: some View {
         if photos.isEmpty {
-            EmptyStateView("No Photos", message: "This album has no photos HomePad can show.", systemImage: "photo")
+            EmptyStateView("No Photos", message: "This album has no photos Airlie Home can show.", systemImage: "photo")
         } else {
             ScrollViewReader { proxy in
                 ScrollView {

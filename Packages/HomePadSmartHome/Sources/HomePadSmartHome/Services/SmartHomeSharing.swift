@@ -1,13 +1,13 @@
 import Foundation
 import HomePadCore
 
-/// What the Smart Home module shares with the household's other HomePads
+/// What the Smart Home module shares with the household's other Airlie Homes
 /// (Core's shared documents, carried by Connect):
 ///
 /// - `smarthome.favorites`, the household's: the Home app's favorite
 ///   accessories and scenes. They used to go through iCloud key-value
 ///   storage, which reaches only one Apple Account.
-/// - `smarthome.homeKitDirectory`, each HomePad's own: what it calls each of
+/// - `smarthome.homeKitDirectory`, each Airlie Home's own: what it calls each of
 ///   its HomeKit objects (`HomeKitDirectory`), so the others can turn the
 ///   HomeKit IDs it saves into theirs (`HomeKitIDTranslator`).
 @MainActor
@@ -16,7 +16,7 @@ enum SmartHomeSharing {
     static let directoryKind = "smarthome.homeKitDirectory"
 
     static func register(service: UnifiedSmartHomeService, settings: SettingsStore, in registry: ModuleRegistry) {
-        // Shared by the household now. An older HomePad on the same Apple Account may still write these to iCloud.
+        // Shared by the household now. An older Airlie Home on the same Apple Account may still write these to iCloud.
         for key in [SmartHomeSettings.favoriteAccessoryIDs, SmartHomeSettings.favoriteSceneIDs] {
             settings.stopICloudSync(forKeyNamed: key.name)
         }
@@ -37,7 +37,7 @@ enum SmartHomeSharing {
 
     // MARK: Favorites
 
-    /// The favorites as saved, with each HomePad's own IDs in them.
+    /// The favorites as saved, with each Airlie Home's own IDs in them.
     struct Favorites: Codable, Equatable {
         var accessories: [String]?
         var scenes: [String]?
@@ -73,7 +73,7 @@ enum SmartHomeSharing {
 
     // MARK: HomeKit directory
 
-    /// This HomePad's directory, or the one shared before while Apple Home
+    /// This Airlie Home's directory, or the one shared before while Apple Home
     /// has not loaded here.
     static func readDirectory(_ translator: HomeKitIDTranslator) -> SharedDocumentValue {
         guard let content = translator.sharedContent else { return .onlyThisHomePad }

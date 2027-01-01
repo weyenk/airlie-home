@@ -3,18 +3,18 @@ import Foundation
 import HomePadCore
 import Observation
 
-/// On a HomePad: Use Personal Device. Installed as `services.personalDevices`.
+/// On an Airlie Home: Use Personal Device. Installed as `services.personalDevices`.
 ///
 /// - Linking: a member's phone or Mac sends its public key (`approval.link`).
-///   Someone at this HomePad allows it, and the member must be recognized
+///   Someone at this Airlie Home allows it, and the member must be recognized
 ///   here or the iPad's owner must pass Face ID or the passcode.
-/// - Approving: the gate asks, this HomePad sends an `approval.request` to
+/// - Approving: the gate asks, this Airlie Home sends an `approval.request` to
 ///   the member's linked devices and waits up to 30 seconds. `ApprovalLedger`
 ///   checks every answer.
 @MainActor
 @Observable
 public final class PersonalDeviceApprover: PersonalDeviceService {
-    /// A device waiting for someone at this HomePad to allow its link.
+    /// A device waiting for someone at this Airlie Home to allow its link.
     public struct PendingLink: Identifiable, Equatable {
         let device: LinkedDevice
         let expiresAt: Date
@@ -36,7 +36,7 @@ public final class PersonalDeviceApprover: PersonalDeviceService {
     @ObservationIgnored var now: () -> Date = Date.init
     /// How long a request waits for an answer. Tests shorten it.
     @ObservationIgnored var requestLifetime = ApprovalPolicy.requestLifetime
-    /// This HomePad's own key, given to linked phones for their photos. Tests use a key in memory.
+    /// This Airlie Home's own key, given to linked phones for their photos. Tests use a key in memory.
     @ObservationIgnored lazy var homePadKey: HomePadKey? = HomePadKey.stored()
     /// Asks the iPad's owner for Face ID or the passcode before a link is allowed.
     @ObservationIgnored var verifyOwner: @MainActor (String) async -> Bool = OwnerVerification.verify
@@ -91,10 +91,10 @@ public final class PersonalDeviceApprover: PersonalDeviceService {
         let request = ApprovalRequest(memberID: member, homePadID: link.identity.deviceID, homePadName: link.identity.name,
                                       appID: appID, appTitle: appTitle, lifetime: requestLifetime)
         guard let message = try? link.message(.approvalRequest, request) else {
-            return .unavailable("HomePad could not ask \(first.name).")
+            return .unavailable("Airlie Home could not ask \(first.name).")
         }
         ledger.issue(request, now: now())
-        let unreachable = "\(first.name) isn't reachable. Open HomePad on it, then try again."
+        let unreachable = "\(first.name) isn't reachable. Open Airlie Home on it, then try again."
         return await withTaskCancellationHandler {
             await withCheckedContinuation { continuation in
                 let timeout = Task { [weak self] in
@@ -222,27 +222,27 @@ extension PersonalDeviceApprover {
         #endif
     }
 
-    /// Someone at this HomePad allowed a link. The member must be recognized
+    /// Someone at this Airlie Home allowed a link. The member must be recognized
     /// here, or the iPad's owner must pass Face ID or the passcode.
     public func allow(_ pending: PendingLink) async {
         guard pendingLinks.contains(pending) else { return }
         let household = services.household
         let isAtScreen = household.isPersonalContentUnlocked && household.activeMemberID == pending.memberID
         if !isAtScreen {
-            let reason = "Let \(pending.deviceName) unlock \(memberName(pending.memberID))'s apps on this HomePad"
+            let reason = "Let \(pending.deviceName) unlock \(memberName(pending.memberID))'s apps on this Airlie Home"
             guard await verifyOwner(reason) else { return }
         }
         save(pending)
     }
 
-    /// Someone at this HomePad turned a link down.
+    /// Someone at this Airlie Home turned a link down.
     public func decline(_ pending: PendingLink) {
         guard pendingLinks.contains(pending) else { return }
         pendingLinks.removeAll { $0.id == pending.id }
         sendState(to: pending.id, message: "\(link.identity.name) didn't allow it.")
     }
 
-    /// Stops a device approving on this HomePad, from Settings.
+    /// Stops a device approving on this Airlie Home, from Settings.
     func remove(_ deviceID: String) {
         store.remove(deviceID)
         sendState(to: deviceID)
@@ -253,7 +253,7 @@ extension PersonalDeviceApprover {
         services.household.members.first { $0.id == id }?.name ?? "Someone"
     }
 
-    /// A person took the household's ID for them as this HomePad joined its
+    /// A person took the household's ID for them as this Airlie Home joined its
     /// setup: their devices stay linked, and each is told the new ID, since a
     /// device answers only requests for the person it knows it is linked to.
     func moveLinks(from old: UUID, to new: UUID) {
@@ -283,7 +283,7 @@ extension PersonalDeviceApprover {
         sendState(to: pending.id, message: "Nobody allowed it on \(link.identity.name) in time.")
     }
 
-    /// What this HomePad holds for one device.
+    /// What this Airlie Home holds for one device.
     func state(for deviceID: String, message: String? = nil) -> ApprovalLinkState {
         let members = services.household.members
         let device = store.device(deviceID)

@@ -14,7 +14,7 @@ public struct WorldClockCity: Codable, Hashable, Identifiable, Sendable {
 
     public var timeZone: TimeZone { TimeZone(identifier: timeZoneID) ?? .current }
 
-    /// What a new HomePad shows before anyone edits the list.
+    /// What a new Airlie Home shows before anyone edits the list.
     public static let defaults: [WorldClockCity] = [
         WorldClockCity(name: "New York", timeZoneID: "America/New_York"),
         WorldClockCity(name: "London", timeZoneID: "Europe/London"),

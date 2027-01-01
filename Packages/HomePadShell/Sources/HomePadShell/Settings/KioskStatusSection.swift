@@ -14,7 +14,7 @@ struct KioskStatusSection: View {
                 LabeledContent("Power", value: powerText(kiosk.health))
                 LabeledContent("Temperature", value: thermalText(kiosk.health.thermalState))
             } else {
-                Text("Live status shows on the iPad running HomePad.").foregroundStyle(.secondary)
+                Text("Live status shows on the iPad running Airlie Home.").foregroundStyle(.secondary)
             }
         }
     }

@@ -10,7 +10,7 @@ enum AlarmTools {
         [setAlarm(service, household, clock), turnOffAlarms(service, household), listAlarms(service, household, clock)]
     }
 
-    private static let notRecognized = "Alarms are personal. Ask the person to look at the screen so HomePad recognizes them."
+    private static let notRecognized = "Alarms are personal. Ask the person to look at the screen so Airlie Home recognizes them."
 
     /// The member at the screen, once recognized.
     private static func owner(_ household: Household) -> UUID? {

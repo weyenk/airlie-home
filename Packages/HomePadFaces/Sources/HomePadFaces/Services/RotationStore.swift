@@ -3,7 +3,7 @@ import HomePadCore
 import Observation
 
 /// Stores the Smart Rotation rules in settings. Connect shares them with the
-/// household's other HomePads (`FaceSharing`).
+/// household's other Airlie Homes (`FaceSharing`).
 @MainActor
 @Observable
 final class RotationStore {

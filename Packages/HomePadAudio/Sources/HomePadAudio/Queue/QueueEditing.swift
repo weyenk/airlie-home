@@ -13,7 +13,7 @@ struct QueueAbilities: OptionSet, Hashable, Sendable {
     static let all: QueueAbilities = [.edit, .add, .shuffle, .repeat]
 }
 
-/// A local player whose queue HomePad can change: Apple Music and the simulator demo.
+/// A local player whose queue Airlie Home can change: Apple Music and the simulator demo.
 @MainActor
 protocol QueueEditing: PlaybackSource {
     var queueAbilities: QueueAbilities { get }

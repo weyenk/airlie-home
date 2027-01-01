@@ -5,7 +5,7 @@ import Photos
 /// from any thread, so these run off the main thread, where a library of tens
 /// of thousands of photos cannot stall the screen.
 enum PhotoKitQueries {
-    /// Every album HomePad can show, in PhotoKit's order. `PhotoAlbumRules`
+    /// Every album Airlie Home can show, in PhotoKit's order. `PhotoAlbumRules`
     /// arranges them. With limited access each album holds only the photos
     /// the person allowed.
     static func albums(pickedIDs: [String]) -> [PhotoAlbum] {
@@ -34,7 +34,7 @@ enum PhotoKitQueries {
     }
 
 
-    /// The identifiers that still name a photo HomePad can read, in the order given.
+    /// The identifiers that still name a photo Airlie Home can read, in the order given.
     static func existingAssetIDs(_ identifiers: [String]) -> [String] {
         guard !identifiers.isEmpty else { return [] }
         var found = Set<String>()

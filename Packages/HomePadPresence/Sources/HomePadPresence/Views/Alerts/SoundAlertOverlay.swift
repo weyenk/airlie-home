@@ -48,7 +48,7 @@ private struct AlarmTakeover: View {
                     Text(alarm.kind.alertHeadline)
                         .font(.display(64, weight: .bold))
                         .multilineTextAlignment(.center)
-                    Text("HomePad heard an alarm at \(alarm.time.formatted(date: .omitted, time: .shortened)). Check your home and get to safety if needed.")
+                    Text("Airlie Home heard an alarm at \(alarm.time.formatted(date: .omitted, time: .shortened)). Check your home and get to safety if needed.")
                         .font(.title2)
                         .multilineTextAlignment(.center)
                         .frame(maxWidth: 720)

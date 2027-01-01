@@ -1,7 +1,7 @@
 import Foundation
 import MusicKit
 
-/// The Apple Music API for one household member: this HomePad's own developer
+/// The Apple Music API for one household member: this Airlie Home's own developer
 /// token with that person's Music User Token, sent straight to
 /// api.music.apple.com. MusicKit's own requests add the token of the account
 /// signed in on this iPad, so they can only ever read the iPad's library.
@@ -11,14 +11,14 @@ import MusicKit
 struct AppleMusicAPI: Sendable {
     /// Sends one request. URLSession in the app, recorded answers in tests and the simulator demo.
     typealias Transport = @Sendable (URLRequest) async throws -> (Data, URLResponse)
-    /// This HomePad's developer token. `refresh` skips MusicKit's cache.
+    /// This Airlie Home's developer token. `refresh` skips MusicKit's cache.
     typealias DeveloperToken = @Sendable (_ refresh: Bool) async throws -> String
 
     enum Failure: Error, Equatable {
         /// 401 or 403: the person's token no longer works. It ran out, they
-        /// turned off HomePad's access, or their subscription lapsed.
+        /// turned off Airlie Home's access, or their subscription lapsed.
         case tokenRejected(Int)
-        /// MusicKit gave this HomePad no developer token (the MusicKit App Service is off).
+        /// MusicKit gave this Airlie Home no developer token (the MusicKit App Service is off).
         case noDeveloperToken
         case http(Int)
         case offline
@@ -138,7 +138,7 @@ struct APIPage: Decodable, Sendable {
 
 /// One Apple Music API resource: a song, album, playlist, artist or station,
 /// from the catalog or a person's library, or a recommendation. Only the
-/// fields HomePad shows are read.
+/// fields Airlie Home shows are read.
 struct APIResource: Decodable, Sendable {
     var id: String
     var type: String

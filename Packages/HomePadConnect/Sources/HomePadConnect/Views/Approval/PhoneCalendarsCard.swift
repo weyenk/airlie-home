@@ -2,9 +2,9 @@ import HomePadCore
 import HomePadUI
 import SwiftUI
 
-/// On an iPhone, in a HomePad's remote, once the iPhone is linked to someone
+/// On an iPhone, in an Airlie Home's remote, once the iPhone is linked to someone
 /// there: Show My Calendars. The person checks which of the iPhone's
-/// calendars and reminders lists that HomePad may show while it recognizes
+/// calendars and reminders lists that Airlie Home may show while it recognizes
 /// them. What they add or check off there is saved on this iPhone.
 struct PhoneCalendarsCard: View {
     @Environment(ConnectRuntime.self) private var connect
@@ -23,7 +23,7 @@ struct PhoneCalendarsCard: View {
                     if homePad.supportsPhoneCalendars {
                         content(member)
                     } else {
-                        Text("Update HomePad on \(peer.name) to show the calendars on this iPhone there.")
+                        Text("Update Airlie Home on \(peer.name) to show the calendars on this iPhone there.")
                             .foregroundStyle(.secondary)
                     }
                 }
@@ -54,7 +54,7 @@ struct PhoneCalendarsCard: View {
                     .foregroundStyle(.orange)
                     .fixedSize(horizontal: false, vertical: true)
             } else {
-                Text("\(peer.name) wakes HomePad on this iPhone over Bluetooth when it recognizes \(member.name), to fetch your calendars and save changes made there. If you force quit HomePad or restart this iPhone, open HomePad once so \(peer.name) can reach it again.")
+                Text("\(peer.name) wakes Airlie Home on this iPhone over Bluetooth when it recognizes \(member.name), to fetch your calendars and save changes made there. If you force quit Airlie Home or restart this iPhone, open Airlie Home once so \(peer.name) can reach it again.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -75,7 +75,7 @@ struct PhoneCalendarsCard: View {
             Text(title).font(.headline)
             if !hasAccess {
                 if isDenied {
-                    Text("Allow HomePad full access in Settings, Privacy & Security, \(kind == .reminders ? "Reminders" : "Calendars"), to choose.")
+                    Text("Allow Airlie Home full access in Settings, Privacy & Security, \(kind == .reminders ? "Reminders" : "Calendars"), to choose.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)

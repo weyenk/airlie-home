@@ -1,7 +1,7 @@
 import HomePadUI
 import SwiftUI
 
-/// The cover of what plays on a HomePad: the image the HomePad attached, its
+/// The cover of what plays on an Airlie Home: the image the Airlie Home attached, its
 /// web cover, or a music note on glass when there is none.
 struct MusicArtwork: View {
     @Environment(ConnectRuntime.self) private var connect

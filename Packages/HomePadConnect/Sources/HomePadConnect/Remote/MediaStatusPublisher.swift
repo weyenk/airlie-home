@@ -3,7 +3,7 @@ import HomePadCore
 import HomePadUI
 import Observation
 
-/// On a HomePad: pushes `RemoteMediaStatus` to the companions that watch its
+/// On an Airlie Home: pushes `RemoteMediaStatus` to the companions that watch its
 /// music, whenever something changes, so a phone never has to ask again and again.
 ///
 /// It works only while someone watches. Changes arrive through Observation

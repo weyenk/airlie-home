@@ -2,7 +2,7 @@ import HomePadCore
 import HomePadUI
 import SwiftUI
 
-/// On a HomePad, in Devices & Sharing: the phones and Macs that approve
+/// On an Airlie Home, in Devices & Sharing: the phones and Macs that approve
 /// unlocks here, with a way to stop each one.
 struct PersonalDevicesSection: View {
     @Environment(ConnectRuntime.self) private var connect
@@ -34,7 +34,7 @@ struct PersonalDevicesSection: View {
         } header: {
             Text("Personal Devices")
         } footer: {
-            Text("A person's own iPhone or Mac can approve opening their personal apps here with Use Personal Device. To set one up, open HomePad on it, pick this HomePad and choose who uses it, then allow it here.")
+            Text("A person's own iPhone or Mac can approve opening their personal apps here with Use Personal Device. To set one up, open Airlie Home on it, pick this Airlie Home and choose who uses it, then allow it here.")
         }
         .onAppear { approver.pruneLinks() }
     }

@@ -9,7 +9,7 @@ extension AppleMusicPlayer {
     func loadResumePoint(settings: SettingsStore) {
         self.settings = settings
         resumePoint = settings[AudioSettings.appleMusicResume]
-        // Nothing is queued at launch: MusicKit's queue does not outlive HomePad.
+        // Nothing is queued at launch: MusicKit's queue does not outlive Airlie Home.
         if let resumePoint {
             nowPlaying = Self.preview(resumePoint)
             currentArtwork = resumePoint.artwork

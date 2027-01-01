@@ -2,14 +2,14 @@ import Foundation
 import HomePadCore
 import Observation
 
-/// On a companion: the latest status of each HomePad, and a way to control them.
+/// On a companion: the latest status of each Airlie Home, and a way to control them.
 @MainActor
 @Observable
 public final class RemoteHomePads {
     public private(set) var statuses: [String: HomePadStatus] = [:]
 
     @ObservationIgnored private let link: PeerLink
-    /// Sends one message to one HomePad, the link by default. Tests put a HomePad
+    /// Sends one message to one Airlie Home, the link by default. Tests put an Airlie Home
     /// in memory behind it.
     @ObservationIgnored var transmit: @MainActor (PeerMessage, String) async throws -> Void
     /// Commands waiting for their `CommandReply`, by command message ID.
@@ -46,44 +46,44 @@ public final class RemoteHomePads {
 
     public func status(of peerID: String) -> HomePadStatus? { statuses[peerID] }
 
-    /// Every running or paused timer across HomePads, soonest first.
+    /// Every running or paused timer across Airlie Homes, soonest first.
     public var timers: [(homePad: String, timer: HomeTimer)] {
         statuses.values
             .flatMap { status in status.timers.map { (status.name, $0) } }
             .sorted { $0.1.remaining() < $1.1.remaining() }
     }
 
-    /// Scenes known to any HomePad, for companions without their own smart home setup.
+    /// Scenes known to any Airlie Home, for companions without their own smart home setup.
     public var scenes: [HomeScene] {
         var seen = Set<String>()
         return statuses.values.flatMap(\.scenes).filter { seen.insert($0.id).inserted }
     }
 
-    /// Asks one HomePad (or all) for fresh status.
+    /// Asks one Airlie Home (or all) for fresh status.
     public func refresh(_ peerID: String? = nil) async {
         guard let message = try? link.message(.statusRequest, [String: String]()) else { return }
         _ = try? await link.send(message, toHomePad: peerID)
     }
 
-    /// Sends a command to one HomePad, or to all when `peerID` is nil, without
-    /// waiting for an answer. Any HomePad understands these, however old.
+    /// Sends a command to one Airlie Home, or to all when `peerID` is nil, without
+    /// waiting for an answer. Any Airlie Home understands these, however old.
     public func send(_ command: RemoteCommand, to peerID: String? = nil) async throws {
         let message = try link.message(.command, command)
         if try await link.send(message, toHomePad: peerID).isEmpty {
-            throw PeerLinkError.peerUnavailable("No HomePad")
+            throw PeerLinkError.peerUnavailable("No Airlie Home")
         }
     }
 
-    /// Sends a command to one HomePad and waits for its answer. Returns the
-    /// HomePad's sentence about it, if any.
+    /// Sends a command to one Airlie Home and waits for its answer. Returns the
+    /// Airlie Home's sentence about it, if any.
     ///
     /// Throws `RemoteError.updateRequired` without sending anything when the
-    /// HomePad's status says it is too old for the command, and also when the
-    /// HomePad answers that it cannot read it.
+    /// Airlie Home's status says it is too old for the command, and also when the
+    /// Airlie Home answers that it cannot read it.
     @discardableResult
     public func perform(_ command: RemoteCommand, on peerID: String, timeout: Duration = .seconds(10)) async throws -> String? {
         guard let status = statuses[peerID] else {
-            throw PeerLinkError.peerUnavailable(link.peer(peerID)?.name ?? "That HomePad")
+            throw PeerLinkError.peerUnavailable(link.peer(peerID)?.name ?? "That Airlie Home")
         }
         guard status.understands(command) else { throw RemoteError.updateRequired(homePad: status.name) }
         let reply = try await request(command, on: peerID, timeout: timeout)
@@ -125,9 +125,9 @@ public final class RemoteHomePads {
 
 /// Why a remote command did not run, in words for the person.
 public enum RemoteError: LocalizedError, Equatable {
-    /// The HomePad runs a HomePad too old for the command.
+    /// The Airlie Home runs an Airlie Home too old for the command.
     case updateRequired(homePad: String)
-    /// The HomePad tried and said why it could not.
+    /// The Airlie Home tried and said why it could not.
     case failed(String)
 
     public var errorDescription: String? {

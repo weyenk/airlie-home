@@ -40,7 +40,7 @@ extension CommandExecutor {
 }
 
 /// `-HomePadAudioTrace YES` also writes Documents/remote-trace.txt: each seek a phone or Mac sends,
-/// whether this HomePad could seek, and where playback was, to tell a seek that never arrived from one
+/// whether this Airlie Home could seek, and where playback was, to tell a seek that never arrived from one
 /// the player did not take. On a phone the same file holds the scrubber's side: each drag, the seek it
 /// sent or why it sent none, and each status while the bar holds a seek.
 @MainActor

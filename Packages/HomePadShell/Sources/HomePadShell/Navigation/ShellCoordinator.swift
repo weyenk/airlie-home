@@ -17,7 +17,7 @@ final class ShellCoordinator {
     @ObservationIgnored private let services: AppServices
     @ObservationIgnored private var eventTask: Task<Void, Never>?
     @ObservationIgnored private var hasStarted = false
-    /// HomePad is on screen, for background work's conditions.
+    /// Airlie Home is on screen, for background work's conditions.
     @ObservationIgnored private var isInForeground = true
 
     init(
@@ -70,7 +70,7 @@ final class ShellCoordinator {
     }
 
     /// The app went to the background: give brightness and Auto-Lock back,
-    /// and ask iOS to launch HomePad for background work while it is away.
+    /// and ask iOS to launch Airlie Home for background work while it is away.
     func sceneDidEnterBackground() {
         kiosk.stop()
         isInForeground = false

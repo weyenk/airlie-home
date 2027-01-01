@@ -1,7 +1,7 @@
 import Foundation
 
 /// The recognized person's own iPhone calendars and reminders lists, the ones
-/// they chose on that iPhone to share with this HomePad. They are read on the
+/// they chose on that iPhone to share with this Airlie Home. They are read on the
 /// phone and sent over the local peer link. The Connect module installs the
 /// real service, and the Personal module's calendar service shows them beside
 /// the iPad's own calendars, so Calendar, Up Next, the glance, the faces and
@@ -9,14 +9,14 @@ import Foundation
 ///
 /// `snapshot` is nil unless a member is recognized here (not just picked in
 /// People) and one of their linked phones shares calendars or lists. It shows
-/// what the HomePad saved from the phone at once, before the phone answers, and
+/// what the Airlie Home saved from the phone at once, before the phone answers, and
 /// goes back to nil the moment the person stops being recognized.
 ///
 /// Writes go to the phone. Each returns at once and shows in `snapshot` as
 /// pending until the phone saved it, or as waiting or failed with the reason.
 @MainActor
 public protocol PhoneCalendarsService: AnyObject {
-    /// The calendars and lists of the person at the HomePad, or nil.
+    /// The calendars and lists of the person at the Airlie Home, or nil.
     var snapshot: PhoneCalendarSnapshot? { get }
 
     /// Adds an event to one of the phone's calendars, named by `draft.calendarID`.
@@ -33,9 +33,9 @@ public protocol PhoneCalendarsService: AnyObject {
     func discard(_ writeID: UUID)
 }
 
-/// What one HomePad shows of a person's phone calendars and lists.
+/// What one Airlie Home shows of a person's phone calendars and lists.
 public struct PhoneCalendarSnapshot: Equatable, Sendable {
-    /// Whose phone it is. Always the member recognized at the HomePad.
+    /// Whose phone it is. Always the member recognized at the Airlie Home.
     public var memberID: UUID
     /// The phone's name, such as "Kyle's iPhone".
     public var deviceName: String
@@ -44,7 +44,7 @@ public struct PhoneCalendarSnapshot: Equatable, Sendable {
     /// The reminders lists the person shares.
     public var lists: [PhoneCalendar]
     /// Events of the shared calendars inside `window`, with changes the
-    /// HomePad made on top, marked with their state.
+    /// Airlie Home made on top, marked with their state.
     public var events: [PhoneEvent]
     /// Open reminders of the shared lists, and those checked off lately.
     public var reminders: [PhoneReminder]
@@ -115,7 +115,7 @@ public struct PhoneEvent: Identifiable, Hashable, Codable, Sendable {
     public var location: String?
     public var notes: String?
     public var isRecurring: Bool
-    /// Set while a change made on the HomePad waits for the phone, or failed.
+    /// Set while a change made on the Airlie Home waits for the phone, or failed.
     public var status: PhoneWriteStatus?
 
     public init(id: String, itemID: String, externalID: String? = nil, calendarID: String, title: String,
@@ -148,7 +148,7 @@ public struct PhoneReminder: Identifiable, Hashable, Codable, Sendable {
     /// 0 none, 1 high to 9 low, as in EventKit.
     public var priority: Int
     public var notes: String?
-    /// Set while a change made on the HomePad waits for the phone, or failed.
+    /// Set while a change made on the Airlie Home waits for the phone, or failed.
     public var status: PhoneWriteStatus?
 
     public init(id: String, listID: String, title: String, isCompleted: Bool = false, due: Date? = nil,
@@ -165,12 +165,12 @@ public struct PhoneReminder: Identifiable, Hashable, Codable, Sendable {
     }
 }
 
-/// Where a change made on the HomePad stands until the phone saved it.
+/// Where a change made on the Airlie Home stands until the phone saved it.
 public struct PhoneWriteStatus: Hashable, Codable, Sendable {
     public enum State: String, Hashable, Codable, Sendable {
         /// Going to the phone now, waking it if needed.
         case sending
-        /// The phone could not be reached or did not answer. HomePad sends it
+        /// The phone could not be reached or did not answer. Airlie Home sends it
         /// again when the phone is back, or on Retry.
         case waiting
         /// The phone answered that it could not save it, so it is not sent again by itself.

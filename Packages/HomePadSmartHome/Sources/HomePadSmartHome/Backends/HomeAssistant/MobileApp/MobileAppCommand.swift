@@ -1,12 +1,12 @@
 import Foundation
 import HomePadCore
 
-/// What a notification from Home Assistant asks of this HomePad.
+/// What a notification from Home Assistant asks of this Airlie Home.
 ///
 /// Home Assistant's `notify.mobile_app_<device>` delivers `message`, `title`
 /// and `data` over the push channel. A message that names a command runs it,
 /// with its options in `data`. The Home Assistant app's kiosk commands work
-/// where HomePad has the same thing, and HomePad adds its own. Any other
+/// where Airlie Home has the same thing, and Airlie Home adds its own. Any other
 /// message is shown as a banner.
 enum MobileAppCommand: Equatable {
     /// `kiosk_show_screensaver`: the screen sleeps, a dim drifting clock.
@@ -61,7 +61,7 @@ enum MobileAppCommand: Equatable {
         case "kiosk_reload": return .reload
         case "kiosk_default": return .showDefaultFace
         case "kiosk_set_screensaver_mode", "kiosk_set_screensaver_brightness":
-            return .ignored("\(message) has no HomePad equivalent: the sleeping screen is always a dim clock")
+            return .ignored("\(message) has no Airlie Home equivalent: the sleeping screen is always a dim clock")
         case "homepad_show_face": return .showFace(text(data["face"]))
         case "homepad_go_home": return .goHome
         case "homepad_open_app":
@@ -72,7 +72,7 @@ enum MobileAppCommand: Equatable {
             break
         }
         if message.hasPrefix("kiosk_") || message.hasPrefix("homepad_") {
-            return .ignored("\(message) is not a command HomePad knows")
+            return .ignored("\(message) is not a command Airlie Home knows")
         }
         if companionMessages.contains(message) {
             return .ignored("\(message) is for the Home Assistant app")

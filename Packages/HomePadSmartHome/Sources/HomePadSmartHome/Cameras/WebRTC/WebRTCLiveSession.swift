@@ -244,7 +244,7 @@ final class WebRTCLiveSession {
         var errorDescription: String? {
             switch self {
             case .microphoneOff: "The microphone is turned off in Control Center."
-            case .permissionDenied: "HomePad needs the microphone to talk through the camera. You can allow it in the iPad's Settings app."
+            case .permissionDenied: "Airlie Home needs the microphone to talk through the camera. You can allow it in the iPad's Settings app."
             }
         }
     }

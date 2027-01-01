@@ -56,9 +56,9 @@ struct HomeLayout: Codable, Hashable, Sendable {
         return known + rest
     }
 
-    /// The layout with each saved ID as this HomePad knows it. Where two saved
-    /// tile sizes name one accessory, as when two HomePads each set one, the
-    /// size saved under this HomePad's own ID wins.
+    /// The layout with each saved ID as this Airlie Home knows it. Where two saved
+    /// tile sizes name one accessory, as when two Airlie Homes each set one, the
+    /// size saved under this Airlie Home's own ID wins.
     func localized(by localID: (String) -> String) -> HomeLayout {
         var layout = self
         layout.hiddenIDs = Set(hiddenIDs.map(localID))

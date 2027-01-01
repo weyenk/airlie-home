@@ -3,7 +3,7 @@ import Testing
 @testable import HomePadCore
 
 /// What Core gives the household's shared setup: the shared part of a person,
-/// applying people from another HomePad, a person taking the household's ID,
+/// applying people from another Airlie Home, a person taking the household's ID,
 /// and moving saved values with them.
 @MainActor @Suite struct SharedSetupCoreTests {
     private func makeSettings() -> SettingsStore {

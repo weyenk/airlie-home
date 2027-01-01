@@ -2,7 +2,7 @@ import Foundation
 import HomePadCore
 
 /// Keeps this iPad's device ID and its registration. Both stay on this iPad:
-/// another HomePad must register as a device of its own.
+/// another Airlie Home must register as a device of its own.
 @MainActor
 struct MobileAppRegistrationStore {
     /// The stable device ID, made on first use.

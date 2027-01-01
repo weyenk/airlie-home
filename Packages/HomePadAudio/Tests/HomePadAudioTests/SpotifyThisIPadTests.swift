@@ -4,7 +4,7 @@ import Testing
 @testable import HomePadAudio
 
 /// Spotify on this iPad: which Connect device is the Spotify app here, what
-/// HomePad does when it is not open, where the speaker button goes, what the
+/// Airlie Home does when it is not open, where the speaker button goes, what the
 /// volume moves, and which setup step comes next.
 @MainActor @Suite struct SpotifyThisIPadTests {
     private func device(_ id: String, _ type: String = "Tablet", active: Bool = false) -> SpotifyDevice {
@@ -20,19 +20,19 @@ import Testing
 
     // MARK: Which device is this iPad
 
-    /// A device that joins while HomePad has Spotify open here is this iPad.
+    /// A device that joins while Airlie Home has Spotify open here is this iPad.
     @Test func aDeviceThatJoinsDuringAWakeIsThisIPad() {
         let phone = device("phone", "Smartphone"), here = device("here")
         #expect(SpotifyThisIPad.identify(seen([phone, here], before: ["phone"])) == "here")
         // Two join at once: the tablet is this iPad's kind.
         let speaker = device("speaker", "Speaker")
         #expect(SpotifyThisIPad.identify(seen([phone, speaker, here], before: ["phone"])) == "here")
-        // Nothing new: HomePad cannot tell.
+        // Nothing new: Airlie Home cannot tell.
         #expect(SpotifyThisIPad.identify(seen([phone, here], before: ["phone", "here"])) == nil)
     }
 
     /// A tablet that plays while another app's audio plays here is this iPad,
-    /// unless HomePad's own player is what plays.
+    /// unless Airlie Home's own player is what plays.
     @Test func aTabletPlayingWhileThisIPadHearsAnotherAppIsThisIPad() {
         let here = device("here", active: true)
         #expect(SpotifyThisIPad.identify(seen([here], playing: here, otherApp: true)) == "here")
@@ -86,7 +86,7 @@ import Testing
         withExtendedLifetime(services) {}
     }
 
-    /// Guided Access blocks opening another app, so HomePad says how instead of trying.
+    /// Guided Access blocks opening another app, so Airlie Home says how instead of trying.
     @Test func wakeAdviceFollowsGuidedAccessAndTheApp() {
         #expect(SpotifyWake.advice(isInstalled: true, isGuidedAccess: false) == .openSpotify)
         #expect(SpotifyWake.advice(isInstalled: true, isGuidedAccess: true) == .leaveGuidedAccess)

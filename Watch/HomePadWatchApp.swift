@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// HomePad on Apple Watch: intercom push to talk, a timers glance and scene buttons.
-/// It talks only to the paired iPhone, which relays to HomePads.
+/// Airlie Home on Apple Watch: intercom push to talk, a timers glance and scene buttons.
+/// It talks only to the paired iPhone, which relays to Airlie Homes.
 @main
 struct HomePadWatchApp: App {
     @State private var link = WatchLink()

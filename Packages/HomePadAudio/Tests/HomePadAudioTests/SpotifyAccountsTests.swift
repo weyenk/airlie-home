@@ -208,7 +208,7 @@ import Testing
         spotify.accounts.link(.member(kyle), record: SpotifyAccountRecord(user: SpotifyUser(id: "kyle", name: "kyle_s"), thisIPadID: "ipad"),
                               refreshToken: "K")
         spotify.accounts.link(.member(sam), record: SpotifyAccountRecord(user: SpotifyUser(id: "sam", name: "sam")), refreshToken: "S")
-        // HomePad saw the iPad's Spotify app in Kyle's device list.
+        // Airlie Home saw the iPad's Spotify app in Kyle's device list.
         var recognized = kyle
         spotify.recognizedMember = { recognized }
         spotify.followRecognizedMember()

@@ -144,7 +144,7 @@ public final class KitchenContext {
 
     // MARK: Reopening
 
-    /// Reopens the recipe left open before HomePad last quit, in cooking mode
+    /// Reopens the recipe left open before Airlie Home last quit, in cooking mode
     /// on the same step while that is still recent. Once per launch, and only
     /// when nothing else (the assistant, an import, a launch argument) has
     /// opened a recipe since.

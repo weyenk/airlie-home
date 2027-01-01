@@ -2,7 +2,7 @@ import Foundation
 import HomePadCore
 import Observation
 
-/// This HomePad as a device in Home Assistant, the way the Home Assistant app
+/// This Airlie Home as a device in Home Assistant, the way the Home Assistant app
 /// and Kiosk Satellite are: it registers with the `mobile_app` integration,
 /// reports its sensors (`MobileAppSensor`) as they change, and takes commands
 /// from `notify.mobile_app_<device>` over the push channel on the WebSocket the
@@ -37,7 +37,7 @@ final class HomeAssistantDevice {
     }
 
     var status: Status = .off
-    /// What Home Assistant knows this HomePad as, while registered.
+    /// What Home Assistant knows this Airlie Home as, while registered.
     var registration: MobileAppRegistration.Stored?
     /// Why commands cannot arrive, when Home Assistant refused the push channel.
     var commandsProblem: String?
@@ -98,12 +98,12 @@ final class HomeAssistantDevice {
         set { services.settings[SmartHomeSettings.homeAssistantDeviceEnabled] = newValue }
     }
 
-    /// "Kitchen HomePad", after the room in Devices & Sharing.
+    /// "Kitchen Airlie Home", after the room in Devices & Sharing.
     var deviceName: String {
         MobileAppNaming.deviceName(room: services.settings[CoreSettings.roomName])
     }
 
-    /// The notify action that reaches this HomePad, while registered.
+    /// The notify action that reaches this Airlie Home, while registered.
     var notifyAction: String? {
         registration.map { "notify." + MobileAppNaming.notifyService(deviceName: $0.deviceName) }
     }
@@ -339,7 +339,7 @@ final class HomeAssistantDevice {
 
     /// Home Assistant deleted the registration or forgot the webhook: register again.
     func registrationLost() {
-        log.info("Home Assistant no longer knows this HomePad, registering again")
+        log.info("Home Assistant no longer knows this Airlie Home, registering again")
         save(nil)
         throttle.reset()
         stopReporting()

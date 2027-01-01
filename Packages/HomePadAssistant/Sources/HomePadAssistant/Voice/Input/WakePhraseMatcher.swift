@@ -1,8 +1,8 @@
 import Foundation
 
 /// Finds the wake phrase in a running transcript, tolerating how recognizers
-/// split or mishear it ("hey home pad", "hay homepad"), and returns what was
-/// said after it. It runs on every partial transcript while HomePad waits for
+/// split or mishear it ("hey air lie home", "hay airliehome"), and returns what was
+/// said after it. It runs on every partial transcript while Airlie Home waits for
 /// the phrase, so it skips work that cannot match.
 enum WakePhraseMatcher {
     /// The words after the phrase (possibly empty), or nil when the phrase was not heard.

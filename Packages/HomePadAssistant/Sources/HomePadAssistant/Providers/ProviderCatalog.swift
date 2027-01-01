@@ -1,6 +1,6 @@
 import Foundation
 
-/// Every provider HomePad knows. Model defaults were checked against each
+/// Every provider Airlie Home knows. Model defaults were checked against each
 /// vendor's docs in October 2026. People can load the live model list once a
 /// key is saved, or type any model ID.
 public enum ProviderCatalog {
@@ -97,7 +97,7 @@ public enum ProviderCatalog {
         systemImage: "point.3.connected.trianglepath.dotted", wireFormat: .openAIChat,
         defaultBaseURL: URL(string: "https://openrouter.ai/api/v1"), defaultModel: "openrouter/auto",
         keyURL: URL(string: "https://openrouter.ai/settings/keys"),
-        extraHeaders: ["HTTP-Referer": "https://github.com/ksha23/homepad", "X-Title": "HomePad"]
+        extraHeaders: ["HTTP-Referer": "https://github.com/weyenk/airlie-home", "X-Title": "Airlie Home"]
     )
 
     static let ollama = ProviderDescriptor(

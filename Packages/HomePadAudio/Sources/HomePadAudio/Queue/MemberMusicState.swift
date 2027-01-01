@@ -4,7 +4,7 @@ import MusicKit
 /// One person's music on this iPad: where their queue was, the songs that
 /// follow, shuffle and repeat, and what they played lately. Saved per owner
 /// (`MusicQueueOwner.stateKey`), so each member's queue and place come back
-/// when HomePad recognizes them, and guests share the household's.
+/// when Airlie Home recognizes them, and guests share the household's.
 struct MemberMusicState: Codable, Equatable, Sendable {
     /// The saved song, its queue's source and the moment.
     var resume: MusicResumePoint?
@@ -99,7 +99,7 @@ enum MusicRepeatMode: String, Codable, CaseIterable, Sendable {
     }
 }
 
-/// Something a person played on HomePad, for their Recently Played shelf.
+/// Something a person played on Airlie Home, for their Recently Played shelf.
 struct RecentMusicItem: Codable, Equatable, Identifiable, Sendable {
     enum Kind: String, Codable, Sendable {
         case album, playlist, station, song, artist

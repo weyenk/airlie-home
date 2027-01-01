@@ -4,7 +4,7 @@ import SwiftUI
 
 /// The Dashboards app, an advanced view next to the native Home app: the person's
 /// Home Assistant dashboard (all their cards, WebRTC cameras and more-info dialogs)
-/// and a few curated web panels, each inside HomePad chrome and theme.
+/// and a few curated web panels, each inside Airlie Home chrome and theme.
 ///
 /// It reopens on the page it was left on. A Home Assistant page asked for by
 /// another screen wins, for that visit.

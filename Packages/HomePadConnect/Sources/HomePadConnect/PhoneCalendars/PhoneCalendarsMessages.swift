@@ -7,22 +7,22 @@ import HomePadCore
 // and close). Inside an open visit, on its one session:
 //
 //   phone   calendar.offer      which calendars and lists it shares, with its wake tag
-//   HomePad calendar.request    the shared calendars and their events between two days
+//   Airlie Home calendar.request    the shared calendars and their events between two days
 //   phone   calendar.reply
-//   HomePad reminders.request   the shared lists, open reminders and those checked off lately
+//   Airlie Home reminders.request   the shared lists, open reminders and those checked off lately
 //   phone   reminders.reply
-//   HomePad calendar.change     add an event, or change one occurrence
+//   Airlie Home calendar.change     add an event, or change one occurrence
 //   phone   calendar.changed    the event as saved, or why not
-//   HomePad reminders.change    add a reminder, or check one off
+//   Airlie Home reminders.change    add a reminder, or check one off
 //   phone   reminders.changed   the reminder as saved, or why not
 extension PeerMessageType {
-    /// What a phone shares of its calendars and lists with a HomePad (`CalendarShareOffer`).
+    /// What a phone shares of its calendars and lists with an Airlie Home (`CalendarShareOffer`).
     public static let calendarOffer = PeerMessageType("calendar.offer")
-    /// The HomePad asks for the shared calendars' events (`CalendarRequest`).
+    /// The Airlie Home asks for the shared calendars' events (`CalendarRequest`).
     public static let calendarRequest = PeerMessageType("calendar.request")
     /// The phone's calendars and events (`CalendarReply`).
     public static let calendarReply = PeerMessageType("calendar.reply")
-    /// The HomePad asks for the shared lists' reminders (`RemindersRequest`).
+    /// The Airlie Home asks for the shared lists' reminders (`RemindersRequest`).
     public static let remindersRequest = PeerMessageType("reminders.request")
     /// The phone's lists and reminders (`RemindersReply`).
     public static let remindersReply = PeerMessageType("reminders.reply")
@@ -48,7 +48,7 @@ enum PhoneCalendarsPolicy {
     static let reminderLimit = 1000
     /// Checked-off reminders this many days back still come, so a list shows what was just done.
     static let completedDays = 7
-    /// How long the HomePad waits for the phone to save a change, once it is open.
+    /// How long the Airlie Home waits for the phone to save a change, once it is open.
     static let changeTimeout: TimeInterval = 15
 
     /// The days a visit asks for around `now`: the past week to six weeks ahead, whole days.
@@ -61,8 +61,8 @@ enum PhoneCalendarsPolicy {
 }
 
 /// Body of `calendar.offer`: the calendars and lists this phone shares with
-/// the HomePad, by the phone's identifiers only, and the tag it writes over
-/// Bluetooth. Empty lists mean it shares none of that kind. The HomePad
+/// the Airlie Home, by the phone's identifiers only, and the tag it writes over
+/// Bluetooth. Empty lists mean it shares none of that kind. The Airlie Home
 /// drops what it saved of anything no longer listed at once.
 public struct CalendarShareOffer: Codable, Equatable, Sendable {
     public var calendarIDs: [String]
@@ -81,7 +81,7 @@ public struct CalendarRequest: Codable, Equatable, Sendable {
     public var id: UUID
     public var start: Date
     public var end: Date
-    /// The HomePad's changes still waiting for an answer, so the phone can
+    /// The Airlie Home's changes still waiting for an answer, so the phone can
     /// say which it saved already when an answer got lost.
     public var pendingChanges: [UUID]?
 
@@ -96,12 +96,12 @@ public struct CalendarRequest: Codable, Equatable, Sendable {
 /// Body of `calendar.reply`.
 public struct CalendarReply: Codable, Equatable, Sendable {
     public var requestID: UUID
-    /// The calendars the person shares with this HomePad, the default first.
+    /// The calendars the person shares with this Airlie Home, the default first.
     public var calendars: [PhoneCalendar]
     /// Their events between the request's days, each occurrence on its own.
     public var events: [PhoneEvent]
     /// Which of the request's pending changes the phone has saved, already
-    /// in `events`, so the HomePad stops sending them.
+    /// in `events`, so the Airlie Home stops sending them.
     public var savedChanges: [UUID]?
 
     public init(requestID: UUID, calendars: [PhoneCalendar], events: [PhoneEvent], savedChanges: [UUID]? = nil) {
@@ -191,9 +191,9 @@ public enum PhoneChangeFailure: String, Codable, Sendable, Error {
     case notFound
     /// The calendar or list is read-only on the phone.
     case readOnly
-    /// The person no longer shares that calendar or list with the HomePad.
+    /// The person no longer shares that calendar or list with the Airlie Home.
     case notShared
-    /// HomePad on the phone has no full access to Calendar or Reminders.
+    /// Airlie Home on the phone has no full access to Calendar or Reminders.
     case noAccess
     /// The phone tried and EventKit said no.
     case saveFailed

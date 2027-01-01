@@ -2,12 +2,12 @@ import Foundation
 import HomePadCore
 @testable import HomePadConnect
 
-/// One HomePad in memory: a real `Household`, a registry with two kinds of
+/// One Airlie Home in memory: a real `Household`, a registry with two kinds of
 /// shared documents kept in dictionaries (a layout per owner, and a wallpaper
 /// that can be a photo from this iPad), face data by member that never
 /// travels, and its own `HouseholdSetupSync`. Its layouts keep each widget's
-/// own settings where Same on All HomePads is off, as the Home Screen does,
-/// unless it stands for an older HomePad that knows nothing of the switch.
+/// own settings where Same on All Airlie Homes is off, as the Home Screen does,
+/// unless it stands for an older Airlie Home that knows nothing of the switch.
 @MainActor
 final class TestHomePad {
     static let layoutKind = "test.layout"
@@ -23,9 +23,9 @@ final class TestHomePad {
     var faceData: [UUID: String] = [:]
     let transport: MemoryTransport
     let sync: HouseholdSetupSync
-    /// This HomePad's clock, which a test moves.
+    /// This Airlie Home's clock, which a test moves.
     let clock: TestClock
-    /// True for a HomePad from before Same on All HomePads: it shares and applies layouts as they come.
+    /// True for an Airlie Home from before Same on All Airlie Homes: it shares and applies layouts as they come.
     let isOlderBuild: Bool
 
     init(_ deviceID: String, installedAt: Date, hosts: Bool = false, isOlderBuild: Bool = false, network: SetupNetwork,
@@ -70,13 +70,13 @@ final class TestHomePad {
         }
     }
 
-    /// As the Home Screen reads a layout: widgets with Same on All HomePads off carry the shared copy.
+    /// As the Home Screen reads a layout: widgets with Same on All Airlie Homes off carry the shared copy.
     private func readLayout(_ owner: SharedDocumentOwner) -> SharedDocumentValue {
         guard let layout = layouts[owner] else { return .none }
         return .content(isOlderBuild ? layout : layout.sharingWidgetSettings())
     }
 
-    /// As the Home Screen applies one: widgets with Same on All HomePads off keep this iPad's settings.
+    /// As the Home Screen applies one: widgets with Same on All Airlie Homes off keep this iPad's settings.
     private func applyLayout(_ content: JSONValue?, for owner: SharedDocumentOwner) {
         if isOlderBuild {
             layouts[owner] = content
@@ -112,7 +112,7 @@ final class TestClock: @unchecked Sendable {
     func advance(_ seconds: TimeInterval) { now = now.addingTimeInterval(seconds) }
 }
 
-/// Carries setup messages between test HomePads through `MessageCodec`, as
+/// Carries setup messages between test Airlie Homes through `MessageCodec`, as
 /// the wire would, one at a time and in order, so a test can count them.
 @MainActor
 final class SetupNetwork {
@@ -126,7 +126,7 @@ final class SetupNetwork {
 
     func canReach(_ a: String, _ b: String) -> Bool { links.contains([a, b].sorted()) }
 
-    /// Opens a session between two HomePads: both say hello, and everything that follows arrives.
+    /// Opens a session between two Airlie Homes: both say hello, and everything that follows arrives.
     func connect(_ a: TestHomePad, _ b: TestHomePad) {
         links.insert([a.deviceID, b.deviceID].sorted())
         a.sync.connected(to: b.deviceID)
@@ -161,7 +161,7 @@ final class SetupNetwork {
 final class MemoryTransport: SetupTransport {
     let deviceID: String
     let network: SetupNetwork
-    /// Nil before the HomePad is paired.
+    /// Nil before the Airlie Home is paired.
     var isPaired = true
 
     init(deviceID: String, network: SetupNetwork) {

@@ -1,7 +1,7 @@
 import Foundation
 
 /// A decoded HomeKit setup URI (`X-HM://...`), shown so the eight-digit setup
-/// code can be read out or typed into the Home app. HomePad does not pair it.
+/// code can be read out or typed into the Home app. Airlie Home does not pair it.
 struct HomeKitSetupPayload: Equatable {
     /// The eight setup code digits without dashes.
     var setupCode: String

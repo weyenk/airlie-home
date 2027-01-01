@@ -3,7 +3,7 @@ import HomePadCore
 import Observation
 import UserNotifications
 
-/// On an iPhone or Mac: turns relayed HomePad alerts into system notifications,
+/// On an iPhone or Mac: turns relayed Airlie Home alerts into system notifications,
 /// and keeps the latest one for an in-app banner.
 @MainActor
 @Observable

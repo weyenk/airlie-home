@@ -5,7 +5,7 @@ import Observation
 
 /// Plays library items with MediaPlayer's `applicationQueuePlayer`, Apple's own player
 /// for in-app queues. Like `ApplicationMusicPlayer` it has its own audio session and
-/// AirPlay route, so HomePad claims no session for it, and it works without a
+/// AirPlay route, so Airlie Home claims no session for it, and it works without a
 /// MusicKit token.
 @MainActor
 @Observable

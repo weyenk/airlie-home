@@ -9,7 +9,7 @@ Only one route has published, working code that marks a chat read with no window
 Ranked by how much of the five-person household each option can cover:
 
 1. **Injected helper, SIP off (covers all five, expected but not proven for background users).**
-   - What: launch each user's Messages with a helper dylib (`DYLD_INSERT_LIBRARIES`) that calls `markAllMessagesAsRead` on the chat. BlueBubbles Private API, imsg's bridge (MIT) and BBC (MIT) all do this. A HomePad-owned dylib with one command would be the smallest version.
+   - What: launch each user's Messages with a helper dylib (`DYLD_INSERT_LIBRARIES`) that calls `markAllMessagesAsRead` on the chat. BlueBubbles Private API, imsg's bridge (MIT) and BBC (MIT) all do this. An Airlie Home-owned dylib with one command would be the smallest version.
    - Why it should reach background users: the call goes from Messages to that user's `imagent` with no window involved. BBC says its "Read and typing operations call native methods without opening a conversation". Nobody I found documents a test from a background Fast User Switching session or with the screen locked, so this is unverified.
    - Cost: SIP fully off (`csrutil disable` in Recovery, at the machine) and library validation off (`DisableLibraryValidation`), for the whole Mac. Kyle has to do both in person with an admin password. All five people's messages then sit on a host with weaker protections. Apple silicon Macs with SIP off cannot run iOS apps. Each macOS update can break injection.
    - Status: OpenClaw reports injection works on macOS 26.0 through 26.5.x with no boot-args. imsg issue 350 shows its injected bridge editing and unsending end to end on macOS 27.0.1. The BlueBubbles helper on master crashes Messages right after a mark-read request (issue 72, macOS 26.5.1), so do not take it unpatched.
@@ -24,7 +24,7 @@ Ranked by how much of the five-person household each option can cover:
 4. **Screen Sharing "Log In" sessions held open per user (unknown coverage, speculative).** macOS lets a remote viewer log in as another user in a separate session. If each person's session stayed connected to a viewer, Messages might treat it as on screen. No source confirms that, and it needs an always-connected viewer per person.
 5. **Protocol-level client per person (not recommended).** rustpush (OpenBubbles) implements `Read` (102) and `MessageReadOnDevice`, the signal that tells a person's own devices a message was read. It registers a new iMessage device with Mac hardware codes. Apple flagged Macs used this way in January 2024, and it puts a second, unofficial endpoint on each person's Apple ID.
 
-**Fallback, already built:** HomePad's own read markers. Background users' iPhones stay unread.
+**Fallback, already built:** Airlie Home's own read markers. Background users' iPhones stay unread.
 
 **Suggested order if Kyle wants to test (one variable per test):** first option 3 from one background user, because it changes nothing system-wide. If Messages ignores the press, the choice is between option 1 (SIP off, all five) and option 2 (SIP on, three of five).
 

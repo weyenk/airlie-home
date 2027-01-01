@@ -28,7 +28,7 @@ struct SpotifySettingsSection: View {
             Text("Spotify")
         } footer: {
             Text(spotify.isEnabled
-                 ? "The Spotify app on this iPad plays, and its sound follows this iPad's AirPlay, so it reaches your HomePods. HomePad browses, searches and controls it."
+                 ? "The Spotify app on this iPad plays, and its sound follows this iPad's AirPlay, so it reaches your HomePods. Airlie Home browses, searches and controls it."
                  : "Plays Spotify through the Spotify app on this iPad, to the speakers you pick in AirPlay, and controls your Spotify Connect speakers. Needs Spotify Premium and the Spotify app.")
         }
     }
@@ -50,7 +50,7 @@ enum SpotifySetupStep: Int, CaseIterable, Comparable {
         }
     }
 
-    /// The first step not done, nil once Spotify plays on this iPad. HomePad
+    /// The first step not done, nil once Spotify plays on this iPad. Airlie Home
     /// cannot see the developer dashboard, so the first three count as done
     /// once a client ID works, and each problem Spotify reports points back
     /// to the step that fixes it.
@@ -78,8 +78,8 @@ struct SpotifySetupView: View {
     @State private var clientID = ""
 
     /// What to type on the dashboard. The redirect URI must match exactly.
-    static let appName = "HomePad"
-    static let appDescription = "Spotify on my HomePad iPad"
+    static let appName = "Airlie Home"
+    static let appDescription = "Spotify on my Airlie Home iPad"
     static let dashboardURL = URL(string: "https://developer.spotify.com/dashboard")!
 
     var body: some View {
@@ -123,7 +123,7 @@ struct SpotifySetupView: View {
             } header: {
                 header(.createApp)
             } footer: {
-                Text("Leave Website, Bundle IDs and Android Packages empty. HomePad needs no client secret and no iOS SDK.")
+                Text("Leave Website, Bundle IDs and Android Packages empty. Airlie Home needs no client secret and no iOS SDK.")
             }
             Section {
                 Text("In your new app, open User Management and add the name and email of each Spotify account that will sign in here: yours, each person's own, and the household's if it is another. Up to five.")
@@ -143,7 +143,7 @@ struct SpotifySetupView: View {
             } header: {
                 header(.pasteClientID)
             } footer: {
-                Text("Your app's Basic Information shows it. HomePad keeps it in the keychain.")
+                Text("Your app's Basic Information shows it. Airlie Home keeps it in the keychain.")
             }
             Section {
                 SpotifyAccountRows()
@@ -151,7 +151,7 @@ struct SpotifySetupView: View {
                 header(.signIn)
                     .id(SpotifySetupStep.signIn)
             } footer: {
-                Text("While HomePad recognizes someone with their own account, Spotify in Music uses it: their library, playlists, searches and Now Playing. Guests, and people without one, use the household's. Music that plays keeps its account until it stops. Sign-ins stay on this iPad only. Spotify asks each person to sign in again every six months.")
+                Text("While Airlie Home recognizes someone with their own account, Spotify in Music uses it: their library, playlists, searches and Now Playing. Guests, and people without one, use the household's. Music that plays keeps its account until it stops. Sign-ins stay on this iPad only. Spotify asks each person to sign in again every six months.")
             }
             Section {
                 LabeledContent("Spotify on This iPad", value: hereText)
@@ -161,7 +161,7 @@ struct SpotifySetupView: View {
             } header: {
                 header(.openSpotify)
             } footer: {
-                Text("Open Spotify on this iPad and play any song for a few seconds. HomePad then knows it, and pick your HomePods with the AirPlay button in Music. The Spotify app here plays only the music of the account it is signed in to, so people with other accounts play on their own phone, computer or speakers. Guided Access stops HomePad from opening Spotify, so open it before you start Guided Access.")
+                Text("Open Spotify on this iPad and play any song for a few seconds. Airlie Home then knows it, and pick your HomePods with the AirPlay button in Music. The Spotify app here plays only the music of the account it is signed in to, so people with other accounts play on their own phone, computer or speakers. Guided Access stops Airlie Home from opening Spotify, so open it before you start Guided Access.")
             }
         }
     }

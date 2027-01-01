@@ -45,7 +45,7 @@ final class EventKitCalendarBackend: CalendarBackend {
         }
     }
 
-    /// Write-only access counts as denied: HomePad needs to read events to show them.
+    /// Write-only access counts as denied: Airlie Home needs to read events to show them.
     private static func isDenied(_ status: EKAuthorizationStatus) -> Bool {
         status == .denied || status == .restricted || status == .writeOnly
     }

@@ -2,36 +2,36 @@ import Foundation
 import HomePadCore
 
 // Each person's own Apple Music (`RemoteProtocol.memberAppleMusic` and later).
-// The phone starts, and sends its Music User Token only to a HomePad that
+// The phone starts, and sends its Music User Token only to an Airlie Home that
 // proves who it is, always on one sealed session:
 //
-//   phone   music.share          the member, and a fresh nonce for the HomePad to sign
-//   HomePad music.proof          the nonce signed with the HomePad's key, or music.state with why not
+//   phone   music.share          the member, and a fresh nonce for the Airlie Home to sign
+//   Airlie Home music.proof          the nonce signed with the Airlie Home's key, or music.state with why not
 //   phone   music.token          the member's Music User Token, on the session the proof came on
-//   HomePad music.state          whether that member's Apple Music is linked here now
-//   phone   music.unlink         the person turned it off: the HomePad forgets the token
-//   phone   music.state.request  what the HomePad holds for this phone
+//   Airlie Home music.state          whether that member's Apple Music is linked here now
+//   phone   music.unlink         the person turned it off: the Airlie Home forgets the token
+//   phone   music.state.request  what the Airlie Home holds for this phone
 extension PeerMessageType {
-    /// A phone asks a HomePad to prove itself before it shares a member's Apple Music (`MusicShareRequest`).
+    /// A phone asks an Airlie Home to prove itself before it shares a member's Apple Music (`MusicShareRequest`).
     public static let musicShare = PeerMessageType("music.share")
-    /// The HomePad's signature over the phone's nonce (`MusicShareProof`).
+    /// The Airlie Home's signature over the phone's nonce (`MusicShareProof`).
     public static let musicProof = PeerMessageType("music.proof")
     /// The member's Music User Token (`MusicTokenHandoff`).
     public static let musicToken = PeerMessageType("music.token")
-    /// What a HomePad holds for the phone it tells (`MusicLinkState`).
+    /// What an Airlie Home holds for the phone it tells (`MusicLinkState`).
     public static let musicState = PeerMessageType("music.state")
     /// The phone stops sharing a member's Apple Music (`MusicUnlink`).
     public static let musicUnlink = PeerMessageType("music.unlink")
-    /// A phone asks a HomePad for its `MusicLinkState`.
+    /// A phone asks an Airlie Home for its `MusicLinkState`.
     public static let musicStateRequest = PeerMessageType("music.state.request")
 }
 
 /// Limits of sharing Apple Music.
 enum AppleMusicLinkPolicy {
-    /// How long a share request waits for the HomePad's proof, and how long
+    /// How long a share request waits for the Airlie Home's proof, and how long
     /// that proof stays good for the token that follows it.
     static let proofLifetime: TimeInterval = 30
-    /// The longest token a HomePad keeps. Music User Tokens are a few hundred characters.
+    /// The longest token an Airlie Home keeps. Music User Tokens are a few hundred characters.
     static let maxTokenLength = 4096
     /// The least time between two token sends the phone makes on its own,
     /// so a token the API keeps turning down is not sent over and over.
@@ -41,7 +41,7 @@ enum AppleMusicLinkPolicy {
 /// Body of `music.share`.
 public struct MusicShareRequest: Codable, Equatable, Sendable {
     public var requestID: UUID
-    /// The member this phone is linked to on that HomePad.
+    /// The member this phone is linked to on that Airlie Home.
     public var memberID: UUID
     /// 32 random bytes, single use.
     public var nonce: Data
@@ -64,8 +64,8 @@ public struct MusicShareProof: Codable, Equatable, Sendable {
         self.signature = signature
     }
 
-    /// What the HomePad signs: the nonce, the request, who it is for, and
-    /// both devices, so a proof opens one token handoff, for one member, to one HomePad.
+    /// What the Airlie Home signs: the nonce, the request, who it is for, and
+    /// both devices, so a proof opens one token handoff, for one member, to one Airlie Home.
     static func signedBytes(requestID: UUID, nonce: Data, memberID: UUID, homePadID: String, phoneID: String) -> Data {
         let fields = ["homepad.music.v1", requestID.uuidString, nonce.base64EncodedString(), memberID.uuidString, homePadID, phoneID]
         return Data(fields.joined(separator: "\n").utf8)
@@ -90,13 +90,13 @@ public struct MusicTokenHandoff: Codable, Equatable, Sendable, CustomStringConve
     public var debugDescription: String { description }
 }
 
-/// Body of `music.state`: what a HomePad holds for the phone it tells.
+/// Body of `music.state`: what an Airlie Home holds for the phone it tells.
 public struct MusicLinkState: Codable, Equatable, Sendable {
-    /// The member this phone is linked to on that HomePad, nil when none.
+    /// The member this phone is linked to on that Airlie Home, nil when none.
     public var memberID: UUID?
     /// That member's Apple Music is linked there, with a token.
     public var isLinked: Bool
-    /// The HomePad has no working token for that member and would like a new one.
+    /// The Airlie Home has no working token for that member and would like a new one.
     public var needsToken: Bool
     /// The share this answers, when it answers one.
     public var requestID: UUID?
@@ -122,15 +122,15 @@ public struct MusicUnlink: Codable, Equatable, Sendable {
     }
 }
 
-/// Why a HomePad did not take a share, or a phone did not send its token.
+/// Why an Airlie Home did not take a share, or a phone did not send its token.
 enum MusicShareRefusal: String, Error, Sendable {
-    /// The phone is not linked to that member on that HomePad.
+    /// The phone is not linked to that member on that Airlie Home.
     case notLinked
-    /// The member is no longer in the HomePad's household.
+    /// The member is no longer in the Airlie Home's household.
     case notMember
     /// The proof or the token came too late, on another session, or twice.
     case expired
-    /// The HomePad has no key, or its signature did not match the key the phone kept.
+    /// The Airlie Home has no key, or its signature did not match the key the phone kept.
     case notVerified
     /// The token was empty or too long.
     case badToken

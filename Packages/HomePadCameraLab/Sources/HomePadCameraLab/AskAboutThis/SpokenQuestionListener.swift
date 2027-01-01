@@ -28,7 +28,7 @@ final class SpokenQuestionListener {
         problem = nil
         transcript = ""
         guard await Self.requestPermissions() else {
-            problem = "Allow Speech Recognition and the microphone for HomePad in Settings to ask out loud."
+            problem = "Allow Speech Recognition and the microphone for Airlie Home in Settings to ask out loud."
             return
         }
         guard let recognizer = SFSpeechRecognizer(), recognizer.isAvailable else {

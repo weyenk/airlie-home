@@ -122,10 +122,10 @@ final class SwipeDownToDismissUITests: XCTestCase {
         XCTAssertTrue(nowPlaying(app).exists, "a drag that starts on a slider must not close")
     }
 
-    /// Music's player is a full-screen presentation, which HomePad's Control
+    /// Music's player is a full-screen presentation, which Airlie Home's Control
     /// Center draws under. Over the player the top right corner opens
     /// iPadOS's own Control Center. Once the player is put away, the top edge
-    /// opens HomePad's Control Center over Music.
+    /// opens Airlie Home's Control Center over Music.
     func testTheTopEdgeOpensControlCenterOnceThePlayerIsAway() {
         let app = launch(["-HomePadOpenApp", "nowplaying", "-HomePadAudioDemo", "YES"])
         XCTAssertTrue(nowPlaying(app).waitForExistence(timeout: 15))

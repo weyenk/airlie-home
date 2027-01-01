@@ -67,9 +67,9 @@ struct HomeKitSettingsSection: View {
     private var footer: String {
         switch homeKit.access {
         case .notRequested:
-            "HomePad asks for permission to show and control your Apple Home accessories, scenes and cameras. Nothing leaves this iPad."
+            "Airlie Home asks for permission to show and control your Apple Home accessories, scenes and cameras. Nothing leaves this iPad."
         case .denied, .restricted:
-            "Apple Home access is turned off for HomePad in the iPad's Settings app."
+            "Apple Home access is turned off for Airlie Home in the iPad's Settings app."
         default:
             "Adding an accessory opens Apple's setup sheet for HomeKit and Matter accessories."
         }

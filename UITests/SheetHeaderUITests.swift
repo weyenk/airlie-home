@@ -1,6 +1,6 @@
 import XCTest
 
-/// Every sheet has HomePad's own header: its title, at most one prominent
+/// Every sheet has Airlie Home's own header: its title, at most one prominent
 /// action and the round close button, with no Cancel or Done in its corners.
 /// Each test opens one sheet the way a person would, checks the header and
 /// keeps a screenshot. In landscape the screenshot comes out sideways.
@@ -48,7 +48,7 @@ final class SheetHeaderUITests: XCTestCase {
     func testTimelapsePlayer() {
         let app = launch(["-HomePadOpenApp", "cameralab", "-CameraLabTool", "timelapse"])
         tap(app, "Play Timelapse")
-        expectSheet(app, title: "HomePad Timelapse", action: nil)
+        expectSheet(app, title: "Airlie Home Timelapse", action: nil)
     }
 
     // MARK: Personal

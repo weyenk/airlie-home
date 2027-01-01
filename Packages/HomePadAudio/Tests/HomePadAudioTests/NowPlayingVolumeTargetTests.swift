@@ -34,7 +34,7 @@ import Testing
         let media = await makeMedia()
         media.activeKind = .appleMusic
         // Speakers that take a level get it. Speakers that read but refuse one are this iPad, set by the
-        // system volume. Only speakers HomePad cannot read at all leave the AirPlay menu.
+        // system volume. Only speakers Airlie Home cannot read at all leave the AirPlay menu.
         let volume = media.musicVolume
         let expected: NowPlayingVolumeTarget = volume.canSetVolume ? .appleMusicSpeakers
             : volume.speakerName == nil ? .airPlayMenu : .system

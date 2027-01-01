@@ -1,10 +1,10 @@
 import Foundation
 
 /// What the iPad is doing, as the host of background work reports it: the
-/// shell, once a second while HomePad is on screen, and iOS's launches while
+/// shell, once a second while Airlie Home is on screen, and iOS's launches while
 /// it is in the background.
 public struct BackgroundEnvironment: Equatable, Sendable {
-    /// HomePad is on screen. In the background the display is not HomePad's,
+    /// Airlie Home is on screen. In the background the display is not Airlie Home's,
     /// so the display conditions count as met.
     public var isForeground: Bool
     public var display: DisplayCondition
@@ -102,7 +102,7 @@ public enum BackgroundSchedule {
     }
 
     /// The task's own condition that does not hold, nil when they all do.
-    /// In the background the display is not HomePad's, so only power counts.
+    /// In the background the display is not Airlie Home's, so only power counts.
     public static func conditionBlocker(_ conditions: BackgroundConditions, in environment: BackgroundEnvironment) -> BackgroundBlocker? {
         if environment.isForeground {
             if conditions.contains(.displayIdle), environment.display == .active { return .displayInUse }

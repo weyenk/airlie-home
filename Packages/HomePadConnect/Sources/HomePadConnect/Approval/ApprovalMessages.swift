@@ -3,13 +3,13 @@ import HomePadCore
 
 /// Limits of personal device approval.
 public enum ApprovalPolicy {
-    /// How long a HomePad waits for an answer. A phone shows its prompt no longer.
+    /// How long an Airlie Home waits for an answer. A phone shows its prompt no longer.
     public static let requestLifetime: TimeInterval = 30
-    /// How long a new link waits for someone to allow it on the HomePad.
+    /// How long a new link waits for someone to allow it on the Airlie Home.
     public static let linkLifetime: TimeInterval = 120
 }
 
-/// Someone in a HomePad's household, as a phone lists them when it links.
+/// Someone in an Airlie Home's household, as a phone lists them when it links.
 public struct ApprovalMember: Codable, Equatable, Hashable, Sendable, Identifiable {
     public var id: UUID
     public var name: String
@@ -29,7 +29,7 @@ public struct ApprovalMember: Codable, Equatable, Hashable, Sendable, Identifiab
 }
 
 /// Body of `approval.link`: a phone or Mac asks to approve unlocks for one
-/// member on a HomePad. With no member it stops approving there.
+/// member on an Airlie Home. With no member it stops approving there.
 public struct ApprovalLinkRequest: Codable, Equatable, Sendable {
     public var memberID: UUID?
     public var deviceName: String
@@ -47,23 +47,23 @@ public struct ApprovalLinkRequest: Codable, Equatable, Sendable {
     }
 }
 
-/// Body of `approval.state`: what a HomePad holds for the device it tells.
+/// Body of `approval.state`: what an Airlie Home holds for the device it tells.
 public struct ApprovalLinkState: Codable, Equatable, Sendable {
-    /// The HomePad's household, to pick from when linking.
+    /// The Airlie Home's household, to pick from when linking.
     public var members: [ApprovalMember]
-    /// Who this device approves for on that HomePad.
+    /// Who this device approves for on that Airlie Home.
     public var linkedMemberID: UUID?
-    /// Who it asked to approve for, while that waits to be allowed on the HomePad.
+    /// Who it asked to approve for, while that waits to be allowed on the Airlie Home.
     public var pendingMemberID: UUID?
     /// Why the last link did not go through, in words.
     public var message: String?
-    /// The HomePad's own P256 public key (`HomePadKey`), raw representation.
-    /// A linked phone keeps it and sends its photos only to a HomePad that
-    /// signs with it. Missing from HomePads made before phone photos.
+    /// The Airlie Home's own P256 public key (`HomePadKey`), raw representation.
+    /// A linked phone keeps it and sends its photos only to an Airlie Home that
+    /// signs with it. Missing from Airlie Homes made before phone photos.
     public var homePadKey: Data?
-    /// The IDs the HomePad knew the linked person by before it joined a
+    /// The IDs the Airlie Home knew the linked person by before it joined a
     /// household's setup. A device that kept something for one of them (Use My
-    /// Apple Music) carries it over to `linkedMemberID`. Missing from older HomePads.
+    /// Apple Music) carries it over to `linkedMemberID`. Missing from older Airlie Homes.
     public var formerMemberIDs: [UUID]?
 
     public init(members: [ApprovalMember] = [], linkedMemberID: UUID? = nil, pendingMemberID: UUID? = nil,
@@ -80,8 +80,8 @@ public struct ApprovalLinkState: Codable, Equatable, Sendable {
     public var pendingMember: ApprovalMember? { members.first { $0.id == pendingMemberID } }
 }
 
-/// Body of `approval.request`: a HomePad asks a member's device to approve
-/// opening an app. Single use: the HomePad accepts one answer to it, within
+/// Body of `approval.request`: an Airlie Home asks a member's device to approve
+/// opening an app. Single use: the Airlie Home accepts one answer to it, within
 /// `lifetime` seconds.
 public struct ApprovalRequest: Codable, Equatable, Sendable, Identifiable {
     public var id: UUID
@@ -142,7 +142,7 @@ public struct ApprovalResponse: Codable, Equatable, Sendable {
     }
 }
 
-/// Body of `approval.closed`: the HomePad no longer waits for this request,
+/// Body of `approval.closed`: the Airlie Home no longer waits for this request,
 /// because it was answered, withdrawn or ran out.
 public struct ApprovalClosed: Codable, Equatable, Sendable {
     public var requestID: UUID

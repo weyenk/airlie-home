@@ -5,50 +5,50 @@ import HomePadCore
 import Observation
 
 /// On an iPhone: signs its owner in to Spotify on the phone and hands the
-/// sign-in to a HomePad they are linked to, so nobody types a password on
+/// sign-in to an Airlie Home they are linked to, so nobody types a password on
 /// the wall.
 ///
-/// 1. The HomePad says where the member's Spotify stands, with the household's
+/// 1. The Airlie Home says where the member's Spotify stands, with the household's
 ///    client ID (`spotify.state`).
 /// 2. Spotify's sign-in runs on the phone, for that client ID.
-/// 3. The phone hands Spotify's one-time code over only after the HomePad
+/// 3. The phone hands Spotify's one-time code over only after the Airlie Home
 ///    signs a fresh challenge with the key the phone kept when it linked, the
 ///    same key that guards its photos. The code is sealed to a one-time key
-///    only that HomePad holds (`SpotifyHandoffSeal`), and signed with this
-///    phone's approval key after Face ID, so the HomePad knows it comes from
+///    only that Airlie Home holds (`SpotifyHandoffSeal`), and signed with this
+///    phone's approval key after Face ID, so the Airlie Home knows it comes from
 ///    the member's own phone.
-/// 4. The HomePad exchanges the code for tokens and keeps them for that
+/// 4. The Airlie Home exchanges the code for tokens and keeps them for that
 ///    member. The phone keeps nothing.
 @MainActor
 @Observable
 public final class PhoneSpotifySignIn {
-    /// What each HomePad said about this phone's member, by HomePad ID.
+    /// What each Airlie Home said about this phone's member, by Airlie Home ID.
     public private(set) var states: [String: SpotifyStateReply] = [:]
-    /// HomePads with a sign-in or sign-out under way.
+    /// Airlie Homes with a sign-in or sign-out under way.
     public private(set) var busy: Set<String> = []
-    /// Why the last sign-in did not work, by HomePad ID.
+    /// Why the last sign-in did not work, by Airlie Home ID.
     public private(set) var errors: [String: String] = [:]
 
     @ObservationIgnored private let services: AppServices
     @ObservationIgnored private let link: PeerLink
     @ObservationIgnored private let approvals: ApprovalResponder
-    /// Sends to a HomePad on whatever session is open.
+    /// Sends to an Airlie Home on whatever session is open.
     @ObservationIgnored var transmit: @MainActor (PeerMessage, String) async throws -> Void
-    /// Sends on one session only: the one the HomePad's challenge came on.
+    /// Sends on one session only: the one the Airlie Home's challenge came on.
     @ObservationIgnored var transmitOnSession: @MainActor (PeerMessage, String, UUID) throws -> Void
     /// Verifies the person and signs with this phone's approval key.
     @ObservationIgnored var sign: @MainActor (Data, String) async throws -> Data = DeviceApprovalKey.signApproval
-    /// The HomePad's key this phone kept when it linked, nil before.
+    /// The Airlie Home's key this phone kept when it linked, nil before.
     @ObservationIgnored var homePadKey: @MainActor (String) -> Data?
     @ObservationIgnored var replyTimeout = SpotifyHandoffPolicy.replyTimeout
-    /// The HomePad each open request was sent to, by request ID.
+    /// The Airlie Home each open request was sent to, by request ID.
     @ObservationIgnored private var expected: [UUID: String] = [:]
     /// Answers that came before their request began to wait.
     @ObservationIgnored private var early: [UUID: Answer] = [:]
     @ObservationIgnored private var waiters: [UUID: CheckedContinuation<Answer?, Never>] = [:]
     @ObservationIgnored private let log = Log.make("SpotifyHandoff")
 
-    /// The HomePad's answer to one request, with the session it came on.
+    /// The Airlie Home's answer to one request, with the session it came on.
     private struct Answer {
         let message: PeerMessage
         let sessionID: UUID?
@@ -94,7 +94,7 @@ public final class PhoneSpotifySignIn {
 
     // MARK: State
 
-    /// Asks a HomePad where this phone's member's Spotify stands there.
+    /// Asks an Airlie Home where this phone's member's Spotify stands there.
     public func requestState(of homePadID: String) async {
         guard let message = try? link.message(.spotifyStateRequest, [String: String]()) else { return }
         try? await transmit(message, homePadID)
@@ -102,7 +102,7 @@ public final class PhoneSpotifySignIn {
 
     // MARK: Signing in
 
-    /// Signs in to Spotify on this phone and hands the sign-in to a HomePad.
+    /// Signs in to Spotify on this phone and hands the sign-in to an Airlie Home.
     /// `authenticate` shows Spotify's page and returns the callback URL.
     public func signIn(on homePadID: String, homePadName: String,
                        authenticate: @MainActor (URL, String) async throws -> URL) async {
@@ -140,7 +140,7 @@ public final class PhoneSpotifySignIn {
             SpotifyPKCE.callbackScheme)
         let code = try SpotifyPKCE.code(from: callback, state: state)
 
-        // The HomePad proves it is the one this phone linked to.
+        // The Airlie Home proves it is the one this phone linked to.
         let agreement = SpotifyHandoffSeal.newAgreementKey()
         let hello = SpotifyHello(memberID: member, agreementKey: agreement.publicKey.rawRepresentation)
         let reply = try await ask(.spotifyHello, hello, requestID: hello.requestID, of: homePadID)
@@ -155,7 +155,7 @@ public final class PhoneSpotifySignIn {
             throw SignInFailure.refused(.notVerified, homePadName)
         }
 
-        // Sealed to that HomePad, and signed after Face ID.
+        // Sealed to that Airlie Home, and signed after Face ID.
         let key = try SpotifyHandoffSeal.key(privateKey: agreement, peerKey: challenge.agreementKey,
                                              hello: hello, homePadNonce: challenge.nonce)
         let sealed = try SpotifyHandoffSeal.seal(SpotifySignInCode(code: code, verifier: verifier), with: key, requestID: hello.requestID)
@@ -173,7 +173,7 @@ public final class PhoneSpotifySignIn {
         return body.account ?? account
     }
 
-    /// Signs this phone's member out of Spotify on a HomePad.
+    /// Signs this phone's member out of Spotify on an Airlie Home.
     public func signOut(on homePadID: String) async {
         guard let member = approvals.linkedMember(on: homePadID),
               let message = try? link.message(.spotifySignOut, SpotifySignOut(memberID: member)) else { return }
@@ -189,7 +189,7 @@ public final class PhoneSpotifySignIn {
 
     // MARK: Waiting for answers
 
-    /// Sends one message and waits for the HomePad's answer to it.
+    /// Sends one message and waits for the Airlie Home's answer to it.
     private func ask(_ type: PeerMessageType, _ body: some Encodable, requestID: UUID, of homePadID: String,
                      onSession sessionID: UUID? = nil) async throws -> Answer {
         let message = try link.message(type, body)
@@ -199,7 +199,7 @@ public final class PhoneSpotifySignIn {
             early[requestID] = nil
         }
         if let sessionID {
-            // The HomePad's challenge came on this session. Another one may be someone else's.
+            // The Airlie Home's challenge came on this session. Another one may be someone else's.
             try transmitOnSession(message, homePadID, sessionID)
         } else {
             try await transmit(message, homePadID)
@@ -213,11 +213,11 @@ public final class PhoneSpotifySignIn {
                 self?.finish(requestID, with: nil)
             }
         }
-        guard let answer else { throw SignInFailure.noAnswer(link.peer(homePadID)?.name ?? "The HomePad") }
+        guard let answer else { throw SignInFailure.noAnswer(link.peer(homePadID)?.name ?? "The Airlie Home") }
         return answer
     }
 
-    /// An answer counts only from the HomePad that was asked.
+    /// An answer counts only from the Airlie Home that was asked.
     private func answer(_ message: PeerMessage, from peer: PeerDevice) {
         guard let requestID = try? message.content(AnswerHeader.self).requestID, expected[requestID] == peer.id else { return }
         let answer = Answer(message: message, sessionID: peer.sessionID)
@@ -238,7 +238,7 @@ public final class PhoneSpotifySignIn {
     }
 }
 
-/// Why a Spotify sign-in from the phone did not reach the HomePad, in words.
+/// Why a Spotify sign-in from the phone did not reach the Airlie Home, in words.
 enum SignInFailure: LocalizedError {
     case notLinked
     case notSetUp(String)
@@ -250,7 +250,7 @@ enum SignInFailure: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .notLinked:
-            "Link this iPhone to yourself on that HomePad first, under Unlock With This iPhone."
+            "Link this iPhone to yourself on that Airlie Home first, under Unlock With This iPhone."
         case .notSetUp(let name):
             "Spotify isn't set up on \(name) yet. Turn it on in Settings there, under Audio and AirPlay, Spotify."
         case .noHomePadKey(let name):
@@ -264,7 +264,7 @@ enum SignInFailure: LocalizedError {
         case .refused(.expired, _):
             "That took too long. Try again."
         case .noAnswer(let name):
-            "\(name) didn't answer. Open HomePad there, or check this iPhone is on your home Wi-Fi."
+            "\(name) didn't answer. Open Airlie Home there, or check this iPhone is on your home Wi-Fi."
         case .spotify(let reason):
             reason
         }

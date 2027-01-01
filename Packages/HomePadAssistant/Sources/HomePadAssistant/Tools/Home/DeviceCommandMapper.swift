@@ -144,7 +144,7 @@ enum DeviceCommandMapper {
             switch self {
             case .unsupported(let name, let action): "\(name) cannot \(action.rawValue.replacingOccurrences(of: "_", with: " "))."
             case .missingValue(let action): "\(action.rawValue.replacingOccurrences(of: "_", with: " ")) needs a value."
-            case .unknownColor(let color): "\(color) is not a color HomePad knows."
+            case .unknownColor(let color): "\(color) is not a color Airlie Home knows."
             case .unknownMode(let mode): "\(mode) is not a thermostat mode."
             }
         }

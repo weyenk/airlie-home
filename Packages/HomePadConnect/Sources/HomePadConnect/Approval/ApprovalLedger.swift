@@ -1,11 +1,11 @@
 import Foundation
 
-/// On a HomePad: the approval requests it sent, and the checks every answer
+/// On an Airlie Home: the approval requests it sent, and the checks every answer
 /// must pass. A pure value with an injected clock, so it is unit tested.
 ///
 /// An answer counts only when it
-/// 1. answers a request this HomePad sent and has not settled (no replays),
-/// 2. arrives before the request's lifetime ends on this HomePad's clock,
+/// 1. answers a request this Airlie Home sent and has not settled (no replays),
+/// 2. arrives before the request's lifetime ends on this Airlie Home's clock,
 /// 3. comes from a device linked to the request's member, over its session,
 /// 4. and, to approve, carries that device's signature over the request.
 ///
@@ -51,7 +51,7 @@ struct ApprovalLedger {
 
     func isOpen(_ id: UUID) -> Bool { open[id] != nil }
 
-    /// Checks one answer from `deviceID` against `devices`, the HomePad's links.
+    /// Checks one answer from `deviceID` against `devices`, the Airlie Home's links.
     mutating func verify(_ response: ApprovalResponse, from deviceID: String, devices: [LinkedDevice], now: Date) -> Verdict {
         if settled[response.requestID] != nil { return .rejected(.replayed) }
         guard let entry = open[response.requestID] else { return .rejected(.unknownRequest) }

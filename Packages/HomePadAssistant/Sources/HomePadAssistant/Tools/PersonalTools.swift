@@ -21,7 +21,7 @@ enum PersonalTools {
             let args = ToolArguments(json)
             let service = try context.services.calendar
             guard await hasAccess(service) else {
-                return "HomePad does not have calendar access. It can be allowed in the Settings app."
+                return "Airlie Home does not have calendar access. It can be allowed in the Settings app."
             }
             let start = Calendar.current.startOfDay(for: args.date("start") ?? Date())
             let days = min(31, max(1, Int(args.double("days") ?? 1)))
@@ -55,7 +55,7 @@ enum PersonalTools {
             let titles = args.strings("items") + [args.string("title")].compactMap { $0 }
             guard !titles.isEmpty else { throw ToolError("Missing title or items.") }
             let service = try context.services.calendar
-            guard await hasAccess(service) else { return "HomePad does not have reminders access." }
+            guard await hasAccess(service) else { return "Airlie Home does not have reminders access." }
             for title in titles {
                 try await service.addReminder(title: title, due: args.date("due"), listName: args.string("list"))
             }
@@ -80,7 +80,7 @@ enum PersonalTools {
             guard let start = args.date("start") else { throw ToolError("The start time could not be read. Use ISO 8601.") }
             let end = args.date("end").flatMap { $0 > start ? $0 : nil } ?? start.addingTimeInterval(3600)
             let service = try context.services.calendar
-            guard await hasAccess(service) else { return "HomePad does not have calendar access." }
+            guard await hasAccess(service) else { return "Airlie Home does not have calendar access." }
             try await service.addEvent(title: title, start: start, end: end)
             let item = CalendarItem(id: UUID().uuidString, title: title, start: start, end: end)
             context.emit(CardFactory.calendar([item], title: "Added"))

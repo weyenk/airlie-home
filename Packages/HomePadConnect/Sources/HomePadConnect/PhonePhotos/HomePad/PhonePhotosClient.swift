@@ -2,7 +2,7 @@ import Foundation
 import HomePadCore
 import Observation
 
-/// On a HomePad: the recognized person's own iPhone photos, one kind of data
+/// On an Airlie Home: the recognized person's own iPhone photos, one kind of data
 /// a phone visit carries (`PhoneVisitClient`). Installed as `services.phonePhotos`.
 ///
 /// When a visit opens the phone's photos, this fetches the album list,
@@ -185,7 +185,7 @@ public final class PhonePhotosClient: PhonePhotosService, PhoneVisitPart {
     }
 }
 
-/// On a HomePad: what one visit holds of a person's photos. Everything here
+/// On an Airlie Home: what one visit holds of a person's photos. Everything here
 /// lives only as long as the visit.
 @MainActor
 final class PhotoVisitState {

@@ -6,7 +6,7 @@ enum MusicSource: String, CaseIterable, Identifiable, Sendable {
     case thisIPad
     /// Music Assistant in Home Assistant, which plays on HomePods, Sonos and groups by itself.
     case musicAssistant
-    /// Spotify through Spotify Connect: HomePad browses and controls, a Connect device plays.
+    /// Spotify through Spotify Connect: Airlie Home browses and controls, a Connect device plays.
     case spotify
 
     var id: String { rawValue }
@@ -32,7 +32,7 @@ enum MusicSource: String, CaseIterable, Identifiable, Sendable {
         switch self {
         case .thisIPad: "Apple Music plays on this iPad. Choose speakers with AirPlay."
         case .musicAssistant: "Music Assistant plays on your HomePods and Sonos by itself, so the iPad stays free."
-        case .spotify: "Spotify plays on your Spotify Connect speakers, phones and computers, and HomePad controls it."
+        case .spotify: "Spotify plays on your Spotify Connect speakers, phones and computers, and Airlie Home controls it."
         }
     }
 }

@@ -19,7 +19,7 @@ struct WatchScene: Identifiable, Hashable {
     let symbol: String
 }
 
-/// A timer running on a HomePad.
+/// A timer running on an Airlie Home.
 struct WatchTimer: Identifiable, Hashable {
     let id = UUID()
     let label: String
@@ -29,7 +29,7 @@ struct WatchTimer: Identifiable, Hashable {
     let remaining: TimeInterval
 }
 
-/// A HomePad to send intercom messages to.
+/// An Airlie Home to send intercom messages to.
 struct WatchHomePad: Identifiable, Hashable {
     let id: String
     let name: String

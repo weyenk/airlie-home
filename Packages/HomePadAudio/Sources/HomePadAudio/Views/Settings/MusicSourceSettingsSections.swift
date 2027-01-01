@@ -91,7 +91,7 @@ struct MusicSourceSettingsSections: View {
         } header: {
             Text("Music Assistant")
         } footer: {
-            Text("HomePad uses Music Assistant through Home Assistant, so it needs no address of its own. The optional web panel address adds Open Music Assistant to the Music app.")
+            Text("Airlie Home uses Music Assistant through Home Assistant, so it needs no address of its own. The optional web panel address adds Open Music Assistant to the Music app.")
         }
         .task { await media.musicAssistant.refreshStatusIfNeeded() }
     }

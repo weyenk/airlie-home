@@ -3,7 +3,7 @@ import HomePadUI
 import SwiftUI
 
 /// The Family Board: sticky notes in columns, each as tall as its text. Used
-/// by the HomePad app and the companion tab.
+/// by the Airlie Home app and the companion tab.
 ///
 /// Notes keep a sticky note's size however many there are. A few leave the
 /// rest of the board empty, many scroll. Columns aim for
@@ -19,7 +19,7 @@ struct BoardView: View {
             if connect.board.visibleNotes.isEmpty {
                 EmptyStateView(
                     "No Notes Yet",
-                    message: "Leave a note for the household. It shows up on every HomePad, iPhone and Mac.",
+                    message: "Leave a note for the household. It shows up on every Airlie Home, iPhone and Mac.",
                     systemImage: "note.text",
                     actionTitle: "New Note"
                 ) { isComposing = true }
@@ -69,7 +69,7 @@ struct BoardView: View {
     }
 }
 
-/// The Family Board app on a HomePad.
+/// The Family Board app on an Airlie Home.
 struct BoardAppView: View {
     @State private var isComposing = false
 

@@ -3,14 +3,14 @@ import HomePadCore
 import HomePadUI
 import SwiftUI
 
-/// On an iPhone, in a HomePad's remote, once the iPhone is linked to someone
-/// there: their own Spotify on that HomePad. They sign in here, on their own
-/// phone, and the HomePad keeps the sign-in for them only (`PhoneSpotifySignIn`).
+/// On an iPhone, in an Airlie Home's remote, once the iPhone is linked to someone
+/// there: their own Spotify on that Airlie Home. They sign in here, on their own
+/// phone, and the Airlie Home keeps the sign-in for them only (`PhoneSpotifySignIn`).
 struct SpotifySignInCard: View {
     @Environment(ConnectRuntime.self) private var connect
     @Environment(\.webAuthenticationSession) private var webAuthenticationSession
     let peer: PeerDevice
-    /// True once the HomePad had time to answer, so an older one says to update.
+    /// True once the Airlie Home had time to answer, so an older one says to update.
     @State private var hasWaited = false
 
     private var spotify: PhoneSpotifySignIn { connect.spotifySignIn }
@@ -56,7 +56,7 @@ struct SpotifySignInCard: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
         } else if hasWaited {
-            Text("Update HomePad on \(peer.name) to sign in to Spotify from here.")
+            Text("Update Airlie Home on \(peer.name) to sign in to Spotify from here.")
                 .foregroundStyle(.secondary)
         } else {
             ProgressView()

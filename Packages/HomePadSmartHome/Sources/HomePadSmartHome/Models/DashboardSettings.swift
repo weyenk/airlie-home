@@ -8,7 +8,7 @@ struct DashboardSettings: Codable, Hashable, Sendable {
     var panels: [WebPanel] = []
 }
 
-/// A curated web page shown in the Dashboards app with HomePad chrome around it.
+/// A curated web page shown in the Dashboards app with Airlie Home chrome around it.
 struct WebPanel: Codable, Hashable, Identifiable, Sendable {
     var id = UUID()
     var name: String

@@ -33,7 +33,7 @@ struct SongResultOverlay: View {
                     .font(.system(size: 72, weight: .semibold))
                     .symbolEffect(.variableColor.iterative.reversing)
                 Text("Listening…").font(.title.bold())
-                Text("Hold HomePad near the music.").foregroundStyle(.secondary)
+                Text("Hold Airlie Home near the music.").foregroundStyle(.secondary)
             }
         case .matched(let match):
             VStack(spacing: Theme.Spacing.l) {

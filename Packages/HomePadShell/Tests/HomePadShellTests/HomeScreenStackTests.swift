@@ -31,7 +31,7 @@ import Testing
         #expect(stack.members.map(\.widgetID) == ["audio.nowplaying", "personal.weather"])
         #expect(stack.members[0].id == music.instance, "the dropped widget keeps its copy's ID")
         #expect(id.hasPrefix("stack:"))
-        #expect(layout.allItems[0].targetID == "audio.nowplaying", "an older HomePad shows the first widget")
+        #expect(layout.allItems[0].targetID == "audio.nowplaying", "an older Airlie Home shows the first widget")
         #expect(layout.containsWidget("personal.weather") && layout.containsWidget("audio.nowplaying"))
     }
 
@@ -89,7 +89,7 @@ import Testing
         #expect(before == after)
     }
 
-    /// A stack survives a round trip, and an older HomePad reading it finds a widget, its first.
+    /// A stack survives a round trip, and an older Airlie Home reading it finds a widget, its first.
     @Test func aStackIsSavedAsAWidgetWithItsWidgets() throws {
         var layout = layout()
         let stacked = layout.stack(music.id, onto: weather.id)

@@ -4,8 +4,8 @@ import HomePadCore
 import Testing
 @testable import HomePadConnect
 
-/// A Spotify sign-in made on a member's own iPhone and handed to a HomePad:
-/// it reaches only the HomePad the phone linked to, and only that member's
+/// A Spotify sign-in made on a member's own iPhone and handed to an Airlie Home:
+/// it reaches only the Airlie Home the phone linked to, and only that member's
 /// account there.
 @MainActor
 @Suite struct SpotifyHandoffTests {
@@ -28,7 +28,7 @@ import Testing
         #expect(linked.member == loop.kyle.id, "Kyle's own account, not Sam's or the household's")
         #expect(linked.code == "AQB")
         #expect(linked.deviceName == "Kyle's iPhone")
-        // The verifier fits the challenge the phone showed Spotify, so the HomePad can exchange the code.
+        // The verifier fits the challenge the phone showed Spotify, so the Airlie Home can exchange the code.
         #expect(SpotifyPKCE.challenge(for: linked.verifier) == loop.askedChallenge)
         #expect(loop.askedClientID == SpotifyLoop.clientID)
         #expect(loop.signIn.states[loop.pad.id]?.account?.isSignedIn == true)
@@ -43,7 +43,7 @@ import Testing
         try await loop.link()
         await loop.signIn.requestState(of: loop.pad.id)
         await loop.settle()
-        // The phone kept another key when it linked: whoever answers now cannot sign as that HomePad.
+        // The phone kept another key when it linked: whoever answers now cannot sign as that Airlie Home.
         var keys = loop.phoneServices.settings[PhoneVisitServer.homePadKeysKey]
         keys[loop.pad.id] = P256.Signing.PrivateKey().publicKey.rawRepresentation
         loop.phoneServices.settings[PhoneVisitServer.homePadKeysKey] = keys
@@ -56,7 +56,7 @@ import Testing
 
     @Test func aPhoneNotLinkedThereCannotSignAnyoneIn() async throws {
         let loop = SpotifyLoop()
-        // No link: the HomePad says so, and a hello for Kyle is refused.
+        // No link: the Airlie Home says so, and a hello for Kyle is refused.
         loop.phoneServices.settings[PhoneVisitServer.homePadKeysKey] = [loop.pad.id: loop.padKey.publicKey.rawRepresentation]
         await loop.signIn.requestState(of: loop.pad.id)
         await loop.settle()
@@ -79,7 +79,7 @@ import Testing
         #expect(loop.accounts.signedOut == [loop.kyle.id])
     }
 
-    // MARK: The HomePad's checks
+    // MARK: The Airlie Home's checks
 
     @Test func theHomePadTakesASignInOnlyFromThePhoneLinkedToThatMember() throws {
         let padKey = HomePadKey(P256.Signing.PrivateKey())
@@ -109,7 +109,7 @@ import Testing
 
         let (good, agreement) = hello(for: kyle)
         let challenge = try book.hello(good, on: session, linked: kylesPhone, homePadID: "pad", sign: padKey.sign, now: start).get()
-        // The phone checks the HomePad's signature with the key it kept.
+        // The phone checks the Airlie Home's signature with the key it kept.
         let challengeBytes = SpotifyChallenge.signedBytes(hello: good, nonce: challenge.nonce, agreementKey: challenge.agreementKey,
                                                           homePadID: "pad", phoneID: "phone-kyle")
         #expect(HomePadKey.isValid(challenge.signature, of: challengeBytes, by: padKey.publicKey))
@@ -157,8 +157,8 @@ import Testing
     }
 }
 
-/// A HomePad and Kyle's iPhone joined in memory for the Spotify handoff, with
-/// made-up Spotify accounts on the HomePad. Every message crosses
+/// An Airlie Home and Kyle's iPhone joined in memory for the Spotify handoff, with
+/// made-up Spotify accounts on the Airlie Home. Every message crosses
 /// `MessageCodec` and carries the session it came on.
 @MainActor
 final class SpotifyLoop {
@@ -267,7 +267,7 @@ final class SpotifyLoop {
         for _ in 0..<60 { await Task.yield() }
     }
 
-    /// Links the phone to Kyle, allowed at the HomePad. The phone keeps the HomePad's key then.
+    /// Links the phone to Kyle, allowed at the Airlie Home. The phone keeps the Airlie Home's key then.
     func link() async throws {
         await approvals.requestState(of: pad.id)
         await settle()
@@ -280,7 +280,7 @@ final class SpotifyLoop {
     }
 }
 
-/// Members' Spotify on the HomePad, in memory: set up, nobody signed in yet.
+/// Members' Spotify on the Airlie Home, in memory: set up, nobody signed in yet.
 @MainActor
 final class FakeSpotifyAccounts: SpotifyMemberAccounts {
     struct Linked: Equatable {

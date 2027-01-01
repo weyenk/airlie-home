@@ -60,7 +60,7 @@ private struct ConversationList: View {
     }
 
     // The rows draw their own highlight with the sidebar row style, as Settings and Music do. A
-    // `List` selection drew the system's platter and focus ring, whose corners are not on HomePad's scale.
+    // `List` selection drew the system's platter and focus ring, whose corners are not on Airlie Home's scale.
     var body: some View {
         List(shown) { conversation in
             let isSelected = conversation.id == selection

@@ -175,7 +175,7 @@ public enum PeerLinkError: LocalizedError, Equatable {
     public var errorDescription: String? {
         switch self {
         case .notConnected: "Not connected to that device."
-        case .notPaired: "Pair this device with your HomePad first."
+        case .notPaired: "Pair this device with your Airlie Home first."
         case .peerUnavailable(let name): "\(name) is not reachable right now."
         case .timedOut: "The other device did not answer."
         case .pairingFailed(let reason): reason

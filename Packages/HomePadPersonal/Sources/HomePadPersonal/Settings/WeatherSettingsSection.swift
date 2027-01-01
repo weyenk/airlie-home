@@ -34,7 +34,7 @@ struct WeatherSettingsSection: View {
         } header: {
             Text("Weather")
         } footer: {
-            Text("HomePad uses Apple Weather when it is available and switches to Open-Meteo automatically when it is not.")
+            Text("Airlie Home uses Apple Weather when it is available and switches to Open-Meteo automatically when it is not.")
         }
     }
 

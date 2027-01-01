@@ -1,6 +1,6 @@
 # HomePadCameraLab
 
-Back-camera features HomeView does not have. HomeView's camera only does calls and recognition. HomePad uses the iPad's back camera, and LiDAR on iPad Pro, for seven tools in the Camera Lab app (app id `cameralab`), plus the Floor Plan app (app id `floorplan`).
+Back-camera features HomeView does not have. HomeView's camera only does calls and recognition. Airlie Home uses the iPad's back camera, and LiDAR on iPad Pro, for seven tools in the Camera Lab app (app id `cameralab`), plus the Floor Plan app (app id `floorplan`).
 
 ## Features
 
@@ -132,14 +132,14 @@ None beyond Apple frameworks. Considered and not used:
 - Local network permission prompt and the MJPEG stream in Home Assistant, including several viewers.
 - `DataScannerViewController` barcode reading (EAN-13, UPC-E) and the Reminders write through the Personal module.
 - Document camera and `RecognizeDocumentsRequest` quality on recipe cards.
-- Calendar Events on real paper: glossy flyers, script fonts, two-column school newsletters and handwritten invitations, read through the document camera. The fixtures are typed text, so how Vision orders lines on a busy flyer (and whether the time still lands under its date) needs the iPad's camera. Then adding to a real iCloud calendar shared with the HomePad account.
+- Calendar Events on real paper: glossy flyers, script fonts, two-column school newsletters and handwritten invitations, read through the document camera. The fixtures are typed text, so how Vision orders lines on a busy flyer (and whether the time still lands under its date) needs the iPad's camera. Then adding to a real iCloud calendar shared with the Airlie Home account.
 - RoomPlan on an iPad Pro with LiDAR, multi-room scans on one ARSession, and wall orientation in the converted plan.
 - Photos album creation and long-running timelapse.
 - Spoken questions on the shared microphone while the wake word also listens.
 
 ## Known gaps
 
-- iOS stops the camera when HomePad is not in the foreground, so Security Camera assumes the kiosk stays in front (Guided Access).
+- iOS stops the camera when Airlie Home is not in the foreground, so Security Camera assumes the kiosk stays in front (Guided Access).
 - When Away uses presence and screen touches. Presence is paused while the camera watches, so touching the screen is what ends it.
 - Undo cannot remove an item that already reached Reminders, because `CalendarService` has no delete.
 - `look_with_camera` returns a text description because tool results are text only.

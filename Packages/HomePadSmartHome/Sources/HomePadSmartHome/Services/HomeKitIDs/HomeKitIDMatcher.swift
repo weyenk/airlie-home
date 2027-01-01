@@ -1,16 +1,16 @@
 import Foundation
 
-/// Pairs another HomePad's HomeKit objects with this HomePad's own, by home,
+/// Pairs another Airlie Home's HomeKit objects with this Airlie Home's own, by home,
 /// room, name and kind (`HomeKitDirectory.Entry.key`).
 ///
 /// A pair is made only when it is certain. Where two objects share a key, the
 /// name of the accessory they belong to decides, and if that leaves more than
 /// one, the ID pairs with nothing, so a favorite never shows the wrong lamp.
 /// The rule runs both ways: the object found here must lead back to the same
-/// object there, so two of the other HomePad's objects never pair with one of
-/// this HomePad's.
+/// object there, so two of the other Airlie Home's objects never pair with one of
+/// this Airlie Home's.
 enum HomeKitIDMatcher {
-    /// This HomePad's ID for each of `other`'s IDs it can pair, by the other HomePad's ID.
+    /// This Airlie Home's ID for each of `other`'s IDs it can pair, by the other Airlie Home's ID.
     static func translations(from other: HomeKitDirectory, to local: HomeKitDirectory) -> [String: String] {
         let localIndex = Index(local)
         let otherIndex = Index(other)

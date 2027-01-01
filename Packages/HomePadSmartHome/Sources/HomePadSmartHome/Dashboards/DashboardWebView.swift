@@ -5,11 +5,11 @@ import WebKit
 struct DashboardPage: Hashable {
     var url: URL
     /// Set for Home Assistant pages: the frontend gets this token through its external
-    /// auth bridge and the full HomePad theme. Other web panels only get a dark background.
+    /// auth bridge and the full Airlie Home theme. Other web panels only get a dark background.
     var homeAssistantToken: String?
 }
 
-/// A `WKWebView` themed to match HomePad. For Home Assistant it answers the frontend's
+/// A `WKWebView` themed to match Airlie Home. For Home Assistant it answers the frontend's
 /// documented external auth calls (`getExternalAuth`, `revokeExternalAuth`) with the
 /// stored long-lived token, so there is no second login. Give it a new `.id` per page.
 struct DashboardWebView: UIViewRepresentable {

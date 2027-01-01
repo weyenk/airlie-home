@@ -5,7 +5,7 @@ import Foundation
 /// after pairing and linking them (see `ApprovalDebug`). Debug builds only.
 /// MusicKit cannot sign in on a simulator, so the phone sends a made-up token.
 ///
-///     -ConnectShareAppleMusic YES    iPhone: turns on Use My Apple Music once linked to a HomePad
+///     -ConnectShareAppleMusic YES    iPhone: turns on Use My Apple Music once linked to an Airlie Home
 ///     -ConnectAppleMusicDemo YES     iPhone: a made-up token instead of MusicKit's
 @MainActor
 enum AppleMusicDebug {
@@ -14,11 +14,11 @@ enum AppleMusicDebug {
         Task { await share(runtime) }
     }
 
-    /// Waits up to two minutes for a HomePad this phone is linked to, then shares with it.
+    /// Waits up to two minutes for an Airlie Home this phone is linked to, then shares with it.
     private static func share(_ runtime: ConnectRuntime) async {
         for _ in 0..<120 {
             if let pad = runtime.link.homePads.first(where: { runtime.approvals.linkedMember(on: $0.id) != nil }) {
-                // The HomePad's key arrives with its link state.
+                // The Airlie Home's key arrives with its link state.
                 await runtime.approvals.requestState(of: pad.id)
                 try? await Task.sleep(for: .seconds(1))
                 if !runtime.appleMusicSharing.isSharing(with: pad.id) {

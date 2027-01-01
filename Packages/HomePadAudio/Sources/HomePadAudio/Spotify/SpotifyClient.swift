@@ -30,15 +30,15 @@ enum SpotifyError: LocalizedError, Equatable {
         case .notSetUp: "Add your Spotify client ID in Settings, under Audio and AirPlay."
         case .signedOut: "Sign in to Spotify in Settings, under Audio and AirPlay."
         case .signInFailed(let reason): reason
-        case .signInExpired: "Spotify signed HomePad out, as it does every six months. Sign in again in Settings."
+        case .signInExpired: "Spotify signed Airlie Home out, as it does every six months. Sign in again in Settings."
         case .invalidClientID: "Spotify doesn't know that client ID. Check it in the Spotify developer dashboard."
-        case .needsPremium: "Controlling playback from HomePad needs Spotify Premium."
+        case .needsPremium: "Controlling playback from Airlie Home needs Spotify Premium."
         case .notAllowed: "This Spotify account isn't on your app's user list. Add it under User Management in the Spotify developer dashboard."
         case .noActiveDevice: "No Spotify device is on. Open Spotify on a speaker, a phone or this iPad, then try again."
-        case .notOpenHere: "Spotify isn't open on this iPad. Open it, or end Guided Access so HomePad can, then try again."
+        case .notOpenHere: "Spotify isn't open on this iPad. Open it, or end Guided Access so Airlie Home can, then try again."
         case .thisIPadIsOthers(let name):
             "Spotify on this iPad is signed in as \(name), so your music can't play here. Open Spotify on your phone, computer or speaker and pick it in Play On, or sign in to Spotify on this iPad as you."
-        case .rateLimited: "Spotify asked HomePad to slow down. Try again in a minute."
+        case .rateLimited: "Spotify asked Airlie Home to slow down. Try again in a minute."
         case .http(let status, let message): message ?? "Spotify answered with error \(status)."
         }
     }
@@ -49,7 +49,7 @@ enum SpotifyError: LocalizedError, Equatable {
     }
 }
 
-/// How HomePad sends a request to Spotify.
+/// How Airlie Home sends a request to Spotify.
 typealias SpotifyLoad = @Sendable (URLRequest) async throws -> (Data, URLResponse)
 
 enum SpotifyLoader {

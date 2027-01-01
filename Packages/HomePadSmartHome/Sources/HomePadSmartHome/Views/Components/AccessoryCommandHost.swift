@@ -1,7 +1,7 @@
 import HomePadCore
 import SwiftUI
 
-/// Runs an accessory command from any HomePad control. Read it from the environment:
+/// Runs an accessory command from any Airlie Home control. Read it from the environment:
 ///
 ///     @Environment(\.accessoryCommand) private var send
 ///     send(.toggle, on: accessory)

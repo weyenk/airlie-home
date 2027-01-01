@@ -15,9 +15,9 @@ enum ConnectIntentError: Error, CustomLocalizedStringResourceConvertible {
 
     var localizedStringResource: LocalizedStringResource {
         switch self {
-        case .notRunning: "HomePad is still starting. Try again in a moment."
-        case .noHomePad: "None of your HomePads are reachable. Make sure this device is on the same Wi-Fi and paired."
-        case .notFound(let what): "HomePad could not find \(what)."
+        case .notRunning: "Airlie Home is still starting. Try again in a moment."
+        case .noHomePad: "None of your Airlie Homes are reachable. Make sure this device is on the same Wi-Fi and paired."
+        case .notFound(let what): "Airlie Home could not find \(what)."
         case .failed(let reason): "\(reason)"
         }
     }
@@ -36,7 +36,7 @@ struct IntentContext {
         return IntentContext(services: services, runtime: runtime)
     }
 
-    /// Runs a command here on a HomePad, or on every HomePad from a companion.
+    /// Runs a command here on an Airlie Home, or on every Airlie Home from a companion.
     func perform(_ command: RemoteCommand) async throws {
         if runtime.isHomePad {
             try await CommandExecutor(services: services).execute(command)

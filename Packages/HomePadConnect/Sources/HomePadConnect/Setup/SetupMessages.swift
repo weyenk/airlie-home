@@ -1,21 +1,21 @@
 import Foundation
 
 public extension PeerMessageType {
-    /// A HomePad's `SetupHello`: where it stands and the versions it holds.
+    /// An Airlie Home's `SetupHello`: where it stands and the versions it holds.
     static let setupHello = PeerMessageType("setup.hello")
     /// Shared documents (`SetupDocuments`).
     static let setupDocuments = PeerMessageType("setup.documents")
 }
 
-/// What a HomePad says when a session with another HomePad opens. Both say
+/// What an Airlie Home says when a session with another Airlie Home opens. Both say
 /// it, and each answers the other's with the documents it holds newer, so a
-/// HomePad never has to ask for what it lacks.
+/// Airlie Home never has to ask for what it lacks.
 struct SetupHello: Codable, Equatable, Sendable {
     /// Bumped when the meaning of these messages changes.
     static let currentVersion = 1
 
     var version = SetupHello.currentVersion
-    /// The household this HomePad belongs to, so a hello from another household is ignored.
+    /// The household this Airlie Home belongs to, so a hello from another household is ignored.
     var householdID: String
     var standing: SetupStanding
     /// The version of every document it holds, deletions included. Empty
@@ -28,19 +28,19 @@ struct SetupHello: Codable, Equatable, Sendable {
     }
 }
 
-/// Documents for another HomePad: changes as they happen, what it lacks after
+/// Documents for another Airlie Home: changes as they happen, what it lacks after
 /// its hello, or newer versions than it sent.
 struct SetupDocuments: Codable, Equatable, Sendable {
     var documents: [SetupDocument]
-    /// Every document the sender holds, as it sends to a HomePad that joins
-    /// its setup. A joining HomePad starts from this set only.
+    /// Every document the sender holds, as it sends to an Airlie Home that joins
+    /// its setup. A joining Airlie Home starts from this set only.
     var isComplete = false
-    /// The sender's standing, sent with a complete set, so the HomePad that
+    /// The sender's standing, sent with a complete set, so the Airlie Home that
     /// joins knows the set comes from the setup that wins whatever arrived first.
     var standing: SetupStanding?
 }
 
-/// One message between two HomePads about their shared setup.
+/// One message between two Airlie Homes about their shared setup.
 enum SetupMessage: Equatable, Sendable {
     case hello(SetupHello)
     case documents(SetupDocuments)

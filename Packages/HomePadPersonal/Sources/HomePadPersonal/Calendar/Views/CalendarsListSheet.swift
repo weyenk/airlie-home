@@ -42,7 +42,7 @@ struct CalendarsListSheet: View {
             "Who each calendar belongs to, and so who may see it, is set in Settings, under Personal Info.",
         ]
         if let phone = calendar.phoneSnapshot {
-            sentences.append("Calendars from \(phone.deviceName) show only while its owner is recognized here, and are chosen in HomePad on that iPhone.")
+            sentences.append("Calendars from \(phone.deviceName) show only while its owner is recognized here, and are chosen in Airlie Home on that iPhone.")
         }
         if let note = calendar.hiddenNote(.events) { sentences.append(note) }
         return sentences.joined(separator: " ")

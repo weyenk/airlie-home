@@ -91,7 +91,7 @@ public enum WidgetStackRotation {
     }
 }
 
-/// What each widget stack remembers while HomePad runs, by the stack's ID:
+/// What each widget stack remembers while Airlie Home runs, by the stack's ID:
 /// the widget the person flipped to and when, the relevance its widgets
 /// reported with a time on it, and the widget on top now. The same stack
 /// drawn in two places (a face on the wall and in its editor) shares it.

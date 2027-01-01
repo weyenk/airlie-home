@@ -72,7 +72,7 @@ struct MemberMusicTests {
         }
     }
 
-    @Test("Playlists, albums, recently played and recommendations decode, skipping what HomePad cannot show")
+    @Test("Playlists, albums, recently played and recommendations decode, skipping what Airlie Home cannot show")
     func decodesTheRest() async throws {
         let api = RecordedAppleMusic().api()
 

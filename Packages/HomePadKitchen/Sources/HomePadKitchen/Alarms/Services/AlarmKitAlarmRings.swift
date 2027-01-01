@@ -3,7 +3,7 @@ import Foundation
 import HomePadCore
 import SwiftUI
 
-/// Rings wake-up alarms with AlarmKit while HomePad is in the background or
+/// Rings wake-up alarms with AlarmKit while Airlie Home is in the background or
 /// the iPad is locked, with a Snooze button where the alarm allows it.
 ///
 /// Each alarm has one system alarm, set for its next ring one second late. In

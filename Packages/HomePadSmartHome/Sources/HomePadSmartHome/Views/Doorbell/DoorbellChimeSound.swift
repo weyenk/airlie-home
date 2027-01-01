@@ -1,6 +1,6 @@
 import Foundation
 
-/// HomePad's own doorbell chime, drawn from sine waves rather than recorded:
+/// Airlie Home's own doorbell chime, drawn from sine waves rather than recorded:
 /// two struck bars a major third apart, the high one and then the low one, the
 /// way a mechanical door chime sounds. It renders as 16-bit mono WAV data that
 /// `AVAudioPlayer` plays.

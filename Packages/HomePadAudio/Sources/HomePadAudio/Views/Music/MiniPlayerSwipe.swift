@@ -9,7 +9,7 @@ import HomePadUI
 /// A swipe left plays the next song and a swipe right the one before, as in
 /// Apple Music's mini player and CarPlay's Now Playing bar. A flick is as fast
 /// as the one that closes a full-screen surface (`SwipeDismissPolicy`), so
-/// every swipe in HomePad takes the same flick.
+/// every swipe in Airlie Home takes the same flick.
 struct MiniPlayerSwipe: Equatable, Sendable {
     /// Which song a swipe plays.
     enum Skip: Equatable, Sendable {

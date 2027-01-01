@@ -3,7 +3,7 @@ import Observation
 import WatchConnectivity
 
 /// The watch side of WatchConnectivity. Everything goes through the paired
-/// iPhone, which forwards to HomePads over the local peer link.
+/// iPhone, which forwards to Airlie Homes over the local peer link.
 @MainActor
 @Observable
 final class WatchLink: NSObject {
@@ -19,10 +19,10 @@ final class WatchLink: NSObject {
         WCSession.default.activate()
     }
 
-    /// Asks the iPhone for scenes, timers and HomePads.
+    /// Asks the iPhone for scenes, timers and Airlie Homes.
     func refresh() {
         guard WCSession.default.isReachable else {
-            message = "Open HomePad on your iPhone."
+            message = "Open Airlie Home on your iPhone."
             return
         }
         WCSession.default.sendMessage([WatchMessage.request: WatchMessage.snapshot]) { reply in

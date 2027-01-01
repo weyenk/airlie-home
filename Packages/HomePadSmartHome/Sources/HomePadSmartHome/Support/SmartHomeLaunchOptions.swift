@@ -9,7 +9,7 @@ import Foundation
 ///     -HomePadRingDoorbell demo:camera.front          ring the doorbell two seconds after launch
 ///     -HomePadDashboardFixture YES                    show a local stand-in page in Dashboards
 ///     -HomePadSmartHomeSettings YES                   show the Smart Home settings pane on top
-///     -HomePadSmartHomeSettingsSection device         with it, scroll to This HomePad in Home Assistant
+///     -HomePadSmartHomeSettingsSection device         with it, scroll to This Airlie Home in Home Assistant
 ///     -HomePadSmartHomeDevicePreview YES              draw that section as registered, with no network
 ///     -HomePadSmartHomeFavorites "demo:lock.ultra,demo:light.desk"   use these favorites
 ///     -HomePadSmartHomeAdjusting demo:light.desk=45   draw that accessory's tiles mid-drag at 45 percent

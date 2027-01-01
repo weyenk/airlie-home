@@ -1,7 +1,7 @@
 import Foundation
 import HomePadCore
 
-/// What HomePad sends to a Home Assistant webhook when motion is confirmed.
+/// What Airlie Home sends to a Home Assistant webhook when motion is confirmed.
 /// In Home Assistant, a "Webhook" automation trigger receives it and the fields
 /// are available as `trigger.json.<field>`.
 struct MotionAlertPayload: Codable, Equatable, Sendable {

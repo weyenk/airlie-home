@@ -2,9 +2,9 @@ import HomePadCore
 import HomePadUI
 import SwiftUI
 
-/// Devices & Sharing, Shared Setup: how many of the household's HomePads this
+/// Devices & Sharing, Shared Setup: how many of the household's Airlie Homes this
 /// one shares its people, Home Screens and faces with, and when it last
-/// synced. Face recognition is set up on each HomePad, so it also names who
+/// synced. Face recognition is set up on each Airlie Home, so it also names who
 /// still needs to set it up on this one.
 struct SharedSetupSection: View {
     @Environment(AppServices.self) private var services
@@ -34,20 +34,20 @@ struct SharedSetupSection: View {
     private var statusText: String {
         let count = setup.syncedPeers.count
         if connect.link.household == nil { return "Not Paired" }
-        if count == 0 { return setup.sharesSetup ? "Waiting for Other HomePads" : "Not Synced Yet" }
-        return count == 1 ? "Synced with 1 HomePad" : "Synced with \(count) HomePads"
+        if count == 0 { return setup.sharesSetup ? "Waiting for Other Airlie Homes" : "Not Synced Yet" }
+        return count == 1 ? "Synced with 1 Airlie Home" : "Synced with \(count) Airlie Homes"
     }
 
     private var footerText: String {
-        var text = "People, their Home Screens and wallpapers, and saved faces are the same on every HomePad in the household."
+        var text = "People, their Home Screens and wallpapers, and saved faces are the same on every Airlie Home in the household."
         let names = setup.syncedPeers.map(\.name)
-        if !names.isEmpty { text += " This HomePad shares them with \(names.formatted(.list(type: .and)))." }
+        if !names.isEmpty { text += " This Airlie Home shares them with \(names.formatted(.list(type: .and)))." }
         text += " The room, face recognition, photos picked from this iPad's library and the settings of widgets with"
-            + " Same on All HomePads turned off stay on each HomePad."
+            + " Same on All Airlie Homes turned off stay on each Airlie Home."
         return text
     }
 
-    /// The people with no face recognition on this HomePad yet, while it is on.
+    /// The people with no face recognition on this Airlie Home yet, while it is on.
     private var needsFaceSetup: [String] {
         guard services.settings[CoreSettings.faceRecognitionEnabled] else { return [] }
         return services.household.members.filter { !$0.hasFaceEnrollment }.map(\.name)

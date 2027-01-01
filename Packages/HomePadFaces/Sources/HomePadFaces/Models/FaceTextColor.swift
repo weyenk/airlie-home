@@ -51,7 +51,7 @@ enum FaceTextColor: String, CaseIterable, Identifiable, Sendable {
 }
 
 /// An accent color: one of the eight member colors in `Theme.Palette`, so
-/// faces use the same accents as the rest of HomePad. Saved faces store the
+/// faces use the same accents as the rest of Airlie Home. Saved faces store the
 /// swatch's ID under `FaceColorChoice.accentKey`.
 struct FaceAccent: Hashable, Identifiable, Sendable {
     let swatch: Theme.Palette.Swatch

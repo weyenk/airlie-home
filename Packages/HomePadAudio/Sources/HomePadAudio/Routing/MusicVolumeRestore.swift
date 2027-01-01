@@ -1,14 +1,14 @@
 import Foundation
 
-/// What HomePad does with the volume of the speakers Apple's player plays to,
+/// What Airlie Home does with the volume of the speakers Apple's player plays to,
 /// one reading at a time (`MusicAirPlayVolume` reads twice a second).
 ///
-/// - A reading wins. The speakers keep their own volume, so HomePad shows what
+/// - A reading wins. The speakers keep their own volume, so Airlie Home shows what
 ///   they read and leaves them alone.
 /// - When they cannot be read (right after launch, before AirPlay answers),
-///   HomePad shows the last level the person chose for them, or for the
+///   Airlie Home shows the last level the person chose for them, or for the
 ///   speakers used last, and writes nothing.
-/// - The one write HomePad makes on its own: when Apple's player first plays
+/// - The one write Airlie Home makes on its own: when Apple's player first plays
 ///   to speakers after a launch, or after the speakers changed or went away,
 ///   and in the first `window` seconds they read louder than the person left
 ///   them, the person's exact last level goes back. It never raises a volume,
@@ -60,7 +60,7 @@ struct MusicVolumeRestore {
         speakers.flatMap(memory.level(for:)) ?? memory.lastLevel
     }
 
-    /// The level to show for a reading. Nil when HomePad knows none.
+    /// The level to show for a reading. Nil when Airlie Home knows none.
     func shownLevel(_ reading: Reading) -> Double? {
         reading.canSet ? reading.level : fallbackLevel
     }

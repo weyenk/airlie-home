@@ -40,7 +40,7 @@ struct DashboardSettingsSection: View {
         } header: {
             Text("Dashboards")
         } footer: {
-            Text("The Dashboards app shows your Home Assistant dashboard and panels such as Frigate or Grafana in HomePad's style.")
+            Text("The Dashboards app shows your Home Assistant dashboard and panels such as Frigate or Grafana in Airlie Home's style.")
         }
         .task(id: service.homeAssistant.status) {
             guard service.homeAssistant.status.isConnected, let connection = service.homeAssistant.connection else { return }

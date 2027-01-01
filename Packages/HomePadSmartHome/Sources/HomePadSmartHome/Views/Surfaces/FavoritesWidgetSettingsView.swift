@@ -14,7 +14,7 @@ struct FavoritesWidgetSettingsView: View {
     /// Homes with more accessories than this get a search field.
     static let searchFrom = 8
 
-    /// The widget's own accessories, picked on any HomePad, as this one knows them.
+    /// The widget's own accessories, picked on any Airlie Home, as this one knows them.
     private var chosen: [HomeAccessory.ID]? {
         settings[FavoritesWidgetChoice.accessories].map { service.localIDs(for: $0) }
     }

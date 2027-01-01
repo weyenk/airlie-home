@@ -2,7 +2,7 @@
 import ActivityKit
 import Foundation
 
-/// Live Activity attributes for HomePad's kitchen timers.
+/// Live Activity attributes for Airlie Home's kitchen timers.
 ///
 /// Shared by the app, which starts and updates one activity for all running
 /// timers, and by the widget extension, which draws it on the Lock Screen.

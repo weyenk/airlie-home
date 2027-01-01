@@ -11,7 +11,7 @@ enum AudioSettings {
     /// is worse than one speaker at a time.
     static let preferMicrophone = SettingKey<Bool>("audio.preferMicrophone", default: true)
 
-    /// Name of the speaker HomePad should play on, for example "Living Room".
+    /// Name of the speaker Airlie Home should play on, for example "Living Room".
     /// Empty means no preference.
     static let preferredSpeaker = SettingKey<String>("audio.preferredSpeaker", default: "", syncsWithICloud: true)
 
@@ -60,7 +60,7 @@ enum AudioSettings {
     static let musicAssistantURL = SettingKey<String>("audio.musicAssistant.url", default: "")
 
     /// The household's music source, a `MusicSource` raw value. A member's own choice,
-    /// kept in their preferences under `musicSourcePreference`, wins while they use HomePad.
+    /// kept in their preferences under `musicSourcePreference`, wins while they use Airlie Home.
     static let musicSource = SettingKey<String>("audio.musicSource", default: MusicSource.thisIPad.rawValue, syncsWithICloud: true)
 
     /// The `HouseholdMember.preferences` key for a member's own music source.

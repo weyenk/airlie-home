@@ -2,9 +2,9 @@ import HomePadCore
 import HomePadUI
 import SwiftUI
 
-/// On a companion, in a HomePad's remote: use this iPhone or Mac to approve
-/// unlocks on that HomePad. Pick who uses the device, then allow it on the
-/// HomePad. Once linked, the HomePad's Use Personal Device asks this device.
+/// On a companion, in an Airlie Home's remote: use this iPhone or Mac to approve
+/// unlocks on that Airlie Home. Pick who uses the device, then allow it on the
+/// Airlie Home. Once linked, the Airlie Home's Use Personal Device asks this device.
 struct PersonalDeviceCard: View {
     @Environment(ConnectRuntime.self) private var connect
     let peer: PeerDevice
@@ -23,7 +23,7 @@ struct PersonalDeviceCard: View {
                     if homePad.supportsPersonalDevices {
                         content
                     } else {
-                        Text("Update HomePad on \(peer.name) to approve its personal apps from this \(kind.displayName).")
+                        Text("Update Airlie Home on \(peer.name) to approve its personal apps from this \(kind.displayName).")
                             .foregroundStyle(.secondary)
                     }
                 }
@@ -86,7 +86,7 @@ struct PersonalDeviceCard: View {
 
     private func link(_ member: ApprovalMember) {
         Task {
-            // The prompt can reach this device as a notification while HomePad is in the background.
+            // The prompt can reach this device as a notification while Airlie Home is in the background.
             await connect.alerts.requestAuthorization()
             await approvals.linkMember(member, on: peer.id)
         }

@@ -54,7 +54,7 @@ public struct AppState<Value: Codable & Equatable & Sendable>: DynamicProperty {
 }
 
 /// One opening of a view that uses `@AppState`: when it appeared, the default
-/// it handed out, and a store for previews outside HomePad's environment.
+/// it handed out, and a store for previews outside Airlie Home's environment.
 /// A class, so reading it while drawing never changes view state.
 @MainActor
 final class AppStateVisit {

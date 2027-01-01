@@ -18,7 +18,7 @@ struct OpenFoodFactsClient: Sendable {
     var session: URLSession = .shared
     var baseURL = URL(string: "https://world.openfoodfacts.org/api/v2/product/")!
     /// Open Food Facts asks apps to identify themselves.
-    static let userAgent = "HomePad/0.1 (iPadOS smart display)"
+    static let userAgent = "Airlie Home/0.1 (iPadOS smart display)"
     static let fields = "code,product_name,product_name_en,generic_name,brands,quantity,image_front_small_url"
 
     /// The product, or nil when the database does not know the barcode.

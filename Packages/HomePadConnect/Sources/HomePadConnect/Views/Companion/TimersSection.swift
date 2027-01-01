@@ -2,11 +2,11 @@ import HomePadCore
 import HomePadUI
 import SwiftUI
 
-/// Remote timers: what is running on HomePads, plus one-tap presets to start more.
+/// Remote timers: what is running on Airlie Homes, plus one-tap presets to start more.
 struct TimersSection: View {
     @Environment(ConnectRuntime.self) private var connect
     let timers: [HomeTimer]
-    /// The HomePad to start timers on. Nil starts them on every HomePad.
+    /// The Airlie Home to start timers on. Nil starts them on every Airlie Home.
     let target: String?
     var roomOf: (HomeTimer) -> String? = { _ in nil }
 

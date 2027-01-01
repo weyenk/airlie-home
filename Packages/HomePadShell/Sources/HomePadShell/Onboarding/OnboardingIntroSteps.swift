@@ -2,12 +2,12 @@ import HomePadCore
 import HomePadUI
 import SwiftUI
 
-/// Step 1: what HomePad is.
+/// Step 1: what Airlie Home is.
 struct OnboardingWelcomeStep: View {
     var body: some View {
         OnboardingStepLayout(
             systemImage: "house.fill",
-            title: "Welcome to HomePad",
+            title: "Welcome to Airlie Home",
             message: "This iPad becomes an always-on home display. A beautiful face from across the room, your home and music up close, and an assistant anyone in the family can talk to."
         ) {
             EmptyView()
@@ -23,7 +23,7 @@ struct OnboardingHouseholdStep: View {
         OnboardingStepLayout(
             systemImage: "signpost.right.and.left.fill",
             title: "Name Your Home",
-            message: "Other HomePads and your iPhone use this name to find each other."
+            message: "Other Airlie Homes and your iPhone use this name to find each other."
         ) {
             TextField("Home", text: settings.binding(CoreSettings.householdName))
                 .font(.title2.weight(.semibold))
@@ -42,7 +42,7 @@ struct OnboardingPrivacyStep: View {
         OnboardingStepLayout(
             systemImage: "hand.raised.fill",
             title: "Sensing Stays on This iPad",
-            message: "HomePad uses the cameras and microphone to be helpful, and everything is processed right here."
+            message: "Airlie Home uses the cameras and microphone to be helpful, and everything is processed right here."
         ) {
             VStack(alignment: .leading, spacing: Theme.Spacing.m) {
                 row("figure.walk.arrival", "Presence",

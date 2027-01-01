@@ -2,7 +2,7 @@ import Foundation
 import HomePadCore
 import Observation
 
-/// HomePad's weather service. Installed into `services.weather`.
+/// Airlie Home's weather service. Installed into `services.weather`.
 ///
 /// Tries WeatherKit first and falls back to Open-Meteo automatically, so
 /// weather keeps working when WeatherKit provisioning is missing. The Personal

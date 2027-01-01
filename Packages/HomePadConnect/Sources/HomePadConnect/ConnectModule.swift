@@ -2,7 +2,7 @@ import HomePadCore
 import HomePadUI
 import SwiftUI
 
-/// Siri and App Intents, the local peer link, intercom, Send to HomePad,
+/// Siri and App Intents, the local peer link, intercom, Send to Airlie Home,
 /// Handoff, the Family Board, alert relay, Shortcuts and the companion remote.
 public enum ConnectModule: HomePadModule {
     public static let id = "connect"

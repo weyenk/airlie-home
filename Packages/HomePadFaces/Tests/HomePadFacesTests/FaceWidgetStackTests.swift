@@ -25,7 +25,7 @@ import Testing
         var layout = layout()
         layout.setStack(.of(["audio.nowplaying", "personal.weather"]), for: placement.id)
         #expect(layout.stack(for: placement.id)?.members.map(\.widgetID) == ["audio.nowplaying", "personal.weather"])
-        // Both orientations name the stack's first widget, which a HomePad from before stacks shows.
+        // Both orientations name the stack's first widget, which an Airlie Home from before stacks shows.
         #expect(layout.landscape?.first?.widgetID == "audio.nowplaying")
         #expect(layout.portrait?.first?.widgetID == "audio.nowplaying")
         #expect(layout.members(of: other).map(\.widgetID) == ["kitchen.timers"], "a widget is a stack of one")

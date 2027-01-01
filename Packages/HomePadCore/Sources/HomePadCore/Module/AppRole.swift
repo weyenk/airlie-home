@@ -3,11 +3,11 @@ import Foundation
 import UIKit
 #endif
 
-/// What this copy of the app is. The same app runs as the always-on HomePad on
+/// What this copy of the app is. The same app runs as the always-on Airlie Home on
 /// an iPad, and as the companion remote on an iPhone or a Mac.
 ///
 /// The app picks its root screen by it, and the iPad's own sensing (presence
-/// with its camera and sounds, and the wake phrase) runs only on a HomePad. A
+/// with its camera and sounds, and the wake phrase) runs only on an Airlie Home. A
 /// companion uses the microphone only while someone holds the intercom's
 /// talk button.
 public enum AppRole: Sendable {

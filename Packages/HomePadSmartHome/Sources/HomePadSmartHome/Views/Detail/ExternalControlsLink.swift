@@ -2,7 +2,7 @@ import HomePadCore
 import HomePadUI
 import SwiftUI
 
-/// "Open in Home Assistant" or "Open in Home App", for settings HomePad does not show natively.
+/// "Open in Home Assistant" or "Open in Home App", for settings Airlie Home does not show natively.
 struct ExternalControlsLink: View {
     @Environment(DashboardNavigator.self) private var navigator
     @Environment(\.openURL) private var openURL

@@ -14,7 +14,7 @@ extension UnifiedSmartHomeService {
     }
 
     /// - Parameter confirmed: True when the person confirmed on screen, which lets a
-    ///   guest unlock or open. Only HomePad's own controls pass true.
+    ///   guest unlock or open. Only Airlie Home's own controls pass true.
     func perform(_ command: AccessoryCommand, on accessoryID: HomeAccessory.ID, confirmed: Bool) async throws {
         let accessoryID = localID(for: accessoryID)
         guard let accessory = allAccessories.first(where: { $0.id == accessoryID }) else {

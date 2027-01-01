@@ -95,7 +95,7 @@ import Testing
     @Test func encodesImagesToolsResultsEffortAndFallbacks() throws {
         let image = ChatImage(data: Data([0xFF, 0xD8, 0xFF]))
         let request = ChatRequest(
-            model: "claude-opus-5-5", system: "You are HomePad.",
+            model: "claude-opus-5-5", system: "You are Airlie Home.",
             messages: [
                 .user("Earlier"), .assistant("Sure."),
                 .user("What is this?", images: [image]),
@@ -106,7 +106,7 @@ import Testing
         )
         let encoder = AnthropicEncoder()
         let body = encoder.body(for: request)
-        #expect(body["system"] == "You are HomePad.")
+        #expect(body["system"] == "You are Airlie Home.")
         #expect(body["max_tokens"] == 64000)
         #expect(body["output_config"] == ["effort": "low"])
         #expect(body["fallbacks"] == "default")

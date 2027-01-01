@@ -3,7 +3,7 @@ import HomePadCore
 
 /// Decides when to offer the one-tap "Play on Living Room?" prompt.
 /// iOS gives apps no way to pick an AirPlay speaker themselves (see the README),
-/// so HomePad asks with the system route picker instead.
+/// so Airlie Home asks with the system route picker instead.
 enum RoutePromptPolicy {
     static func shouldPrompt(preferredSpeaker: String, enabled: Bool, ports: [AudioRoutePort]) -> Bool {
         let preferred = preferredSpeaker.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()

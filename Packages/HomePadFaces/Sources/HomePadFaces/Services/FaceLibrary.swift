@@ -31,7 +31,7 @@ struct SavedFaceList: Codable, Hashable, Sendable {
 @MainActor
 @Observable
 final class FaceLibrary {
-    /// Shared with the household's other HomePads by Connect (`FaceSharing`), not through iCloud.
+    /// Shared with the household's other Airlie Homes by Connect (`FaceSharing`), not through iCloud.
     static let storageKey = SettingKey<[String: SavedFaceList]>("faces.library", default: [:])
     static let memberPreferenceKey = HouseholdMember.facePreferenceKey
 
@@ -130,9 +130,9 @@ final class FaceLibrary {
         publishCurrent(for: owner)
     }
 
-    // MARK: Sharing with the household's other HomePads
+    // MARK: Sharing with the household's other Airlie Homes
 
-    /// An owner's own list as HomePads share it, nil when they have none.
+    /// An owner's own list as Airlie Homes share it, nil when they have none.
     /// Photos picked from this iPad's library stay out (`FacePhotoPicks`).
     func sharedList(for owner: FaceOwner) -> SavedFaceList? {
         guard var list = stored[owner.key] else { return nil }
@@ -140,7 +140,7 @@ final class FaceLibrary {
         return list
     }
 
-    /// Saves a list another HomePad shared and shows its current face. A face
+    /// Saves a list another Airlie Home shared and shows its current face. A face
     /// this iPad already has keeps its own photo picks. Nil takes away the
     /// owner's own list: a person then sees the household's, and the
     /// household its defaults.
@@ -168,7 +168,7 @@ final class FaceLibrary {
     }
 
     /// Gives a person's list the ID the household knows them by, as this
-    /// HomePad joins its setup. Where the household has its own list for
+    /// Airlie Home joins its setup. Where the household has its own list for
     /// them, that replaces this one right after.
     func moveOwner(from old: UUID, to new: UUID) {
         var all = stored
@@ -220,7 +220,7 @@ final class FaceLibrary {
 
     // MARK: Defaults
 
-    /// The faces a new HomePad starts with. They look good without any setup.
+    /// The faces a new Airlie Home starts with. They look good without any setup.
     static let defaultList = SavedFaceList(
         faces: [
             preset(1, "faces.modular"),

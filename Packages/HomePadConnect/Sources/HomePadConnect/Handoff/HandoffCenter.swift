@@ -2,7 +2,7 @@ import Foundation
 import HomePadCore
 import Observation
 
-/// What HomePad offers to Handoff right now, and what to do with activities
+/// What Airlie Home offers to Handoff right now, and what to do with activities
 /// handed to it. The activity types are declared in the app's Info.plist.
 ///
 /// Kitchen and the assistant announce their content through events
@@ -66,7 +66,7 @@ public final class HandoffCenter {
         guard let playing = nowPlaying else { return }
         activity.title = playing.title
         activity.userInfo = ["title": playing.title, "artist": playing.artist ?? "", "album": playing.album ?? ""]
-        // Lets a Mac without HomePad pick it up in Apple Music on the web.
+        // Lets a Mac without Airlie Home pick it up in Apple Music on the web.
         let term = [playing.title, playing.artist].compactMap { $0 }.joined(separator: " ")
         var search = URLComponents(string: "https://music.apple.com/search")
         search?.queryItems = [URLQueryItem(name: "term", value: term)]

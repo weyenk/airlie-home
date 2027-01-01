@@ -35,7 +35,7 @@ public enum RecipeCatalogError: LocalizedError, Equatable, Sendable {
 
     public var errorDescription: String? {
         switch self {
-        case .offline: "HomePad is offline, so recipes cannot be searched right now."
+        case .offline: "Airlie Home is offline, so recipes cannot be searched right now."
         case .unavailable(let reason): "Recipe search is not available right now. \(reason)"
         }
     }

@@ -2,7 +2,7 @@ import CryptoKit
 import Foundation
 import HomePadCore
 
-/// What HomePad keeps of one member's own Apple Music between visits, so
+/// What Airlie Home keeps of one member's own Apple Music between visits, so
 /// Music shows it the moment they are recognized and refreshes behind it.
 struct MemberMusicSnapshot: Codable, Equatable, Sendable {
     var storefront: String?
@@ -71,7 +71,7 @@ protocol MemberMusicSecrets: Sendable {
 
 extension KeychainStore: MemberMusicSecrets {}
 
-/// On a HomePad: each member's own Apple Music listings, encrypted, the same
+/// On an Airlie Home: each member's own Apple Music listings, encrypted, the same
 /// way Messages keeps each person's conversations (`CommsCache`).
 ///
 /// Each member has a random 256-bit key in this iPad's Keychain (this device

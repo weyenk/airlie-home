@@ -31,7 +31,7 @@ public enum FaceIdentity: Hashable, Sendable {
     case stranger
 }
 
-/// Who is signed in to HomePad, as one small state machine with injected time.
+/// Who is signed in to Airlie Home, as one small state machine with injected time.
 ///
 /// `Household` owns one and feeds it every event: what the camera sees, touches,
 /// a pick in the People menu, Face ID or a personal device, a member leaving the

@@ -7,7 +7,7 @@ import Foundation
 /// Buffers arrive on the audio render thread from `MicrophoneHub`. They are
 /// copied and analyzed on a private serial queue, because
 /// `SNAudioStreamAnalyzer` is not thread-safe and the render thread must
-/// never block. Only labels HomePad cares about are reported.
+/// never block. Only labels Airlie Home cares about are reported.
 final class SoundStreamClassifier: NSObject, SNResultsObserving, @unchecked Sendable {
     /// Called on the analysis queue with a mapped kind and its confidence.
     var onDetection: ((SoundAlertKind, Double) -> Void)?

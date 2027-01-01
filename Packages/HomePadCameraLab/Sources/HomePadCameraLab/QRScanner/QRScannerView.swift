@@ -125,7 +125,7 @@ struct QRScanResult: Identifiable, Equatable {
 
     /// Example codes for trying the scanner without a camera.
     static let samples = [
-        "WIFI:T:WPA;S:HomePad Guest;P:fresh-basil-42;;",
+        "WIFI:T:WPA;S:Airlie Home Guest;P:fresh-basil-42;;",
         "MT:M5L90MP500K64J00000",
         "X-HM://00522H1VMHOME",
         "https://www.home-assistant.io",

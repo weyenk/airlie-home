@@ -1,7 +1,7 @@
 import Foundation
 import HomePadCore
 
-// The HomePad's side of the `photos.*` messages inside a visit.
+// The Airlie Home's side of the `photos.*` messages inside a visit.
 extension PhonePhotosClient {
     func registerHandlers() {
         let link = visits.link

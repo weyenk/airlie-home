@@ -2,7 +2,7 @@ import HomePadCore
 import HomePadUI
 import SwiftUI
 
-/// The Floor Plan app (app id "floorplan"): HomePad chrome around the plan.
+/// The Floor Plan app (app id "floorplan"): Airlie Home chrome around the plan.
 struct FloorPlanAppView: View {
     var body: some View {
         AppScreen("Floor Plan") {
@@ -91,7 +91,7 @@ struct FloorPlanScreen: View {
         if lab.capabilities.supportsRoomPlan {
             EmptyStateView(
                 "No Floor Plan Yet",
-                message: "Walk around each room with the iPad's LiDAR camera. HomePad draws the walls, doors, windows and furniture, then you place your accessories.",
+                message: "Walk around each room with the iPad's LiDAR camera. Airlie Home draws the walls, doors, windows and furniture, then you place your accessories.",
                 systemImage: "camera.metering.matrix", actionTitle: "Scan Rooms", action: startScan
             )
         } else {

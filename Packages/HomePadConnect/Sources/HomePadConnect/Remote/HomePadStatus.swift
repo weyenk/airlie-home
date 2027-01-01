@@ -1,7 +1,7 @@
 import Foundation
 import HomePadCore
 
-/// What a HomePad reports about itself, so companions can show its faces,
+/// What an Airlie Home reports about itself, so companions can show its faces,
 /// apps and timers and offer remote control. Body of a `.status` message.
 public struct HomePadStatus: Codable, Equatable, Sendable {
     /// A face or app the companion can switch to.
@@ -25,7 +25,7 @@ public struct HomePadStatus: Codable, Equatable, Sendable {
     public var scenes: [HomeScene]
     /// "Title, Artist" for lists. The full picture comes in `media.status`.
     public var nowPlaying: String?
-    /// The `RemoteProtocol` version this HomePad speaks. Nil from HomePads made
+    /// The `RemoteProtocol` version this Airlie Home speaks. Nil from Airlie Homes made
     /// before music control, which speak `RemoteProtocol.base`.
     public var remoteVersion: Int?
     public var updatedAt: Date
@@ -43,23 +43,23 @@ public struct HomePadStatus: Codable, Equatable, Sendable {
         self.updatedAt = updatedAt
     }
 
-    /// The protocol version this HomePad speaks.
+    /// The protocol version this Airlie Home speaks.
     public var speaksVersion: Int { remoteVersion ?? RemoteProtocol.base }
 
-    /// True when this HomePad understands `command`.
+    /// True when this Airlie Home understands `command`.
     public func understands(_ command: RemoteCommand) -> Bool {
         speaksVersion >= command.minimumRemoteVersion
     }
 
-    /// True when this HomePad takes music commands and pushes `media.status`.
+    /// True when this Airlie Home takes music commands and pushes `media.status`.
     public var supportsMusic: Bool { speaksVersion >= RemoteProtocol.music }
 
-    /// True when a phone or Mac can approve unlocks on this HomePad.
+    /// True when a phone or Mac can approve unlocks on this Airlie Home.
     public var supportsPersonalDevices: Bool { speaksVersion >= RemoteProtocol.personalDevices }
-    /// True when the HomePad can show this phone's photos to its owner.
+    /// True when the Airlie Home can show this phone's photos to its owner.
     public var supportsPhonePhotos: Bool { speaksVersion >= RemoteProtocol.phonePhotos }
-    /// True when the HomePad can show this phone owner's own Apple Music.
+    /// True when the Airlie Home can show this phone owner's own Apple Music.
     public var supportsMemberAppleMusic: Bool { speaksVersion >= RemoteProtocol.memberAppleMusic }
-    /// True when the HomePad can show this phone's calendars and lists to its owner.
+    /// True when the Airlie Home can show this phone's calendars and lists to its owner.
     public var supportsPhoneCalendars: Bool { speaksVersion >= RemoteProtocol.phoneCalendars }
 }

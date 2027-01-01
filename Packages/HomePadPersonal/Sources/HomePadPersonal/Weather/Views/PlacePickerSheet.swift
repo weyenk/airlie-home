@@ -38,7 +38,7 @@ struct PlacePickerSheet: View {
                     Label("Use My Location", systemImage: "location.fill")
                 }
             } footer: {
-                Text("HomePad asks for your location once and uses it only for local weather.")
+                Text("Airlie Home asks for your location once and uses it only for local weather.")
             }
             if !results.isEmpty {
                 Section("Cities") {

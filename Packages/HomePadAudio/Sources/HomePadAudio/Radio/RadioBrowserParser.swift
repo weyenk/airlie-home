@@ -49,7 +49,7 @@ enum RadioBrowserParser {
         return url
     }
 
-    /// The subset of the Radio Browser station object HomePad reads.
+    /// The subset of the Radio Browser station object Airlie Home reads.
     struct Entry: Decodable {
         var stationuuid: String
         var name: String

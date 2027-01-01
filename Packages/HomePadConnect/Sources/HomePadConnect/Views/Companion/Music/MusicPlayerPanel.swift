@@ -3,12 +3,12 @@ import HomePadUI
 import SwiftUI
 
 /// The top of the phone's player: cover, title, where it plays, progress,
-/// transport and volume. Shows "Nothing Playing" when the HomePad has nothing.
+/// transport and volume. Shows "Nothing Playing" when the Airlie Home has nothing.
 struct MusicPlayerPanel: View {
     @Environment(ConnectRuntime.self) private var connect
     let peer: PeerDevice
     let status: RemoteMediaStatus
-    /// Play or pause as tapped, shown until the HomePad's next status confirms it.
+    /// Play or pause as tapped, shown until the Airlie Home's next status confirms it.
     @State private var expectedPlaying: Bool?
     @State private var error: String?
 
@@ -85,8 +85,8 @@ struct MusicPlayerPanel: View {
     }
 }
 
-/// The volume of what plays on the HomePad. Sent when the finger lifts, and
-/// held there until the HomePad's reports catch up (`HeldVolume`).
+/// The volume of what plays on the Airlie Home. Sent when the finger lifts, and
+/// held there until the Airlie Home's reports catch up (`HeldVolume`).
 struct MusicVolumeSlider: View {
     let level: Double
     let onCommit: (Double) -> Void

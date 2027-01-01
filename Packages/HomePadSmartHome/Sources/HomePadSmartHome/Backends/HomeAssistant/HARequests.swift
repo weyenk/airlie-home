@@ -2,7 +2,7 @@ import Foundation
 import HAKit
 import HomePadCore
 
-/// The Home Assistant requests HomePad sends through HAKit.
+/// The Home Assistant requests Airlie Home sends through HAKit.
 enum HARequests {
     /// REST `GET /api/states`, the initial load.
     static let states = HARequest(type: .rest(.get, "states"))

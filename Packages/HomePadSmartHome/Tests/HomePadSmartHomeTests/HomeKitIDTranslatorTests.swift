@@ -3,14 +3,14 @@ import HomePadCore
 import Testing
 @testable import HomePadSmartHome
 
-/// Two HomePads in memory that see one home under different HomeKit IDs,
+/// Two Airlie Homes in memory that see one home under different HomeKit IDs,
 /// trading their directories as the shared setup would.
 @MainActor
 @Suite struct HomeKitIDTranslatorTests {
     private typealias Entry = HomeKitDirectory.Entry
     private static let light = "00000043-0000-1000-8000-0026BB765291"
 
-    /// One HomePad: its own settings and translator, and what Apple Home shows it.
+    /// One Airlie Home: its own settings and translator, and what Apple Home shows it.
     @MainActor
     private final class Pad {
         let id: String
@@ -80,7 +80,7 @@ import Testing
     @Test func nothingIsSharedBeforeAppleHomeLoads() {
         let office = Pad("office")
         if case .onlyThisHomePad = SmartHomeSharing.readDirectory(office.translator) {} else {
-            Issue.record("A HomePad whose Apple Home has not loaded keeps what it shared before")
+            Issue.record("An Airlie Home whose Apple Home has not loaded keeps what it shared before")
         }
         // What it heard still counts once Apple Home loads.
         let kitchen = Pad("kitchen")

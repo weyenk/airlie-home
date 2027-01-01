@@ -54,7 +54,7 @@ struct SettingsAppView: View {
         }
         .background(Color.groupedBackground.ignoresSafeArea())
         // The icon's gray would make the panes' prominent actions (Continue,
-        // Unlock) look like plain glass, so Settings keeps HomePad's accent.
+        // Unlock) look like plain glass, so Settings keeps Airlie Home's accent.
         .appAccent(.accentColor)
         .onAppear(perform: openPane)
         .onChange(of: selection) { _, id in

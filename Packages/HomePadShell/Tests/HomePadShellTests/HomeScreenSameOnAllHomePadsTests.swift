@@ -3,7 +3,7 @@ import HomePadCore
 import Testing
 @testable import HomePadShell
 
-/// Same on All HomePads on the Home Screen: two iPads' settings stores, a
+/// Same on All Airlie Homes on the Home Screen: two iPads' settings stores, a
 /// Home Favorites widget on its own and a Reminders widget in a stack, and
 /// the layout carried between them as the shared setup carries it.
 @MainActor @Suite struct HomeScreenSameOnAllHomePadsTests {
@@ -140,7 +140,7 @@ import Testing
         #expect(try layout(kitchen).stack(for: stackID)?.settings(for: remindersID)[Self.list] == "groceries")
     }
 
-    /// An older HomePad decodes the layout as it always did and shows the
+    /// An older Airlie Home decodes the layout as it always did and shows the
     /// settings the widget had when the switch went off. What it saves and
     /// sends back keeps the switch off on the newer one.
     @Test func anOlderHomePadReadsTheSharedCopyAndKeepsTheSwitch() throws {

@@ -3,7 +3,7 @@ import HomePadCore
 import Testing
 @testable import HomePadSmartHome
 
-/// The doorbell chime: the sound HomePad draws for it, and when it stays silent.
+/// The doorbell chime: the sound Airlie Home draws for it, and when it stays silent.
 @Suite("Doorbell chime")
 struct DoorbellChimeTests {
     private let wav = DoorbellChimeSound.wav()

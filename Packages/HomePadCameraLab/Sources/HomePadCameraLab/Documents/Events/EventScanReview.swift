@@ -110,7 +110,7 @@ final class EventScanReview: Identifiable {
     /// and leaves the rest to try again.
     func add() async {
         guard isRecognized else {
-            phase = .failed("Adding events needs someone HomePad recognizes. Look at the screen so it can see who you are.")
+            phase = .failed("Adding events needs someone Airlie Home recognizes. Look at the screen so it can see who you are.")
             return
         }
         guard let calendarID else { return }

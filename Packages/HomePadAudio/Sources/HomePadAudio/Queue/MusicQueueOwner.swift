@@ -7,7 +7,7 @@ enum MusicQueueOwner: Hashable, Sendable {
     case household
     case member(UUID)
 
-    /// The owner for the person using HomePad now.
+    /// The owner for the person using Airlie Home now.
     init(memberID: UUID?) {
         self = memberID.map(Self.member) ?? .household
     }

@@ -2,9 +2,9 @@ import HomePadShareKit
 import SwiftUI
 import UIKit
 
-/// "Send to HomePad" in the system share sheet. It reads the shared URL, text
-/// or image, lets the person pick a HomePad, and queues the item in the App
-/// Group outbox. The HomePad app delivers it over the peer link (see README).
+/// "Send to Airlie Home" in the system share sheet. It reads the shared URL, text
+/// or image, lets the person pick an Airlie Home, and queues the item in the App
+/// Group outbox. The Airlie Home app delivers it over the peer link (see README).
 final class ShareViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()

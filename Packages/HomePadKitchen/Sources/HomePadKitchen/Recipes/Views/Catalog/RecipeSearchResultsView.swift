@@ -85,7 +85,7 @@ struct RecipeSearchResultsView: View {
             }
         case .failed(let message, let isOffline):
             EmptyStateView(isOffline ? "You're Offline" : "Search Unavailable",
-                           message: isOffline ? "Recipes can be searched again when HomePad is back online. Saved recipes still work." : message,
+                           message: isOffline ? "Recipes can be searched again when Airlie Home is back online. Saved recipes still work." : message,
                            systemImage: isOffline ? "wifi.slash" : "exclamationmark.triangle",
                            actionTitle: "Try Again") { Task { await search.run(search.query) } }
                 .frame(minHeight: size.height * 0.6)

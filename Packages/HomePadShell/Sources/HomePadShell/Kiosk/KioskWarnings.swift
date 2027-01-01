@@ -14,7 +14,7 @@ struct KioskWarnings: View {
                 StatusBanner(chargingMessage(health.batteryLevel), systemImage: "powerplug", tint: .orange)
             }
             if health.isOverheating {
-                StatusBanner("HomePad is warm, so the screen is dimmer for now", systemImage: "thermometer.high", tint: .red)
+                StatusBanner("Airlie Home is warm, so the screen is dimmer for now", systemImage: "thermometer.high", tint: .red)
             }
         }
         .transition(.opacity)

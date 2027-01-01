@@ -8,12 +8,12 @@ enum PresenceTools {
     static func status(presence: LivePresenceService, household: Household) -> AssistantTool {
         AssistantTool(
             name: "presence_status",
-            description: "Reports whether anyone is near this HomePad, how many people, roughly how far away, whether they are looking at the screen, who was recognized, and the room's light level."
+            description: "Reports whether anyone is near this Airlie Home, how many people, roughly how far away, whether they are looking at the screen, who was recognized, and the room's light level."
         ) { [weak presence, weak household] _ in
             guard let presence else { return "Presence sensing is not available." }
             let snapshot = presence.snapshot
             guard snapshot.isSomeonePresent else {
-                return "Nobody is near the HomePad right now. Sensing mode: \(presence.mode.title)."
+                return "Nobody is near the Airlie Home right now. Sensing mode: \(presence.mode.title)."
             }
             var parts = ["\(snapshot.peopleCount) \(snapshot.peopleCount == 1 ? "person" : "people") nearby"]
             parts.append("proximity \(snapshot.proximity.title.lowercased())")

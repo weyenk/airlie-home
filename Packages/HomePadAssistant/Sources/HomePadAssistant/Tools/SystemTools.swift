@@ -1,7 +1,7 @@
 import Foundation
 import HomePadCore
 
-/// Intercom and navigation: announce to other HomePads, open apps, show faces.
+/// Intercom and navigation: announce to other Airlie Homes, open apps, show faces.
 enum SystemTools {
     static func make(_ context: ToolContext) -> [AssistantTool] {
         [announce(context), openApp(context), showFace(context)]
@@ -10,10 +10,10 @@ enum SystemTools {
     static func announce(_ context: ToolContext) -> AssistantTool {
         AssistantTool(
             name: "intercom_announce",
-            description: "Announce a short message on the other HomePads in the home, or one of them.",
+            description: "Announce a short message on the other Airlie Homes in the home, or one of them.",
             parameters: Schema.object([
                 "message": Schema.string("What to announce."),
-                "room": Schema.string("Optional HomePad or room to send to. Leave out for everyone."),
+                "room": Schema.string("Optional Airlie Home or room to send to. Leave out for everyone."),
             ], required: ["message"])
         ) { json in
             let args = ToolArguments(json)
@@ -23,7 +23,7 @@ enum SystemTools {
                 intercom.peers.first { $0.localizedCaseInsensitiveContains(room) }
             }
             if let room = args.string("room"), peer == nil {
-                return "No HomePad named \(room). Available: \(intercom.peers.isEmpty ? "none" : intercom.peers.joined(separator: ", "))."
+                return "No Airlie Home named \(room). Available: \(intercom.peers.isEmpty ? "none" : intercom.peers.joined(separator: ", "))."
             }
             try await intercom.announce(text: message, audio: nil, to: peer)
             return "Announced" + (peer.map { " to \($0)" } ?? " to everyone") + "."
@@ -33,7 +33,7 @@ enum SystemTools {
     static func openApp(_ context: ToolContext) -> AssistantTool {
         AssistantTool(
             name: "open_app",
-            description: "Open one of HomePad's apps, for example Home, Music, Timers or Calendar.",
+            description: "Open one of Airlie Home's apps, for example Home, Music, Timers or Calendar.",
             parameters: Schema.object(["app": Schema.string("App name.")], required: ["app"])
         ) { json in
             let wanted = try ToolArguments(json).requireString("app")

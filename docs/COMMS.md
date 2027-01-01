@@ -1,9 +1,9 @@
 # Messages
 
-HomePad can message as each household member's own Apple ID. iPadOS does not let one app act as several Apple IDs, so a Mac does the Apple-side work and the iPad is the screen.
+Airlie Home can message as each household member's own Apple ID. iPadOS does not let one app act as several Apple IDs, so a Mac does the Apple-side work and the iPad is the screen.
 
 ```
-iPad (HomePad)                         Mac (one macOS user per Apple ID)
+iPad (Airlie Home)                         Mac (one macOS user per Apple ID)
   HomePadComms module  --HTTPS+token-->   homepad-hub
   CommsKit (shared models)                  reads  ~/Library/Messages/chat.db
                                             sends  through Messages.app (AppleScript)
@@ -16,7 +16,7 @@ Apple only accepts iMessage registrations from real Apple hardware running Apple
 
 ### Why not the iPhone
 
-Each person's iPhone already runs the HomePad companion, and it brings their photos to the HomePad (see the Connect README). It cannot do the same for Messages. iOS gives apps no way to read Messages or other apps' notifications, and no way to send an iMessage without the person tapping Send on the phone itself (`MFMessageComposeViewController`). Shortcuts can run on a received message, but each person would have to build that automation by hand, and it can only hand the companion one message at a time. Forwarding notifications to accessories exists from iOS 26.2 only in the EU (Accessory Transport Extension). The Mac stays the way in.
+Each person's iPhone already runs the Airlie Home companion, and it brings their photos to the Airlie Home (see the Connect README). It cannot do the same for Messages. iOS gives apps no way to read Messages or other apps' notifications, and no way to send an iMessage without the person tapping Send on the phone itself (`MFMessageComposeViewController`). Shortcuts can run on a received message, but each person would have to build that automation by hand, and it can only hand the companion one message at a time. Forwarding notifications to accessories exists from iOS 26.2 only in the EU (Accessory Transport Extension). The Mac stays the way in.
 
 ## Who can see what
 
@@ -25,7 +25,7 @@ Each person's iPhone already runs the HomePad companion, and it brings their pho
 - The module shows the messages of whoever is picked in People. With Settings > Messages > Require face recognition on, it shows them only while `household.unlockedMember` is that member (face recognized or Face ID), and picking a person by hand shows nothing. Until someone chooses, it is on once the household has more than one person (`CommsRuntime.requiresRecognition`), so nobody reads another person's messages by picking them. One person alone can pick themselves.
 - When personal content locks, the module drops its connection, clears its in-memory conversations and stops showing banners.
 - Notifications are shown by the module itself from the hub's event stream, only while that member is unlocked. Nothing is sent to the lock screen.
-- The Messages icon on the Home Screen and in All Apps carries the total unread count (red, 99+ cap), as HomePad counts it (see Read state). The module supplies it through `AppDescriptor.badgeCount`.
+- The Messages icon on the Home Screen and in All Apps carries the total unread count (red, 99+ cap), as Airlie Home counts it (see Read state). The module supplies it through `AppDescriptor.badgeCount`.
 - A new message shows a banner on the Home Screen with the sender and text. On the always-on face the banner shows the sender and "New message" only, because the face is read from across the room. Settings > Messages > Show previews on the face adds the text. It fades after about eight seconds, a tap dismisses it, and opening Messages clears it.
 - Only messages from other people raise a banner. Your own messages, messages in the conversation on screen, messages older than two minutes, and events the hub replays after a reconnect (same event id or message id) do not.
 
@@ -42,11 +42,11 @@ One hub serves one Apple ID, because Messages.app allows one Apple ID per macOS 
 5. Switch back with Fast User Switching rather than logging out, so the user's Messages and hub keep running.
 6. On the iPad, the person picks themselves in People and enters their hub address and token under Settings > Messages.
 
-Only the user on screen has an active session. Messages marks a chat read only in an active, unlocked session (see Read state), so for the people whose users run in the background, a conversation read on HomePad is read on HomePad but is expected to stay unread on their iPhone. Whether Messages sends from a background session is not tried yet either. The options for marking read without the chat on screen are in docs/research/READ-STATE-2026-11.md.
+Only the user on screen has an active session. Messages marks a chat read only in an active, unlocked session (see Read state), so for the people whose users run in the background, a conversation read on Airlie Home is read on Airlie Home but is expected to stay unread on their iPhone. Whether Messages sends from a background session is not tried yet either. The options for marking read without the chat on screen are in docs/research/READ-STATE-2026-11.md.
 
 After the Mac restarts, macOS logs in at most one user by itself (none with FileVault on), so each person's user has to be logged in once again, at the Mac or over Screen Sharing. A user who is not logged in has no Messages running, and their Messages on the iPad shows that it cannot reach the Mac.
 
-BlueBubbles, which also reads `chat.db` and sends through Messages.app, documents the same setup for several people on one Mac. HomePad has run it with one Apple ID so far. Two Apple IDs on one Mac at once is not tried yet.
+BlueBubbles, which also reads `chat.db` and sends through Messages.app, documents the same setup for several people on one Mac. Airlie Home has run it with one Apple ID so far. Two Apple IDs on one Mac at once is not tried yet.
 
 To try the flow without a second Apple ID, `Hub/fixtures/make_fixture.py` builds a synthetic Messages database, and `homepad-hub --database <file>` serves it as a second account.
 
@@ -59,16 +59,16 @@ To try the flow without a second Apple ID, `Hub/fixtures/make_fixture.py` builds
 
 ## Read state
 
-Messages on the Mac marks a chat read only while that chat is on screen in an unlocked session. A hub Mac often sits locked, so HomePad keeps its own read state and does not wait for the Mac.
+Messages on the Mac marks a chat read only while that chat is on screen in an unlocked session. A hub Mac often sits locked, so Airlie Home keeps its own read state and does not wait for the Mac.
 
 - Each person has a read marker per conversation: the date of the newest message they have had on screen on this iPad (`ReadMarkers`). It is saved in their encrypted cache (see Local cache), on this iPad only, and is never sent to the hub or anywhere else. The 200 most recent are kept.
 - Opening a conversation sets its marker at once, and again once its messages have loaded. While a conversation is on screen, each new message in it moves the marker. A message sent from any of the person's devices counts as reading everything before it.
-- HomePad's count for a conversation:
+- Airlie Home's count for a conversation:
   - 0 when the hub says 0, so a chat read on the iPhone or the Mac is read here too.
   - The hub's count when there is no marker.
   - 0 when nothing is newer than the marker, whatever the hub counts.
-  - Otherwise the unread messages from other people newer than the marker, counted in the thread HomePad holds, and never more than the hub says. When that thread does not reach back to the marker, the hub's count.
-- The store keeps the hub's counts aside and puts HomePad's count in each conversation (`CommsStore.conversations`). The unread dot in the list, the icon badge and the Control Center tile (`unreadTotal`) and the banners all read it there, so they always agree. A Messages widget or an assistant summary, when one is built, reads the same place.
+  - Otherwise the unread messages from other people newer than the marker, counted in the thread Airlie Home holds, and never more than the hub says. When that thread does not reach back to the marker, the hub's count.
+- The store keeps the hub's counts aside and puts Airlie Home's count in each conversation (`CommsStore.conversations`). The unread dot in the list, the icon badge and the Control Center tile (`unreadTotal`) and the banners all read it there, so they always agree. A Messages widget or an assistant summary, when one is built, reads the same place.
 - The iPad still asks the hub to mark the chat read when a conversation opens and when a message arrives in the one on screen. The Mac does it when it can, and Messages in iCloud carries it to the person's other devices.
 - Dates travel in whole seconds. A message that arrives in the same second as the marker counts as seen.
 

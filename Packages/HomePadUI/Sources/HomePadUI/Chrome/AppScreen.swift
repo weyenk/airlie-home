@@ -26,7 +26,7 @@ public struct AppScreen<Content: View, TitleAccessory: View, Accessory: View>: V
     ///   - title: The screen title, drawn in `Font.screenTitle`.
     ///   - onBack: Shows a back button before the title, for a screen pushed inside an app.
     ///   - backLabel: What VoiceOver reads for the back button, usually the previous screen's name.
-    ///   - onClose: Overrides the shell's close action. Leave nil inside HomePad.
+    ///   - onClose: Overrides the shell's close action. Leave nil inside Airlie Home.
     ///   - accessory: The toolbar before the close button.
     ///   - titleAccessory: Controls right after the title, such as a `HeaderPicker`.
     ///   - content: The screen's content.

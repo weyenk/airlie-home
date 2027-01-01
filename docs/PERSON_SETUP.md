@@ -1,6 +1,6 @@
 # Guided person setup
 
-One flow takes a person from "new" to "ready" on a HomePad: who they are, their face, their screen, their assistant, and their Messages account. It runs from onboarding, from People > Add Person, and from Finish Setup on an existing person. Every step can be skipped and finished later, and a step that is already done shows a check.
+One flow takes a person from "new" to "ready" on an Airlie Home: who they are, their face, their screen, their assistant, and their Messages account. It runs from onboarding, from People > Add Person, and from Finish Setup on an existing person. Every step can be skipped and finished later, and a step that is already done shows a check.
 
 ## How modules take part
 

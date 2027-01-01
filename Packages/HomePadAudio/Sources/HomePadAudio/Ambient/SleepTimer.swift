@@ -2,7 +2,7 @@ import Foundation
 import Observation
 
 /// Stops playback after a while, fading out over the last half minute.
-/// Applies to whatever plays inside HomePad: sleep sounds, radio or Apple Music.
+/// Applies to whatever plays inside Airlie Home: sleep sounds, radio or Apple Music.
 @MainActor
 @Observable
 final class SleepTimer {

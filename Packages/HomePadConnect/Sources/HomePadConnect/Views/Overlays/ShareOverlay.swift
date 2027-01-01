@@ -3,7 +3,7 @@ import HomePadShareKit
 import HomePadUI
 import SwiftUI
 
-/// Shows what was just sent to this HomePad ("Photo from Kyle's iPhone") with
+/// Shows what was just sent to this Airlie Home ("Photo from Kyle's iPhone") with
 /// quick actions. Disappears on its own after a minute.
 struct ShareOverlay: View {
     @Environment(ConnectRuntime.self) private var connect

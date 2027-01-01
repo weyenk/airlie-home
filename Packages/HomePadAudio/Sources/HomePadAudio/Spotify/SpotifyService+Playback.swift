@@ -37,7 +37,7 @@ extension SpotifyService {
     /// Whose Spotify the Spotify app on this iPad is signed in to, by name,
     /// when it is not the account in use: a member's name when they linked
     /// that account here, else Spotify's name for it. Nil while it is the same
-    /// Spotify user, or HomePad has not seen it yet.
+    /// Spotify user, or Airlie Home has not seen it yet.
     var thisIPadIsOthers: String? {
         guard let other = SpotifyAccountChoice.otherAccount(onThisIPad: accounts.thisIPadUser, inUse: currentRecord?.user) else {
             return nil
@@ -66,7 +66,7 @@ extension SpotifyService {
     // MARK: Reading
 
     /// Reads what the account in use plays. Once its music stops, the account
-    /// of whoever HomePad recognizes now takes over.
+    /// of whoever Airlie Home recognizes now takes over.
     func refreshPlayback() async {
         guard hasSignIn else { return }
         let epoch = accountEpoch
@@ -103,7 +103,7 @@ extension SpotifyService {
 
     // MARK: This iPad
 
-    /// Learns which device is this iPad's Spotify app from what HomePad sees now.
+    /// Learns which device is this iPad's Spotify app from what Airlie Home sees now.
     func learnThisIPad() {
         let playing = playback?.isPlaying == true ? playback?.device : nil
         let learned = SpotifyThisIPad.identify(.init(
@@ -119,7 +119,7 @@ extension SpotifyService {
         traceListing()
     }
 
-    /// HomePad is about to open Spotify here: what is listed now tells the new device apart.
+    /// Airlie Home is about to open Spotify here: what is listed now tells the new device apart.
     func beginWake() {
         wakeBaseline = Set(devices.map(\.id))
     }
@@ -129,7 +129,7 @@ extension SpotifyService {
     }
 
     /// Notes in the audio trace when the Spotify app here joins or leaves
-    /// Connect, and how long after it last played. That is how long HomePad
+    /// Connect, and how long after it last played. That is how long Airlie Home
     /// can start Spotify here without opening the app, measured on the iPad.
     private func traceListing() {
         let isListed = thisIPad != nil

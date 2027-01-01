@@ -5,7 +5,7 @@ import HomePadUI
 import Testing
 @testable import HomePadFaces
 
-/// The faces HomePads share, what stays on one iPad, and how one face's
+/// The faces Airlie Homes share, what stays on one iPad, and how one face's
 /// widgets land on each iPad size.
 @MainActor @Suite struct FaceSharingTests {
     private func makeLibrary() -> (FaceLibrary, SettingsStore, Household) {

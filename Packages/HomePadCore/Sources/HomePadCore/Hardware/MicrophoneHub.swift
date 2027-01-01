@@ -52,7 +52,7 @@ public final class MicrophoneHub {
         }
         // An interruption stops the engine without a configuration change, and
         // its end is not always reported. The wake word then heard nothing until
-        // HomePad restarted, so capture restarts on the end and on a retry.
+        // Airlie Home restarted, so capture restarts on the end and on a retry.
         NotificationCenter.default.addObserver(
             forName: AVAudioSession.interruptionNotification, object: nil, queue: .main
         ) { [weak self] note in
@@ -154,7 +154,7 @@ public final class MicrophoneHub {
         // A fresh engine each start. Right after the session changes (a spoken
         // request, an interruption) the old one can report an input format the
         // hardware no longer has, and a tap with it raises an exception, which
-        // crashed HomePad. A bad moment now means a retry instead.
+        // crashed Airlie Home. A bad moment now means a retry instead.
         engine = AVAudioEngine()
         let input = engine.inputNode
         let format = input.outputFormat(forBus: 0)

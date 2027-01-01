@@ -3,7 +3,7 @@ import UIKit
 
 /// Colors that follow the app's appearance (Settings > Kiosk & Display >
 /// Appearance). Screens use these instead of fixed black and white, so Light
-/// shows white pages with dark text and Dark keeps HomePad's black pages.
+/// shows white pages with dark text and Dark keeps Airlie Home's black pages.
 /// Text uses `.primary`, `.secondary` and `.tertiary`, which follow it too.
 /// Fixed black and white stay only where the color belongs to the content:
 /// faces, photos, artwork, video and camera views, white text over pictures,

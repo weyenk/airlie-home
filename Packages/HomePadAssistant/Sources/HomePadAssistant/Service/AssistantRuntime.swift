@@ -2,7 +2,7 @@ import Foundation
 import HomePadCore
 import Observation
 
-/// HomePad's assistant: the `AssistantService` other modules call, plus the
+/// Airlie Home's assistant: the `AssistantService` other modules call, plus the
 /// state the overlay and the Assistant app show. Requests run through the
 /// conversation engine, answers stream into `session` and are spoken.
 @MainActor

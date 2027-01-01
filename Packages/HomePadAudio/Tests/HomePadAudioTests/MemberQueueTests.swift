@@ -3,7 +3,7 @@ import HomePadCore
 import Testing
 @testable import HomePadAudio
 
-/// Each household member's queue and place come back when HomePad recognizes
+/// Each household member's queue and place come back when Airlie Home recognizes
 /// them, paused, and guests share the household's.
 @MainActor @Suite struct MemberQueueTests {
     private let ana = HouseholdMember(name: "Ana")

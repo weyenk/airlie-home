@@ -35,7 +35,7 @@ public struct ClockHandsStyle {
 }
 
 /// Hour, minute and optional second hands for a dial filling the view, the
-/// same hands on every HomePad clock (faces, World Clock, widgets).
+/// same hands on every Airlie Home clock (faces, World Clock, widgets).
 ///
 ///     ClockHands(angles: ClockMath.angles(for: date), style: .standard(ink: .white, accent: .orange))
 public struct ClockHands: View {

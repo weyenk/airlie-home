@@ -1,7 +1,7 @@
 import EventKit
 import Foundation
 
-/// A plain text report of every calendar HomePad can see, whether it shows and
+/// A plain text report of every calendar Airlie Home can see, whether it shows and
 /// why, for finding a missing calendar on a device. Launching with
 /// `-HomePadCalendarReport YES` writes it to the app's Documents folder, where
 /// `xcrun devicectl device copy from` can fetch it.
@@ -10,7 +10,7 @@ extension HouseholdCalendarService {
         let viewer = viewer
         let end = now.addingTimeInterval(14 * 24 * 3600)
         var lines = [
-            "HomePad calendar report \(now.formatted(.iso8601))",
+            "Airlie Home calendar report \(now.formatted(.iso8601))",
             "Event access: \(Self.accessName(EKEventStore.authorizationStatus(for: .event)))",
             "Demo data: \(isUsingDemoData)",
             "Household: \(household.members.count) people, \(viewer.adminIDs.count) admins, "

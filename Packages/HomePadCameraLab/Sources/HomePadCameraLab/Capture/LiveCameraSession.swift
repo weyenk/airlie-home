@@ -136,7 +136,7 @@ final class LiveCameraSession: FrameProducer {
 
     private static func describe(_ reason: AVCaptureSession.InterruptionReason?) -> String {
         switch reason {
-        case .videoDeviceNotAvailableInBackground: "Paused while HomePad is in the background."
+        case .videoDeviceNotAvailableInBackground: "Paused while Airlie Home is in the background."
         case .videoDeviceInUseByAnotherClient: "Another app is using the camera."
         case .videoDeviceNotAvailableWithMultipleForegroundApps: "Paused while another app shares the screen."
         case .videoDeviceNotAvailableDueToSystemPressure: "Paused because the iPad is too warm."

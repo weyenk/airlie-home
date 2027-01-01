@@ -2,7 +2,7 @@ import CryptoKit
 import Foundation
 import HomePadCore
 
-/// The shared secret that makes devices one household. Every paired HomePad,
+/// The shared secret that makes devices one household. Every paired Airlie Home,
 /// iPhone and Mac holds the same 32-byte key. It lives in the keychain
 /// (iCloud Keychain, so a second device on the same Apple Account joins automatically).
 public struct HouseholdCredentials: Codable, Equatable, Sendable {

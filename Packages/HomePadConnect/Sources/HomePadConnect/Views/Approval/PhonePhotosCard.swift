@@ -2,8 +2,8 @@ import HomePadCore
 import HomePadUI
 import SwiftUI
 
-/// On an iPhone, in a HomePad's remote, once the iPhone is linked to someone
-/// there: Show My Photos. While that HomePad recognizes them, it shows this
+/// On an iPhone, in an Airlie Home's remote, once the iPhone is linked to someone
+/// there: Show My Photos. While that Airlie Home recognizes them, it shows this
 /// iPhone's photo library in its Photos app.
 struct PhonePhotosCard: View {
     @Environment(ConnectRuntime.self) private var connect
@@ -22,7 +22,7 @@ struct PhonePhotosCard: View {
                     if homePad.supportsPhonePhotos {
                         content(member)
                     } else {
-                        Text("Update HomePad on \(peer.name) to show the photos on this iPhone there.")
+                        Text("Update Airlie Home on \(peer.name) to show the photos on this iPhone there.")
                             .foregroundStyle(.secondary)
                     }
                 }
@@ -51,7 +51,7 @@ struct PhonePhotosCard: View {
                     .foregroundStyle(.orange)
                     .fixedSize(horizontal: false, vertical: true)
             } else {
-                Text("\(peer.name) wakes HomePad on this iPhone over Bluetooth when it recognizes \(member.name), even while HomePad is closed. If you force quit HomePad or restart this iPhone, open HomePad once so \(peer.name) can reach it again.")
+                Text("\(peer.name) wakes Airlie Home on this iPhone over Bluetooth when it recognizes \(member.name), even while Airlie Home is closed. If you force quit Airlie Home or restart this iPhone, open Airlie Home once so \(peer.name) can reach it again.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)

@@ -10,7 +10,7 @@ import Observation
 /// but the microphone needs `.playAndRecord`, which only allows a single AirPlay
 /// route. So while someone holds a `.longFormPlayback` claim, recording claims are
 /// paused (the wake word stops). A spoken request claims `.voice`, which wins over
-/// long-form playback for the moment. HomePad's own sound and microphone stay on
+/// long-form playback for the moment. Airlie Home's own sound and microphone stay on
 /// the iPad: only music goes to AirPlay.
 ///
 ///     services.audioSession.claim(.record, owner: "assistant.wakeword")
@@ -34,8 +34,8 @@ public final class AudioSessionCoordinator {
     }
 
     public private(set) var mode: Mode = .inactive
-    /// True when HomePad's audio mixes with other apps instead of interrupting them.
-    /// False while HomePad plays media, so it can be the system's Now Playing app.
+    /// True when Airlie Home's audio mixes with other apps instead of interrupting them.
+    /// False while Airlie Home plays media, so it can be the system's Now Playing app.
     public private(set) var mixesWithOthers = true
     public private(set) var claims: [String: Need] = [:]
     public private(set) var lastError: String?
@@ -110,13 +110,13 @@ public final class AudioSessionCoordinator {
         } else {
             target = .inactive
         }
-        // Media must not mix, or iOS will not treat HomePad as the Now Playing app.
+        // Media must not mix, or iOS will not treat Airlie Home as the Now Playing app.
         let mixes = !needs.contains(.mediaPlayback)
         guard target != mode || mixes != mixesWithOthers else { return }
         let session = AVAudioSession.sharedInstance()
         let mixOption: AVAudioSession.CategoryOptions = mixes ? [.mixWithOthers] : []
-        // AirPlay only while HomePad itself plays media there (radio, sleep sounds).
-        // With it allowed for the microphone alone, iPadOS moved HomePad's audio to
+        // AirPlay only while Airlie Home itself plays media there (radio, sleep sounds).
+        // With it allowed for the microphone alone, iPadOS moved Airlie Home's audio to
         // the HomePods whenever a spoken request changed the session, so the
         // volume slider and a restored volume landed on them at the iPad's level.
         let airPlay: AVAudioSession.CategoryOptions = needs.contains(.mediaPlayback) ? [.allowAirPlay] : []

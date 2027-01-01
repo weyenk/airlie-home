@@ -2,7 +2,7 @@ import Foundation
 import HomePadCore
 
 /// Registering with Home Assistant's `mobile_app` integration, the way the
-/// Home Assistant app does, so each HomePad is a device with sensors and a
+/// Home Assistant app does, so each Airlie Home is a device with sensors and a
 /// notify action.
 ///
 /// - `POST /api/mobile_app/registrations` with the long-lived token answers with
@@ -15,7 +15,7 @@ import HomePadCore
 ///   WebSocket (`mobile_app/push_notification_channel`). There is no push server.
 /// - Encryption is off. The webhook stays on the home network, like the token.
 enum MobileAppRegistration {
-    /// What HomePad keeps after registering. The webhook ID is a credential, so
+    /// What Airlie Home keeps after registering. The webhook ID is a credential, so
     /// it lives in the keychain and is never logged.
     struct Stored: Codable, Equatable, Sendable {
         var webhookID: String
@@ -66,7 +66,7 @@ enum MobileAppRegistration {
     }
 
     /// The webhook ID from the registration's answer. The cloudhook and remote
-    /// addresses are not used: HomePad talks to Home Assistant on the home network.
+    /// addresses are not used: Airlie Home talks to Home Assistant on the home network.
     static func webhookID(from response: JSONValue) throws -> String {
         guard let id = response["webhook_id"]?.stringValue, !id.isEmpty else {
             throw SmartHomeError.backend("Home Assistant did not answer the registration with a webhook.")

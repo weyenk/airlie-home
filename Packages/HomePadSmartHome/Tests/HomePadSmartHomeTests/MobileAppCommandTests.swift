@@ -4,7 +4,7 @@ import Testing
 @testable import HomePadSmartHome
 
 /// Reading what `notify.mobile_app_<device>` sends: the Home Assistant app's
-/// kiosk commands, HomePad's own, and plain messages.
+/// kiosk commands, Airlie Home's own, and plain messages.
 @Suite("Home Assistant device commands")
 struct MobileAppCommandTests {
     private func parse(_ json: String) throws -> MobileAppCommand {

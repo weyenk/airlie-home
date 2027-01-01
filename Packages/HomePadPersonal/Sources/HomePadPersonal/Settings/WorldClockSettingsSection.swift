@@ -25,7 +25,7 @@ struct WorldClockSettingsSection: View {
         } header: {
             Text("World Clock")
         } footer: {
-            Text("Swipe a city to remove it. Cities sync to your other HomePads through iCloud.")
+            Text("Swipe a city to remove it. Cities sync to your other Airlie Homes through iCloud.")
         }
     }
 }

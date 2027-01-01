@@ -2,7 +2,7 @@ import HomePadCore
 import HomePadUI
 import SwiftUI
 
-/// This HomePad as a device in Home Assistant: the switch (off by default), the
+/// This Airlie Home as a device in Home Assistant: the switch (off by default), the
 /// name it goes by, what was registered, Remove from Home Assistant, and every
 /// sensor it sends with its value right now, so nothing is sent unseen.
 struct HomeAssistantDeviceSection: View {
@@ -28,7 +28,7 @@ struct HomeAssistantDeviceSection: View {
 
     var body: some View {
         Section {
-            Toggle("Show This HomePad in Home Assistant", isOn: isEnabled)
+            Toggle("Show This Airlie Home in Home Assistant", isOn: isEnabled)
                 .disabled(!preview && device.backend.configuration == nil && !device.isEnabled)
             LabeledContent("Name", value: device.deviceName)
             LabeledContent("Status") {
@@ -57,9 +57,9 @@ struct HomeAssistantDeviceSection: View {
                     .disabled(device.isRemoving || preview)
             }
         } header: {
-            Text("This HomePad in Home Assistant")
+            Text("This Airlie Home in Home Assistant")
         } footer: {
-            Text("Home Assistant sees this HomePad as a device with the sensors below, and its automations can send it commands and messages. The name follows this HomePad's room in Devices & Sharing.")
+            Text("Home Assistant sees this Airlie Home as a device with the sensors below, and its automations can send it commands and messages. The name follows this Airlie Home's room in Devices & Sharing.")
         }
         .id(Self.anchorID)
         .confirmationDialog("Remove \(registration?.deviceName ?? device.deviceName) from Home Assistant?",

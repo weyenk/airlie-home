@@ -1,13 +1,13 @@
 import CryptoKit
 import Foundation
 
-/// Seals a Spotify sign-in to one HomePad.
+/// Seals a Spotify sign-in to one Airlie Home.
 ///
 /// The peer link already seals every frame, but any household device holds
-/// the household key and can open its own session saying it is the HomePad,
+/// the household key and can open its own session saying it is the Airlie Home,
 /// then pass the phone's messages on to the real one. So the sign-in gets a
-/// seal of its own: the phone and the HomePad each make a one-time X25519 key,
-/// the HomePad signs its half with its own key (`HomePadKey`), and the sign-in
+/// seal of its own: the phone and the Airlie Home each make a one-time X25519 key,
+/// the Airlie Home signs its half with its own key (`HomePadKey`), and the sign-in
 /// is sealed with a key only those two halves make. A device in the middle
 /// cannot swap in its own half without breaking the signature, so it never
 /// reads the code.

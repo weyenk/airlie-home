@@ -2,9 +2,9 @@ import Foundation
 import HomePadCore
 
 /// Day or night for the Automatic appearance: light from sunrise to sunset and
-/// dark at night, as iPadOS's Automatic does. HomePad switches right away.
+/// dark at night, as iPadOS's Automatic does. Airlie Home switches right away.
 /// iPadOS is widely reported to hold the switch while the screen stays on,
-/// until the iPad locks or its screen goes off, and an always-on HomePad
+/// until the iPad locks or its screen goes off, and an always-on Airlie Home
 /// never does either.
 enum Daylight {
     /// The hours when the weather has no sun times.

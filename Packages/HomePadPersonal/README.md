@@ -1,6 +1,6 @@
 # HomePadPersonal
 
-Calendar, reminders, weather, world clock, photos and Find My for HomePad. The module installs `services.calendar` and `services.weather`, and registers six apps, six widgets, the Personal Info settings pane, six assistant tools and three background tasks.
+Calendar, reminders, weather, world clock, photos and Find My for Airlie Home. The module installs `services.calendar` and `services.weather`, and registers six apps, six widgets, the Personal Info settings pane, six assistant tools and three background tasks.
 
 No third-party dependencies. Everything uses Apple frameworks (EventKit, EventKitUI, WeatherKit, Core Location, MapKit, PhotoKit, PhotosUI) and plain `URLSession` for Open-Meteo. Find My reads Home Assistant through `services.smartHome`, the Smart Home module's one connection.
 
@@ -10,7 +10,7 @@ No third-party dependencies. Everything uses Apple frameworks (EventKit, EventKi
 | --- | --- |
 | Calendar service | EventKit calendars and reminders, filtered per household member. Shared calendars always show. Personal ones show only while their owner is recognized. The recognized person's own iPhone calendars and lists join them (see [Calendars and reminders from each person's iPhone](#calendars-and-reminders-from-each-persons-iphone)). |
 | Weather service | WeatherKit first, Open-Meteo automatically when WeatherKit fails. Current, 48 hours and 10 days. Disk cache, refresh cadence, unit choices. |
-| Calendar app | Day, week and month views. A Calendars button lists the calendars the viewer may see, grouped by account, to show or hide each one. Adding and editing use Apple's event editor (`EKEventEditViewController`) for the iPad's calendars, and HomePad's own (`PhoneEventEditorSheet`) for the recognized person's phone calendars. |
+| Calendar app | Day, week and month views. A Calendars button lists the calendars the viewer may see, grouped by account, to show or hide each one. Adding and editing use Apple's event editor (`EKEventEditViewController`) for the iPad's calendars, and Airlie Home's own (`PhoneEventEditorSheet`) for the recognized person's phone calendars. |
 | Reminders app | Smart tiles (Today, Scheduled, All, the default list), every visible list, big check circles, quick add, Add List. It reopens on the list each person chose last. With nothing chosen, or a list that is gone or not theirs to see, it opens on Today when something is due or overdue, else on All, and keeps that view for the visit, so checking off the last thing due does not switch away. |
 | Weather app | Animated sky. From across the room it shows city, temperature and conditions in huge type. Up close it adds the hourly Conditions panel, the 10-day forecast and detail tiles (`ProximityAdaptive`). The 10-day panel never gets narrower than its rows, so it fits the 11-inch iPad, and in portrait the detail tiles go below it in a row of three where two columns do not fit. Clouds are one layer at no more than 60 percent over the sky, and the header has a light shade, so white text reads over them. |
 | World Clock app | Cities as analog, minimal or digital clocks, light by day and dark by night. Add cities by search, long-press a city to remove it. Times use proportional digits, like the faces, so 11:07 does not spread apart, and they roll when they change. |
@@ -19,19 +19,19 @@ No third-party dependencies. Everything uses Apple frameworks (EventKit, EventKi
 
 ## The one-account reality of an iPad
 
-An iPad is signed in to one Apple Account. EventKit only sees the calendars and reminders lists of that account, plus anything shared with it, plus other accounts added in the Settings app. It cannot read each family member's iCloud directly. HomePad works with that in two ways. The simplest is each person's own iPhone: they check in HomePad on their iPhone which of their calendars and lists the HomePad may show, and nothing is shared between Apple Accounts (see [Calendars and reminders from each person's iPhone](#calendars-and-reminders-from-each-persons-iphone)). The other is sharing with the iPad's account:
+An iPad is signed in to one Apple Account. EventKit only sees the calendars and reminders lists of that account, plus anything shared with it, plus other accounts added in the Settings app. It cannot read each family member's iCloud directly. Airlie Home works with that in two ways. The simplest is each person's own iPhone: they check in Airlie Home on their iPhone which of their calendars and lists the Airlie Home may show, and nothing is shared between Apple Accounts (see [Calendars and reminders from each person's iPhone](#calendars-and-reminders-from-each-persons-iphone)). The other is sharing with the iPad's account:
 
-1. Sign the HomePad iPad in to one Apple Account. A dedicated household account works best, or the account of whoever set it up.
-2. Each family member shares the calendars they want on the HomePad with that account from their own iPhone:
-   - Calendar app, Calendars, tap the info button next to a calendar, Add Person, enter the HomePad's Apple Account email. Accept the invitation on the iPad (it arrives in the Calendar app's inbox and by email).
+1. Sign the Airlie Home iPad in to one Apple Account. A dedicated household account works best, or the account of whoever set it up.
+2. Each family member shares the calendars they want on the Airlie Home with that account from their own iPhone:
+   - Calendar app, Calendars, tap the info button next to a calendar, Add Person, enter the Airlie Home's Apple Account email. Accept the invitation on the iPad (it arrives in the Calendar app's inbox and by email).
    - Reminders app, long-press a list, Share List, invite the same account.
    - With Family Sharing, the automatic Family calendar and any shared family lists already appear.
 3. Other services work too. Add a Google, Outlook or Exchange account in iPad Settings, under Calendar, Calendar Accounts. Subscribed calendars (school, sports, holidays) also appear.
-4. In HomePad Settings, Personal Info, choose who each calendar and list belongs to with Apple's calendar chooser: one row for Shared with Everyone and one row per member.
+4. In Airlie Home Settings, Personal Info, choose who each calendar and list belongs to with Apple's calendar chooser: one row for Shared with Everyone and one row per member.
 
-Read-only sharing is enough to show a calendar. Adding events from HomePad needs "View & Edit" permission.
+Read-only sharing is enough to show a calendar. Adding events from Airlie Home needs "View & Edit" permission.
 
-All Calendars on This iPad, under the rows in Personal Info, lists every calendar EventKit gives HomePad with its account (iCloud, Subscribed Calendars, Other and so on), who it belongs to, whether it shows right now and why, and a menu to change it. A calendar missing from that list is not on the iPad at all, so the fix is in the iPad's Settings app, not in HomePad. The Calendar app says how many calendars it leaves out and why, and the Calendar and Modular faces say when personal events are waiting for their owner.
+All Calendars on This iPad, under the rows in Personal Info, lists every calendar EventKit gives Airlie Home with its account (iCloud, Subscribed Calendars, Other and so on), who it belongs to, whether it shows right now and why, and a menu to change it. A calendar missing from that list is not on the iPad at all, so the fix is in the iPad's Settings app, not in Airlie Home. The Calendar app says how many calendars it leaves out and why, and the Calendar and Modular faces say when personal events are waiting for their owner.
 
 ## Privacy model
 
@@ -64,34 +64,34 @@ The owner is picked in Settings, Personal Info, Photos (Photo Library Owner), an
 
 `PhotoLibraryService.albums` keeps every album for the frames, and the app shows `albums(for:)`, the ones the person at the screen may see. When someone else takes over the screen, a photo open full screen closes. The other places that read the library follow the same rule: the system photo picker in the Home Screen's wallpaper, a recipe card's photo, Messages' composer, the assistant's Attach Photo, Camera Lab's Choose Photo and the Photos face editor shows only while the owner is recognized, and the face editor offers other members the shared albums only. `PhotoAccessRulesTests` cover the app's rules.
 
-One caveat: Apple's event editor lists every writable calendar on the account in its calendar picker, so a person adding an event can see other calendars' names (not their events). HomePad preselects the right calendar (the recognized member's own, else the default or a shared one).
+One caveat: Apple's event editor lists every writable calendar on the account in its calendar picker, so a person adding an event can see other calendars' names (not their events). Airlie Home preselects the right calendar (the recognized member's own, else the default or a shared one).
 
 ## Photos from each person's iPhone
 
-The iPad's library belongs to one Apple Account. A second source is each person's own iPhone: while a member is recognized at the HomePad and their iPhone, linked to them and with Show My Photos on, has answered, the Photos app shows their phone's library above the iPad's albums. The Connect module reads it on the phone and brings it over the peer link (`services.phonePhotos`, see "Each person's photos from their own iPhone" in the Connect README for the Bluetooth wake, the protocol and the limits).
+The iPad's library belongs to one Apple Account. A second source is each person's own iPhone: while a member is recognized at the Airlie Home and their iPhone, linked to them and with Show My Photos on, has answered, the Photos app shows their phone's library above the iPad's albums. The Connect module reads it on the phone and brings it over the peer link (`services.phonePhotos`, see "Each person's photos from their own iPhone" in the Connect README for the Bluetooth wake, the protocol and the limits).
 
 - **What shows.** "From Kyle's iPhone" with Recents and Favorites on wide covers, then "Albums on Kyle's iPhone" with the person's own albums on square covers. Empty albums are left out. An album opens on the same grid and the same viewer as the iPad's own albums, growing out of its thumbnail, with Play Slideshow (`PhoneAlbumScreen`). Grids show thumbnails, and the viewer shows the thumbnail at once, then the full image when the phone has sent it (`PhotoView`, `PhotoRef.phone`). Photos only, no videos.
 - **Who sees it.** Only the member recognized here, and only their own phone (`PhoneLibraryVisibility`). Someone picked in People, a guest or another member sees nothing of it. It shows once the phone has answered during the visit, and is gone the moment the person stops being recognized, with an open phone album and its viewer closing with it. When this iPad shows no photos of its own, or has no photo access, the phone's section still shows for its owner.
 - **The access rule.** `PhoneLibraryAccess` asks one question: may this viewer see this owner's phone library. `OwnPhoneOnly`, the owner alone, is in force. The Photos access rule being added on another branch (the iPad's library for its owner, shared albums for every recognized member, nothing for guests) connects here: make that policy type conform to `PhoneLibraryAccess`, or assign it to `PhoneLibraryVisibility.access`.
 - **Never elsewhere.** The phone's photos never feed the slideshow sources in Settings, the Photo widget or the faces, which anyone in the room sees.
-- **Nothing to set up on the iPad.** Each person turns on Show My Photos in the HomePad's remote on their iPhone.
+- **Nothing to set up on the iPad.** Each person turns on Show My Photos in the Airlie Home's remote on their iPhone.
 
 ## Calendars and reminders from each person's iPhone
 
-A person's own calendars and reminders lists live on their own iPhone, under their own Apple Account. While a member is recognized at the HomePad and their iPhone, linked to them, shares calendars or lists with it, those show beside the iPad's own. The Connect module reads them on the phone and brings them over the peer link in the same visit as their photos (`services.phoneCalendars`, see "Each person's data from their own iPhone" in the Connect README for the wake, the protocol and the limits). `HouseholdCalendarService+Phone` merges them.
+A person's own calendars and reminders lists live on their own iPhone, under their own Apple Account. While a member is recognized at the Airlie Home and their iPhone, linked to them, shares calendars or lists with it, those show beside the iPad's own. The Connect module reads them on the phone and brings them over the peer link in the same visit as their photos (`services.phoneCalendars`, see "Each person's data from their own iPhone" in the Connect README for the wake, the protocol and the limits). `HouseholdCalendarService+Phone` merges them.
 
 - **What shows, and where.** Everywhere the owner's personal calendars show: the Calendar app's day, week and month, Up Next and the Calendar and Modular faces (through `agenda(from:to:)` and `events(from:to:)`), the glance, the Reminders app and widget, and the assistant ("what's on my calendar", "what's on my Errands list", "check off the books"). In the Calendars list they are grouped under the phone's name, "Kyle's iPhone", each "On Kyle's iPhone, only while recognized", and can be unchecked like any other. A reminders list on a phone has an iPhone mark in Reminders.
-- **At once, and while the phone sleeps.** What the HomePad saved, in the member's encrypted cache, shows the moment they are recognized, before the phone answers. Each visit fetches the past week to six weeks ahead of events and the open reminders. A day, week or month that reaches past that says "Events from Kyle's iPhone show for Oct 29 to Dec 17." (`PhoneWindowFootnote`).
+- **At once, and while the phone sleeps.** What the Airlie Home saved, in the member's encrypted cache, shows the moment they are recognized, before the phone answers. Each visit fetches the past week to six weeks ahead of events and the open reminders. A day, week or month that reaches past that says "Events from Kyle's iPhone show for Oct 29 to Dec 17." (`PhoneWindowFootnote`).
 - **Shown once.** An event the iPad also has, such as an iCloud calendar on both the iPad's account and the phone, is matched by EventKit's external identifier and start and shows once, from the iPad.
 - **Who sees it.** Only the member recognized here, and only their own phone (`phoneSnapshot` checks the snapshot's member against `viewer.unlockedMemberID`). Someone picked in People, a guest or another member sees nothing of it, and it is never in Settings, Personal Info, so an admin cannot browse it. It is gone from memory the moment the person stops being recognized. The cache stays sealed on the iPad until they stop sharing, unlink the phone or are removed.
-- **Adding and changing events.** New events go to the recognized member's own iPad calendar first, then their phone's default calendar, then a shared one. When they go to the phone, Add Event opens HomePad's editor (`PhoneEventEditorSheet`): title, location, all day, start, end and the calendar, listing the phone's writable calendars and, on a real iPad, the iPad's own. Tapping a phone event opens the same editor. A change to a repeating event changes that day only. The assistant's `add_event`, Camera Lab's flyer scanner and anything else that calls `addEvent` reach the phone the same way.
+- **Adding and changing events.** New events go to the recognized member's own iPad calendar first, then their phone's default calendar, then a shared one. When they go to the phone, Add Event opens Airlie Home's editor (`PhoneEventEditorSheet`): title, location, all day, start, end and the calendar, listing the phone's writable calendars and, on a real iPad, the iPad's own. Tapping a phone event opens the same editor. A change to a repeating event changes that day only. The assistant's `add_event`, Camera Lab's flyer scanner and anything else that calls `addEvent` reach the phone the same way.
 - **Reminders.** Checking one off, the quick add field in one of the phone's lists, and the assistant's `add_reminder` and `complete_reminder` with a list only the phone has go to the phone. The default list (Groceries) is always the iPad's, the household's, even when someone's phone has a list with the same name.
 - **Pending and failed.** A change shows at once, marked "Saving on Kyle's iPhone" (`PhoneChangeLabel`) until the phone saved it, waking it if needed. When the phone cannot be reached it says "Waiting for Kyle's iPhone" and is sent when the phone is back, even after the person walked away and came back. When the phone answers that it cannot save it, it says "Not saved on Kyle's iPhone" with the reason. Waiting and failed changes offer Try Again and Discard Change, in the event's editor and in a reminder's menu.
-- **Nothing to set up on the iPad.** Each person checks calendars and lists in Show My Calendars, in the HomePad's remote on their iPhone.
+- **Nothing to set up on the iPad.** Each person checks calendars and lists in Show My Calendars, in the Airlie Home's remote on their iPhone.
 
 ## Find My
 
-Apple has no public API for Find My locations or Play Sound, so HomePad gets them from Home Assistant, through the Smart Home module's existing connection: `services.smartHome.trackedDevices`, `zones` and `playSound(onTrackedDevice:)`. There is no second connection and nothing polls. When Home Assistant reports a tracker's new state, its pin moves.
+Apple has no public API for Find My locations or Play Sound, so Airlie Home gets them from Home Assistant, through the Smart Home module's existing connection: `services.smartHome.trackedDevices`, `zones` and `playSound(onTrackedDevice:)`. There is no second connection and nothing polls. When Home Assistant reports a tracker's new state, its pin moves.
 
 ### Where devices come from
 
@@ -128,13 +128,13 @@ Router and Bluetooth trackers (Bermuda included) have no coordinates and are lef
 - With Share Devices with Everyone on, every recognized member sees every member's devices, as Family Sharing does. It is off by default, so a roommate never sees where the others are.
 - Hidden devices never show.
 
-HomePad finds each device's owner among the household's members: the Home Assistant person that lists the tracker, then iCloud's owner name, then the name in front of the device's own name ("Kyle's iPhone"). First names are enough. In Settings, Personal Info, Find My, an admin can pick a device's owner instead, mark it as nobody's (admins only) or hide it, and turn on sharing.
+Airlie Home finds each device's owner among the household's members: the Home Assistant person that lists the tracker, then iCloud's owner name, then the name in front of the device's own name ("Kyle's iPhone"). First names are enough. In Settings, Personal Info, Find My, an admin can pick a device's owner instead, mark it as nobody's (admins only) or hide it, and turn on sharing.
 
 ### What to set up in Home Assistant
 
 1. Settings, Devices & services, Add integration, Apple iCloud. Enter the Apple Account's email and main password, then the six-digit code. Every device on the account, and on its Family Sharing members' accounts, appears.
 2. Or install the Home Assistant app on each iPhone and iPad, sign in, allow location Always, and allow notifications with Critical Alerts for Play Sound.
-3. Optional: in Settings, People, pick each person's trackers, so HomePad knows whose each device is.
+3. Optional: in Settings, People, pick each person's trackers, so Airlie Home knows whose each device is.
 4. Optional: zones such as Work (Settings, Areas, labels & zones, Zones), so the app and the assistant say "at Work".
 
 Until then the app explains what is missing: "Connect Home Assistant", "No Devices Yet", or "No Devices for" a person who owns none.
@@ -165,7 +165,7 @@ The Calendar app's Calendars button opens a list like Apple Calendar's: the cale
 - The choice belongs to the active member (recognized or picked in the People switcher), and to guests while nobody is selected. It is saved per person in `personal.calendar.unchecked`, which stores only unchecked calendars, so a calendar added later shows.
 - It applies to everything that shows events: the Calendar app, Up Next and the Calendar and Modular faces (through `events(from:to:)`), and the assistant's calendar answers.
 - It never changes who may see a calendar. A calendar personal to someone else, or hidden in Settings, is not listed at all, and Show All and Hide All touch only the listed calendars, so a member's own calendars keep their checkmark while they are not recognized. The list says that ownership is set in Settings, under Personal Info.
-- The recognized person's phone calendars are listed under the phone's name, and which of them the HomePad may see at all is chosen on that phone.
+- The recognized person's phone calendars are listed under the phone's name, and which of them the Airlie Home may see at all is chosen on that phone.
 - New events go to a checked calendar first, so they show where they were added.
 
 ## Weather
@@ -191,11 +191,11 @@ The module registers three tasks with Core's background work (`PersonalBackgroun
 
 Before, Photos read the library and started watching it for changes only once it was opened, so a photo added on an iPhone showed up only after Photos had read everything while someone waited. Now:
 
-- At launch, on the iPad that shows HomePad, `startSyncing()` reads the albums and registers the PhotoKit change observer, as long as the household has someone who may see photos (`PhotoAccessPolicy.householdSources`).
+- At launch, on the iPad that shows Airlie Home, `startSyncing()` reads the albums and registers the PhotoKit change observer, as long as the household has someone who may see photos (`PhotoAccessPolicy.householdSources`).
 - When the library changes (iCloud brings in a photo, someone joins a shared album), the observer reads the albums again a quiet second later, at background priority, and asks for a sync.
 - The sync runs while nobody uses the screen. It prepares every album's cover at the cover size, and the first screen of thumbnails of the library and of albums that gained photos, at the grid's size, in `PHCachingImageManager` (`PhotoGridMetrics` keeps the sizes the views and the sync share). It allows network access, so pictures that live only in iCloud download then. It stops between albums when someone starts using the screen, drops older prepared pictures before each sync, and drops them all on a memory warning.
 
-What it cannot do: HomePad cannot make iCloud Photos download sooner. iOS's own photo service decides when new photos reach the iPad, and PhotoKit has no call that starts it. Whether a PhotoKit fetch nudges that service is not verified. The one report found (Apple Developer Forums thread 701975, unanswered) says plain fetches did not bring in new iCloud items until the Photos app or the system photo picker was opened, which suggests fetches alone do not. The simulator has no iCloud Photos, so it could not be tested here.
+What it cannot do: Airlie Home cannot make iCloud Photos download sooner. iOS's own photo service decides when new photos reach the iPad, and PhotoKit has no call that starts it. Whether a PhotoKit fetch nudges that service is not verified. The one report found (Apple Developer Forums thread 701975, unanswered) says plain fetches did not bring in new iCloud items until the Photos app or the system photo picker was opened, which suggests fetches alone do not. The simulator has no iCloud Photos, so it could not be tested here.
 
 ## Structure
 
@@ -209,7 +209,7 @@ Sources/HomePadPersonal/
     Backends/                    CalendarBackend protocol, EventKit backend (+ EventKitUI support), demo backend
     Services/                    HouseholdCalendarService (+ reminders, + mapping, + day lists, + shown calendars, + phone)
     Views/                       Calendar app, day / week / month views, Calendars list, event editor and chooser wrappers,
-                                 HomePad's editor for phone events, a change's state, the phone's window
+                                 Airlie Home's editor for phone events, a change's state, the phone's window
   Reminders/Views/               Reminders app
   Weather/
     Models/                      forecast, condition, place, units
@@ -340,10 +340,10 @@ All but `-HomePadCalendarReport` work in debug builds only. Find My, Photos and 
 - Shared iCloud calendars and lists accepted on the iPad's account.
 - iCloud Shared Albums and favorites through PhotoKit, including limited library access and "Allow More Photos".
 - Photos as the owner, as another member (shared albums only) and as a guest (the gate), and the pickers in the wallpaper, recipe card, Messages, the assistant, Camera Lab and the face editor disappearing for anyone but the owner.
-- Photo sync with iCloud Photos: add a photo on an iPhone, wait until it reaches the iPad, then open Photos and check it shows at once. Also how long iCloud takes to deliver while HomePad sits idle in front, which HomePad cannot change.
-- The weather and calendar tasks in the background, and whether iOS gives HomePad app refresh and processing launches at all while it usually sits in front.
+- Photo sync with iCloud Photos: add a photo on an iPhone, wait until it reaches the iPad, then open Photos and check it shows at once. Also how long iCloud takes to deliver while Airlie Home sits idle in front, which Airlie Home cannot change.
+- The weather and calendar tasks in the background, and whether iOS gives Airlie Home app refresh and processing launches at all while it usually sits in front.
 - A person's own iPhone photos: the section appearing within a few seconds of recognition with the iPhone in a pocket, and going away when they walk off. The Connect README lists the phone's side.
-- A person's own iPhone calendars and lists: saved ones at once on recognition and fresh ones a few seconds later, an event added at the HomePad appearing in the phone's Calendar with the phone in a pocket, Waiting when the phone is force quit, an iCloud calendar on both the iPad's account and the phone showing once, and HomePad's editor with real calendars.
+- A person's own iPhone calendars and lists: saved ones at once on recognition and fresh ones a few seconds later, an event added at the Airlie Home appearing in the phone's Calendar with the phone in a pocket, Waiting when the phone is force quit, an iCloud calendar on both the iPad's account and the phone showing once, and Airlie Home's editor with real calendars.
 - A library of tens of thousands of photos: album loading, the Library grid and the Photo widget.
 - The Messages composer.
 - Core Location prompt and reverse geocoding.
@@ -352,8 +352,8 @@ All but `-HomePadCalendarReport` work in debug builds only. Find My, Photos and 
 
 ## Known gaps
 
-- Reminders are read and checked off, but their due dates, notes and priorities cannot be edited in HomePad.
-- A person's phone calendars show the past week to six weeks ahead only. Their events and reminders are added, changed and checked off from HomePad, not deleted, and notes stay on the phone.
+- Reminders are read and checked off, but their due dates, notes and priorities cannot be edited in Airlie Home.
+- A person's phone calendars show the past week to six weeks ahead only. Their events and reminders are added, changed and checked off from Airlie Home, not deleted, and notes stay on the phone.
 - The month view shows up to three events per day. There is no hour-by-hour timeline view.
 - PhotoKit has no public API for Memories or the system's Featured Photos, so the Photos app shows neither.
 - Weather has no severe weather alerts or precipitation map.

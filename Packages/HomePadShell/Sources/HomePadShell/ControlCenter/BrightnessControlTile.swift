@@ -3,7 +3,7 @@ import SwiftUI
 
 /// Big vertical brightness slider. A manual change holds until the display
 /// condition changes (for example when the room goes dark or nobody is around).
-/// With HomePad's auto-brightness, letting go also teaches it the level.
+/// With Airlie Home's auto-brightness, letting go also teaches it the level.
 struct BrightnessControlTile: View {
     @Environment(KioskController.self) private var kiosk
     @State private var value = 0.5

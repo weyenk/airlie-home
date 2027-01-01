@@ -1,19 +1,19 @@
 import Foundation
 
-/// A small file queue in the App Group container. The "Send to HomePad" Share
+/// A small file queue in the App Group container. The "Send to Airlie Home" Share
 /// extension writes items here, and the app sends them over the peer link.
 ///
 /// Layout inside `group.com.kruswicki.homepad`:
 ///
 ///     Outbox/<id>.json       a SharedItem
 ///     Outbox/<id>.jpg        its photo, if any
-///     Outbox/targets.json    HomePads the app knows about, for the extension's picker
+///     Outbox/targets.json    Airlie Homes the app knows about, for the extension's picker
 public struct ShareOutbox: Sendable {
     public static let appGroup = "group.com.kruswicki.homepad"
     /// Darwin notification the extension posts after enqueueing, so a running app delivers at once.
     public static let didEnqueueNotification = "com.kruswicki.homepad.outbox.didEnqueue"
 
-    /// A HomePad the extension can offer as a target.
+    /// An Airlie Home the extension can offer as a target.
     public struct Target: Codable, Hashable, Identifiable, Sendable {
         public var id: String
         public var name: String

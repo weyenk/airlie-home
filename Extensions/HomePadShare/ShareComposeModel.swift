@@ -5,7 +5,7 @@ import Observation
 import UIKit
 import UniformTypeIdentifiers
 
-/// Loads what was shared and queues it for the HomePad app to deliver.
+/// Loads what was shared and queues it for the Airlie Home app to deliver.
 @MainActor
 @Observable
 final class ShareComposeModel {
@@ -51,7 +51,7 @@ final class ShareComposeModel {
 
     func send() {
         guard let outbox else {
-            phase = .failed("Open HomePad once on this device, then try again.")
+            phase = .failed("Open Airlie Home once on this device, then try again.")
             return
         }
         let item = SharedItem(kind: kind, url: url, text: text, title: kind == .photo ? nil : text,

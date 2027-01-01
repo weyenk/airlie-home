@@ -40,7 +40,7 @@ struct MemberAssistantSheet: View {
                         }
                     }
                 } footer: {
-                    Text("Used when HomePad recognizes \(member.name).")
+                    Text("Used when Airlie Home recognizes \(member.name).")
                 }
                 Section("Personality") {
                     Picker("Personality", selection: $prefs.personality) {
@@ -59,11 +59,11 @@ struct MemberAssistantSheet: View {
                 } header: {
                     Text("About Me")
                 } footer: {
-                    Text("Shared with the AI provider only after HomePad recognizes \(member.name). \(prefs.aboutMe.count) of \(MemberAssistantPreferences.aboutMeLimit) characters.")
+                    Text("Shared with the AI provider only after Airlie Home recognizes \(member.name). \(prefs.aboutMe.count) of \(MemberAssistantPreferences.aboutMeLimit) characters.")
                 }
                 Section {
                     if prefs.memories.isEmpty {
-                        Text("No memories saved yet. When talking to HomePad, ask it to remember things about you.")
+                        Text("No memories saved yet. When talking to Airlie Home, ask it to remember things about you.")
                             .foregroundStyle(.secondary)
                             .font(.subheadline)
                     } else {
@@ -85,7 +85,7 @@ struct MemberAssistantSheet: View {
                 } header: {
                     Text("Memories")
                 } footer: {
-                    Text("Details HomePad remembers when speaking with \(member.name).")
+                    Text("Details Airlie Home remembers when speaking with \(member.name).")
                 }
             }
         }

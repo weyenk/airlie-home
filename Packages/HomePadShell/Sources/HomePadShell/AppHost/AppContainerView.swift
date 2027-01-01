@@ -70,7 +70,7 @@ struct MissingAppView: View {
     var body: some View {
         EmptyStateView(
             "\(KnownAppID.displayName(for: appID)) Isn't Available",
-            message: "This part of HomePad isn't installed in this version yet.",
+            message: "This part of Airlie Home isn't installed in this version yet.",
             systemImage: "app.dashed",
             actionTitle: "Go Home",
             action: navigator.goHome

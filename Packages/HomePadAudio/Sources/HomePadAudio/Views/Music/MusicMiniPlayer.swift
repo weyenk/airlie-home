@@ -19,7 +19,7 @@ import SwiftUI
 /// control, with round control buttons and Title 3 text.
 ///
 /// It shows what Now Playing has, playing or paused. After a restart, and when
-/// HomePad recognizes someone, that is their saved place, paused where it
+/// Airlie Home recognizes someone, that is their saved place, paused where it
 /// stopped, so Play picks up where they left off. With nothing to show it is
 /// not there, and it scales and fades in and out as the Now Playing pill does.
 struct MusicMiniPlayer: View {

@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Light or dark for the whole app, in Kiosk & Display. `.automatic` is light
-/// from sunrise to sunset and dark at night (`Daylight`), switched by HomePad. The solid widget cards (Calendar, Reminders,
+/// from sunrise to sunset and dark at night (`Daylight`), switched by Airlie Home. The solid widget cards (Calendar, Reminders,
 /// Timers) are white in light and black in dark, and black at night either way.
 enum AppearanceChoice: String, Codable, CaseIterable, Identifiable, Sendable {
     case automatic, light, dark

@@ -12,7 +12,7 @@ struct TimersHomeWidget: Widget {
                 .widgetURL(URL(string: "homepad://app/timers"))
         }
         .configurationDisplayName("Kitchen Timers")
-        .description("See your next HomePad timer at a glance.")
+        .description("See your next Airlie Home timer at a glance.")
         .supportedFamilies([.systemSmall])
     }
 
@@ -82,7 +82,7 @@ struct TimersHomeWidgetView: View {
                 Text("No Timers")
                     .font(.headline)
                     .foregroundStyle(.white)
-                Text("Start one on HomePad")
+                Text("Start one on Airlie Home")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

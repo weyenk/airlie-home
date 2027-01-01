@@ -2,7 +2,7 @@ import HomePadCore
 import Observation
 
 /// Lets any Smart Home screen open the Dashboards app at a Home Assistant path,
-/// for things HomePad does not render natively.
+/// for things Airlie Home does not render natively.
 @MainActor
 @Observable
 final class DashboardNavigator {

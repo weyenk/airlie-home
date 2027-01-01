@@ -4,7 +4,7 @@ import ImageIO
 import UniformTypeIdentifiers
 
 /// How a cover reaches a companion. A web cover goes as its address and the
-/// companion loads it. A cover in a file on the HomePad (generated or cached art)
+/// companion loads it. A cover in a file on the Airlie Home (generated or cached art)
 /// goes as a small JPEG attached to the `media.status` message.
 enum RemoteArtwork {
     /// Longest side of an attached cover, enough for a phone's full-width artwork.
@@ -26,7 +26,7 @@ enum RemoteArtwork {
     }
 
     /// A short stable name for a cover the companion can show, nil for one it cannot.
-    /// A hash, so file paths on the HomePad never travel.
+    /// A hash, so file paths on the Airlie Home never travel.
     static func key(for url: URL?) -> String? {
         guard let url, webURL(for: url) != nil || url.isFileURL else { return nil }
         let digest = SHA256.hash(data: Data(url.absoluteString.utf8))

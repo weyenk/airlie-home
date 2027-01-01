@@ -2,17 +2,17 @@ import Foundation
 import HomePadCore
 import Observation
 
-/// On an iPhone: serves its owner's photo library to the HomePads they turned
+/// On an iPhone: serves its owner's photo library to the Airlie Homes they turned
 /// on Show My Photos for, and to nothing else. One kind of data a visit
 /// carries (`PhoneVisitServer`), which opens the session and checks the grant.
 @MainActor
 @Observable
 public final class PhoneLibraryServer: PhoneVisitServing {
-    /// Why Show My Photos could not turn on, by HomePad ID.
+    /// Why Show My Photos could not turn on, by Airlie Home ID.
     public private(set) var errors: [String: String] = [:]
-    /// When this phone last sent photos to each HomePad, by HomePad ID.
+    /// When this phone last sent photos to each Airlie Home, by Airlie Home ID.
     public private(set) var lastServed: [String: Date] = [:]
-    /// The HomePads this phone shares with, by HomePad ID.
+    /// The Airlie Homes this phone shares with, by Airlie Home ID.
     public private(set) var sharing: [String: PhotoSharingChoice]
 
     let kinds: Set<PhoneDataKind> = [.photos]
@@ -40,11 +40,11 @@ public final class PhoneLibraryServer: PhoneVisitServing {
 
     // MARK: Show My Photos
 
-    /// True when this phone shares its photos with that HomePad.
+    /// True when this phone shares its photos with that Airlie Home.
     public func isSharing(with homePadID: String) -> Bool { sharing[homePadID] != nil }
 
-    /// Turns Show My Photos on or off for one HomePad. Turning it on asks for
-    /// photo access first, then Bluetooth, so the HomePad can wake this app.
+    /// Turns Show My Photos on or off for one Airlie Home. Turning it on asks for
+    /// photo access first, then Bluetooth, so the Airlie Home can wake this app.
     public func setSharing(_ isOn: Bool, with homePadID: String) async {
         errors[homePadID] = nil
         guard isOn else {
@@ -54,11 +54,11 @@ public final class PhoneLibraryServer: PhoneVisitServing {
             return
         }
         guard visit.linkedMember(on: homePadID) != nil else {
-            errors[homePadID] = "Link this iPhone to yourself on that HomePad first."
+            errors[homePadID] = "Link this iPhone to yourself on that Airlie Home first."
             return
         }
         guard await reader.requestAccess() else {
-            errors[homePadID] = "Allow HomePad to see your photos in Settings, Privacy & Security, Photos."
+            errors[homePadID] = "Allow Airlie Home to see your photos in Settings, Privacy & Security, Photos."
             return
         }
         let choice = sharing[homePadID] ?? PhotoSharingChoice(wakeTag: visit.wakeTag(for: homePadID))
@@ -118,9 +118,9 @@ public final class PhoneLibraryServer: PhoneVisitServing {
     }
 }
 
-/// On a phone: Show My Photos for one HomePad.
+/// On a phone: Show My Photos for one Airlie Home.
 public struct PhotoSharingChoice: Codable, Equatable, Sendable {
-    /// Written over Bluetooth to that HomePad, so it can wake this phone.
-    /// Shared with the calendars' choice for the same HomePad.
+    /// Written over Bluetooth to that Airlie Home, so it can wake this phone.
+    /// Shared with the calendars' choice for the same Airlie Home.
     public var wakeTag: Data
 }

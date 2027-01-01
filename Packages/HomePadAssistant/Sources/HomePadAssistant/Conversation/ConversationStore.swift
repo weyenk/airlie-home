@@ -90,7 +90,7 @@ public final class ConversationStore {
     }
 
     /// Keeps a person's history theirs under the ID the household knows them
-    /// by, after this HomePad joined a household that already had them.
+    /// by, after this Airlie Home joined a household that already had them.
     func moveMember(from old: UUID, to new: UUID) {
         let list = turns(for: old)
         guard !list.isEmpty else { return }

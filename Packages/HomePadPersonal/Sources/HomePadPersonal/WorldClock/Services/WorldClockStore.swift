@@ -3,7 +3,7 @@ import HomePadCore
 import Observation
 
 /// The household's World Clock cities and style, kept in settings (and synced
-/// through iCloud key-value storage to other HomePads).
+/// through iCloud key-value storage to other Airlie Homes).
 @MainActor
 @Observable
 public final class WorldClockStore {

@@ -1,13 +1,13 @@
 import Foundation
 
-/// Who may see a calendar or reminder list on this HomePad.
+/// Who may see a calendar or reminder list on this Airlie Home.
 public enum CalendarAudience: Codable, Hashable, Sendable {
     /// A household calendar. Everyone sees it, guests included.
     case everyone
     /// Personal to these members. Shown only while one of them is the active,
     /// recognized member (`Household.isPersonalContentUnlocked`).
     case members(Set<UUID>)
-    /// Never shown on this HomePad.
+    /// Never shown on this Airlie Home.
     case hidden
 }
 

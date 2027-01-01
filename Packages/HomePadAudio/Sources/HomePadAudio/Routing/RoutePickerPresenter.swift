@@ -5,8 +5,8 @@ import UIKit
 /// the preferred-speaker prompt.
 ///
 /// iOS 27 still has no public API to choose an AirPlay route programmatically,
-/// so HomePad keeps one invisible `AVRoutePickerView` in the window and triggers
-/// its button. The picker anchors near the top-right corner, where HomePad's
+/// so Airlie Home keeps one invisible `AVRoutePickerView` in the window and triggers
+/// its button. The picker anchors near the top-right corner, where Airlie Home's
 /// AirPlay buttons live.
 @MainActor
 enum RoutePickerPresenter {

@@ -5,8 +5,8 @@ import SwiftUI
 /// Settings belong to the widget where it sits, and no other widget reads
 /// them, so name the key after the setting alone, such as `list`. Never
 /// rename a key or change its stored format, or saved widgets lose it. Names
-/// that start with `homepad.` are HomePad's own, such as the mark Same on All
-/// HomePads leaves (`WidgetSettingsOnEachHomePad.swift`).
+/// that start with `homepad.` are Airlie Home's own, such as the mark Same on All
+/// Airlie Homes leaves (`WidgetSettingsOnEachHomePad.swift`).
 ///
 ///     static let list = WidgetSettingKey<String?>("list", default: nil)
 public struct WidgetSettingKey<Value: Codable & Equatable & Sendable>: Sendable {

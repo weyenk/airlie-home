@@ -10,7 +10,7 @@ struct MiniHomeScreen: Codable, Equatable {
 }
 
 extension TestHomePad {
-    /// The guest Home Screen as this HomePad shows it.
+    /// The guest Home Screen as this Airlie Home shows it.
     var guestScreen: MiniHomeScreen? {
         try? layouts[.household]?.decoded(as: MiniHomeScreen.self)
     }
@@ -30,7 +30,7 @@ extension TestHomePad {
     }
 }
 
-/// Same on All HomePads between two HomePads in memory: a Home Favorites
+/// Same on All Airlie Homes between two Airlie Homes in memory: a Home Favorites
 /// widget that shows the kitchen's lights in the kitchen and the bedroom's in
 /// the bedroom, while the widget itself stays where it is on both.
 @MainActor
@@ -43,7 +43,7 @@ extension TestHomePad {
         let bedroom: TestHomePad
     }
 
-    /// Two HomePads that share a guest Home Screen whose Home Favorites shows the hall lights.
+    /// Two Airlie Homes that share a guest Home Screen whose Home Favorites shows the hall lights.
     private func home(bedroomIsOlder: Bool = false) throws -> Home {
         let network = SetupNetwork()
         let kitchen = TestHomePad("A-kitchen", installedAt: Date(timeIntervalSince1970: 1_700_000_000), network: network)
@@ -111,9 +111,9 @@ extension TestHomePad {
         #expect(home.kitchen.favoriteLights == ["kitchen"])
     }
 
-    /// An older HomePad keeps showing the settings the widget had when the
+    /// An older Airlie Home keeps showing the settings the widget had when the
     /// switch went off, and its own changes to the layout or the widget are
-    /// neither lost there nor taken by the newer HomePad as its own settings.
+    /// neither lost there nor taken by the newer Airlie Home as its own settings.
     @Test func anOlderHomePadShowsTheSettingsFromWhenTheSwitchWentOffAndLosesNothing() throws {
         let home = try home(bedroomIsOlder: true)
         home.kitchen.editGuestScreen { $0.favorites.setSameOnAllHomePads(false) }
@@ -127,7 +127,7 @@ extension TestHomePad {
         #expect(home.kitchen.guestScreen?.favorites.isSameOnAllHomePads == false)
 
         // It changes the widget as if it were shared. The kitchen keeps its own,
-        // and the older HomePad keeps its change through the kitchen's next edit.
+        // and the older Airlie Home keeps its change through the kitchen's next edit.
         home.bedroom.editGuestScreen { $0.favorites[Self.lights] = ["bedroom"] }
         #expect(home.kitchen.favoriteLights == ["kitchen"])
         home.kitchen.editGuestScreen { $0.apps.append("timers") }

@@ -6,7 +6,7 @@ import SwiftUI
 /// the header's mini widget to resize or remove, then add a widget, add an
 /// app, change wallpaper, add a page, and Done.
 ///
-/// HomePad's own glass capsules, `.primary` on glass with Done as the one
+/// Airlie Home's own glass capsules, `.primary` on glass with Done as the one
 /// prominent action. The system glass style drew its titles in the accent
 /// blue, which was hard to read on the frosted glass. Where the titles do not
 /// fit (portrait), the actions become round symbol buttons.

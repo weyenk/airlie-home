@@ -2,7 +2,7 @@ import CryptoKit
 import Foundation
 import HomePadCore
 
-/// On a HomePad: one folder per member of AES-GCM sealed files, the way
+/// On an Airlie Home: one folder per member of AES-GCM sealed files, the way
 /// Messages keeps each person's conversations (`CommsCache`). Each kind of a
 /// phone visit keeps its cache in its own folder with its own keys.
 ///

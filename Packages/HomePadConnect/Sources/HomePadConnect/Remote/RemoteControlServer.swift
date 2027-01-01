@@ -1,7 +1,7 @@
 import Foundation
 import HomePadCore
 
-/// On a HomePad: carries out commands from companions, answers each with a
+/// On an Airlie Home: carries out commands from companions, answers each with a
 /// `CommandReply` and fresh status (faces, apps, timers, scenes), and pushes
 /// the music to companions that watch it (`MediaStatusPublisher`).
 ///
@@ -39,9 +39,9 @@ final class RemoteControlServer {
     }
 
     /// Runs one `.command` message and returns what to send back: its
-    /// `CommandReply`, then fresh status. A command this HomePad cannot read
+    /// `CommandReply`, then fresh status. A command this Airlie Home cannot read
     /// (from a newer companion) gets `.unsupported`, so the companion can say
-    /// "Update HomePad" instead of waiting.
+    /// "Update Airlie Home" instead of waiting.
     func handle(command message: PeerMessage, from peer: PeerDevice) async -> [PeerMessage] {
         let reply: CommandReply
         if let command = try? message.content(RemoteCommand.self) {
@@ -54,7 +54,7 @@ final class RemoteControlServer {
             }
             if case .media = command { music.publishSoon() }
         } else {
-            log.info("Remote command from \(peer.name, privacy: .public) is newer than this HomePad")
+            log.info("Remote command from \(peer.name, privacy: .public) is newer than this Airlie Home")
             reply = CommandReply(commandID: message.id, outcome: .unsupported, message: Self.updateMessage(for: link.identity.name))
         }
         return [try? link.message(.commandReply, reply), try? link.message(.status, status())].compactMap { $0 }
@@ -73,8 +73,8 @@ final class RemoteControlServer {
         )
     }
 
-    /// What a companion shows when a HomePad is too old for what it asked.
+    /// What a companion shows when an Airlie Home is too old for what it asked.
     nonisolated static func updateMessage(for homePad: String) -> String {
-        "Update HomePad on \(homePad) to use this from here."
+        "Update Airlie Home on \(homePad) to use this from here."
     }
 }

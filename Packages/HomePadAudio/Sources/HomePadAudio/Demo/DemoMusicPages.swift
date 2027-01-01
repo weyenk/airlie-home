@@ -33,7 +33,7 @@ enum DemoMusicPages {
         }
         let albums = kind == .artist ? DemoMusicCatalog.albums.filter { $0.artists.contains(item.name) } : []
         return MusicDetail(
-            kind: kind, title: item.name, subtitle: kind == .album ? tracks.first?.artist : (kind == .playlist ? "HomePad" : nil),
+            kind: kind, title: item.name, subtitle: kind == .album ? tracks.first?.artist : (kind == .playlist ? "Airlie Home" : nil),
             detail: kind == .artist ? nil : MusicDetail.summary(songCount: tracks.count, duration: tracks.map(\.duration).reduce(0, +)),
             header: MusicTileItem(id: item.uri, title: item.name, subtitle: nil,
                                   artworkURL: kind == .album ? AudioDemo.artworkURL(for: item.name) : nil,

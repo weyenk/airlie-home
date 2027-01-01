@@ -64,7 +64,7 @@ public enum CalendarAudienceText {
         return sentences.isEmpty ? nil : sentences.joined(separator: " ")
     }
 
-    /// Names of the owners HomePad still knows, sorted so labels stay stable.
+    /// Names of the owners Airlie Home still knows, sorted so labels stay stable.
     static func ownerNames(_ ids: Set<UUID>, names: [UUID: String]) -> [String] {
         ids.compactMap { names[$0] }.sorted()
     }

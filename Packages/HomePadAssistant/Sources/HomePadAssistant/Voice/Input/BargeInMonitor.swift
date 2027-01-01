@@ -1,7 +1,7 @@
 import Foundation
 import HomePadCore
 
-/// While HomePad talks, listens for "stop" so a person can interrupt by voice.
+/// While Airlie Home talks, listens for "stop" so a person can interrupt by voice.
 /// Runs only when the microphone is already allowed and not paused for AirPlay.
 @MainActor
 final class BargeInMonitor {
@@ -12,7 +12,7 @@ final class BargeInMonitor {
         self.services = services
     }
 
-    /// Starts listening. `speaking` returns the sentence HomePad is saying right now.
+    /// Starts listening. `speaking` returns the sentence Airlie Home is saying right now.
     func start(speaking: @escaping @MainActor () -> String, onStop: @escaping @MainActor () -> Void) async {
         guard engine == nil, SpeechPermissions.grantedWithoutPrompt,
               services.settings[CoreSettings.microphoneEnabled],

@@ -1,39 +1,39 @@
 import Foundation
 import HomePadCore
 
-// Each person's own Spotify on a HomePad, signed in on their own iPhone.
-// The phone asks and the HomePad answers. The hello, the challenge and the
+// Each person's own Spotify on an Airlie Home, signed in on their own iPhone.
+// The phone asks and the Airlie Home answers. The hello, the challenge and the
 // handoff travel on one sealed session:
 //
-//   phone   spotify.state.request  what the HomePad holds for this phone's member
-//   HomePad spotify.state          that member's Spotify there (`SpotifyStateReply`)
+//   phone   spotify.state.request  what the Airlie Home holds for this phone's member
+//   Airlie Home spotify.state          that member's Spotify there (`SpotifyStateReply`)
 //   phone   spotify.hello          a sign-in to hand over: member, nonce, agreement key
-//   HomePad spotify.challenge      its own agreement key and nonce, signed with the
-//                                  HomePad's key, or spotify.refused with the reason
+//   Airlie Home spotify.challenge      its own agreement key and nonce, signed with the
+//                                  Airlie Home's key, or spotify.refused with the reason
 //   phone   spotify.handoff        Spotify's code and verifier sealed to the agreed key,
 //                                  signed with the phone's approval key
-//   HomePad spotify.result         the member's Spotify there now, or why not
+//   Airlie Home spotify.result         the member's Spotify there now, or why not
 //   phone   spotify.signOut        forget this member's Spotify there
 extension PeerMessageType {
-    /// A phone asks what a HomePad holds for its member's Spotify.
+    /// A phone asks what an Airlie Home holds for its member's Spotify.
     public static let spotifyStateRequest = PeerMessageType("spotify.state.request")
-    /// A HomePad's `SpotifyStateReply`.
+    /// An Airlie Home's `SpotifyStateReply`.
     public static let spotifyState = PeerMessageType("spotify.state")
     /// A phone has a Spotify sign-in to hand over (`SpotifyHello`).
     public static let spotifyHello = PeerMessageType("spotify.hello")
-    /// The HomePad's signed agreement key (`SpotifyChallenge`).
+    /// The Airlie Home's signed agreement key (`SpotifyChallenge`).
     public static let spotifyChallenge = PeerMessageType("spotify.challenge")
-    /// The HomePad will not take the sign-in, and why (`SpotifyRefused`).
+    /// The Airlie Home will not take the sign-in, and why (`SpotifyRefused`).
     public static let spotifyRefused = PeerMessageType("spotify.refused")
     /// The sealed and signed sign-in (`SpotifyHandoff`).
     public static let spotifyHandoff = PeerMessageType("spotify.handoff")
     /// What became of it (`SpotifyResult`).
     public static let spotifyResult = PeerMessageType("spotify.result")
-    /// A phone signs its member's Spotify out on the HomePad (`SpotifySignOut`).
+    /// A phone signs its member's Spotify out on the Airlie Home (`SpotifySignOut`).
     public static let spotifySignOut = PeerMessageType("spotify.signOut")
 }
 
-/// Limits of handing a Spotify sign-in to a HomePad.
+/// Limits of handing a Spotify sign-in to an Airlie Home.
 enum SpotifyHandoffPolicy {
     /// How long a challenge waits for its handoff: Face ID on the phone, then one message.
     static let lifetime: TimeInterval = 60
@@ -43,9 +43,9 @@ enum SpotifyHandoffPolicy {
 
 /// Body of `spotify.state`.
 public struct SpotifyStateReply: Codable, Equatable, Sendable {
-    /// False when the phone is not linked to anyone on that HomePad.
+    /// False when the phone is not linked to anyone on that Airlie Home.
     public var isLinked: Bool
-    /// The member's Spotify there. Nil when the HomePad has no Spotify at all.
+    /// The member's Spotify there. Nil when the Airlie Home has no Spotify at all.
     public var account: SpotifyMemberAccount?
 
     public init(isLinked: Bool, account: SpotifyMemberAccount?) {
@@ -57,7 +57,7 @@ public struct SpotifyStateReply: Codable, Equatable, Sendable {
 /// Body of `spotify.hello`.
 public struct SpotifyHello: Codable, Equatable, Sendable {
     public var requestID: UUID
-    /// The member the phone is linked to on that HomePad.
+    /// The member the phone is linked to on that Airlie Home.
     public var memberID: UUID
     /// 32 random bytes, single use.
     public var nonce: Data
@@ -75,11 +75,11 @@ public struct SpotifyHello: Codable, Equatable, Sendable {
 /// Body of `spotify.challenge`.
 public struct SpotifyChallenge: Codable, Equatable, Sendable {
     public var requestID: UUID
-    /// The HomePad's own 32 random bytes.
+    /// The Airlie Home's own 32 random bytes.
     public var nonce: Data
-    /// The HomePad's one-time X25519 public key, raw representation.
+    /// The Airlie Home's one-time X25519 public key, raw representation.
     public var agreementKey: Data
-    /// ECDSA P256 with the HomePad's key (`HomePadKey`) over `signedBytes`.
+    /// ECDSA P256 with the Airlie Home's key (`HomePadKey`) over `signedBytes`.
     public var signature: Data
 
     public init(requestID: UUID, nonce: Data, agreementKey: Data, signature: Data) {
@@ -89,9 +89,9 @@ public struct SpotifyChallenge: Codable, Equatable, Sendable {
         self.signature = signature
     }
 
-    /// What the HomePad signs: both agreement keys and nonces, the member and
-    /// both devices. Only the HomePad the phone linked to can sign it, so the
-    /// key the phone seals to is that HomePad's and nobody else's.
+    /// What the Airlie Home signs: both agreement keys and nonces, the member and
+    /// both devices. Only the Airlie Home the phone linked to can sign it, so the
+    /// key the phone seals to is that Airlie Home's and nobody else's.
     static func signedBytes(hello: SpotifyHello, nonce: Data, agreementKey: Data, homePadID: String, phoneID: String) -> Data {
         let fields = ["homepad.spotify.challenge.v1", hello.requestID.uuidString, hello.memberID.uuidString,
                       hello.nonce.base64EncodedString(), hello.agreementKey.base64EncodedString(),
@@ -100,13 +100,13 @@ public struct SpotifyChallenge: Codable, Equatable, Sendable {
     }
 }
 
-/// Why a HomePad did not take a Spotify sign-in.
+/// Why an Airlie Home did not take a Spotify sign-in.
 public enum SpotifyRefusal: String, Codable, Sendable, Error {
-    /// The phone is not linked to that member on that HomePad.
+    /// The phone is not linked to that member on that Airlie Home.
     case notLinked
-    /// Spotify is off on the HomePad, or has no client ID.
+    /// Spotify is off on the Airlie Home, or has no client ID.
     case notSetUp
-    /// A signature or the sealed sign-in did not check out, or the HomePad has no key.
+    /// A signature or the sealed sign-in did not check out, or the Airlie Home has no key.
     case notVerified
     /// The request ran out, was used, or never existed.
     case expired
@@ -148,8 +148,8 @@ public struct SpotifyHandoff: Codable, Equatable, Sendable {
 }
 
 /// What travels sealed: Spotify's one-time code and the PKCE verifier that
-/// goes with it. The HomePad exchanges them for tokens itself, so the refresh
-/// token is made on the HomePad and never exists on the phone.
+/// goes with it. The Airlie Home exchanges them for tokens itself, so the refresh
+/// token is made on the Airlie Home and never exists on the phone.
 struct SpotifySignInCode: Codable, Equatable, Sendable {
     var code: String
     var verifier: String
@@ -158,7 +158,7 @@ struct SpotifySignInCode: Codable, Equatable, Sendable {
 /// Body of `spotify.result`.
 public struct SpotifyResult: Codable, Equatable, Sendable {
     public var requestID: UUID
-    /// The member's Spotify on the HomePad now.
+    /// The member's Spotify on the Airlie Home now.
     public var account: SpotifyMemberAccount?
     /// Why it did not work, in words, nil when it did.
     public var error: String?

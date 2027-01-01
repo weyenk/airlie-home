@@ -3,7 +3,7 @@ import Foundation
 import Testing
 @testable import HomePadConnect
 
-/// The checks every answer to an approval request must pass on the HomePad.
+/// The checks every answer to an approval request must pass on the Airlie Home.
 @Suite struct ApprovalLedgerTests {
     private let kyle = UUID()
     private let sam = UUID()

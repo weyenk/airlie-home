@@ -1,30 +1,30 @@
 import Foundation
 import HomePadCore
 
-// A phone visit: the HomePad opens a member's phone once, on one sealed
+// A phone visit: the Airlie Home opens a member's phone once, on one sealed
 // session, for every kind of their data the phone shares with it (photos,
 // calendars, reminders). The handshake kept its `photos.*` names from when
-// photos were the only kind, so phones and HomePads from before calendars
+// photos were the only kind, so phones and Airlie Homes from before calendars
 // still open photos with newer ones:
 //
-//   HomePad visit hello      the member recognized here, and the kinds it wants
+//   Airlie Home visit hello      the member recognized here, and the kinds it wants
 //   phone   visit challenge  a fresh nonce, or visit refused with the reason
-//   HomePad visit open       the nonce signed with the HomePad's key
+//   Airlie Home visit open       the nonce signed with the Airlie Home's key
 //   phone   visit opened     the kinds this session may ask for until it closes
 //   ...                      each kind's own requests (photos.*, calendar.*, reminders.*)
-//   HomePad visit close      nothing more for now
+//   Airlie Home visit close      nothing more for now
 extension PeerMessageType {
-    /// A HomePad asks a member's phone to open a visit (`PhoneVisitHello`).
+    /// An Airlie Home asks a member's phone to open a visit (`PhoneVisitHello`).
     public static let visitHello = PeerMessageType("photos.hello")
-    /// The phone's nonce for the HomePad to sign (`PhoneVisitChallenge`).
+    /// The phone's nonce for the Airlie Home to sign (`PhoneVisitChallenge`).
     public static let visitChallenge = PeerMessageType("photos.challenge")
     /// The phone will not open, and why (`PhoneVisitRefused`).
     public static let visitRefused = PeerMessageType("photos.refused")
-    /// The HomePad's signature over the challenge (`PhoneVisitOpen`).
+    /// The Airlie Home's signature over the challenge (`PhoneVisitOpen`).
     public static let visitOpen = PeerMessageType("photos.open")
     /// The phone opened these kinds to this session (`PhoneVisitOpened`).
     public static let visitOpened = PeerMessageType("photos.opened")
-    /// The HomePad needs nothing more for now (`PhoneVisitClose`).
+    /// The Airlie Home needs nothing more for now (`PhoneVisitClose`).
     public static let visitClose = PeerMessageType("photos.close")
 }
 
@@ -46,7 +46,7 @@ enum PhoneDataKind: String, Codable, CaseIterable, Sendable {
 
 /// Limits of a visit, whatever it carries.
 enum PhoneVisitPolicy {
-    /// How long a challenge waits for the HomePad's signature.
+    /// How long a challenge waits for the Airlie Home's signature.
     static let challengeLifetime: TimeInterval = 30
     /// How long an open session may ask without a new challenge.
     static let grantLifetime: TimeInterval = 10 * 60
@@ -55,9 +55,9 @@ enum PhoneVisitPolicy {
 /// Body of the visit hello.
 public struct PhoneVisitHello: Codable, Equatable, Sendable {
     public var requestID: UUID
-    /// The member recognized at the HomePad, who must be the phone's own.
+    /// The member recognized at the Airlie Home, who must be the phone's own.
     public var memberID: UUID
-    /// The kinds the HomePad wants. Missing from HomePads that only knew
+    /// The kinds the Airlie Home wants. Missing from Airlie Homes that only knew
     /// photos, which is what it then means.
     public var kinds: [String]?
 
@@ -86,22 +86,22 @@ public struct PhoneVisitChallenge: Codable, Equatable, Sendable {
 
 /// Why a phone did not open a visit.
 public enum PhoneVisitRefusal: String, Codable, Sendable, Error {
-    /// The phone is not linked to that member on that HomePad.
+    /// The phone is not linked to that member on that Airlie Home.
     case notLinked
-    /// The person shares none of the kinds asked for with that HomePad.
+    /// The person shares none of the kinds asked for with that Airlie Home.
     case notSharing
-    /// HomePad on the phone has no access to the photo library.
+    /// Airlie Home on the phone has no access to the photo library.
     case noPhotoAccess
-    /// HomePad on the phone has no full access to Calendar.
+    /// Airlie Home on the phone has no full access to Calendar.
     case noCalendarAccess
-    /// HomePad on the phone has no full access to Reminders.
+    /// Airlie Home on the phone has no full access to Reminders.
     case noReminderAccess
-    /// The phone has no key for the HomePad yet, or the signature did not match it.
+    /// The phone has no key for the Airlie Home yet, or the signature did not match it.
     case notVerified
     /// The challenge ran out or was already used.
     case expired
 
-    /// The refusal for a kind the person shares but HomePad cannot read.
+    /// The refusal for a kind the person shares but Airlie Home cannot read.
     static func noAccess(to kind: PhoneDataKind) -> PhoneVisitRefusal {
         switch kind {
         case .photos: .noPhotoAccess
@@ -133,9 +133,9 @@ public struct PhoneVisitOpen: Codable, Equatable, Sendable {
         self.signature = signature
     }
 
-    /// What the HomePad signs: the nonce, the request, who it is for, and
+    /// What the Airlie Home signs: the nonce, the request, who it is for, and
     /// both devices, so a signature opens one phone once, for one member, to
-    /// one HomePad. The kinds are left out on purpose: the phone decides them
+    /// one Airlie Home. The kinds are left out on purpose: the phone decides them
     /// from its own settings, and phones from before calendars check these bytes.
     static func signedBytes(requestID: UUID, nonce: Data, memberID: UUID, homePadID: String, phoneID: String) -> Data {
         let fields = ["homepad.photos.v1", requestID.uuidString, nonce.base64EncodedString(), memberID.uuidString, homePadID, phoneID]

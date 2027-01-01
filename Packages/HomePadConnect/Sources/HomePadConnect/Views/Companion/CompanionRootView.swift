@@ -2,8 +2,8 @@ import HomePadCore
 import HomePadUI
 import SwiftUI
 
-/// Root UI when HomePad runs on iPhone or on a Mac ("Designed for iPad"):
-/// a companion remote for the HomePads in the house instead of the kiosk shell.
+/// Root UI when Airlie Home runs on iPhone or on a Mac ("Designed for iPad"):
+/// a companion remote for the Airlie Homes in the house instead of the kiosk shell.
 /// It follows the phone's or the Mac's own light or dark appearance.
 public struct CompanionRootView: View {
     public init() {}
@@ -15,8 +15,8 @@ public struct CompanionRootView: View {
                 .homePadHandoff(runtime.handoff)
         } else {
             EmptyStateView(
-                "HomePad Companion",
-                message: "Send recipes, talk over intercom and control your HomePads from here.",
+                "Airlie Home Companion",
+                message: "Send recipes, talk over intercom and control your Airlie Homes from here.",
                 systemImage: "ipad.landscape"
             )
         }
@@ -31,7 +31,7 @@ private struct CompanionTabs: View {
 
     var body: some View {
         TabView(selection: $selection) {
-            Tab("HomePads", systemImage: "ipad.landscape", value: "homepads") {
+            Tab("Airlie Homes", systemImage: "ipad.landscape", value: "homepads") {
                 CompanionHomePadsView()
             }
             Tab("Send", systemImage: "paperplane", value: "send") {

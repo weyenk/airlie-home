@@ -80,7 +80,7 @@ struct VoiceSettingsSection: View {
                 "Speaking Rate", selection: settings.binding(AssistantSettings.speakingRate), options: SpeakingRate.allCases
             ) { $0.displayName }
             Button("Play Sample") {
-                speech?.enqueue("Hi, I'm HomePad. This is how I'll sound when I answer.")
+                speech?.enqueue("Hi, I'm Airlie Home. This is how I'll sound when I answer.")
             }
         } header: {
             Text("Voice")

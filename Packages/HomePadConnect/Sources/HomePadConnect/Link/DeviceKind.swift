@@ -5,7 +5,7 @@ import UIKit
 
 /// What sort of device sits at the other end of the peer link.
 public enum DeviceKind: String, Codable, Hashable, Sendable, CaseIterable {
-    /// An iPad running the always-on HomePad shell.
+    /// An iPad running the always-on Airlie Home shell.
     case homePad
     /// The iPhone companion.
     case iPhone
@@ -23,7 +23,7 @@ public enum DeviceKind: String, Codable, Hashable, Sendable, CaseIterable {
         #endif
     }
 
-    /// Companions send and control. HomePads receive and play.
+    /// Companions send and control. Airlie Homes receive and play.
     public var isCompanion: Bool { self != .homePad }
 
     public var systemImage: String {
@@ -36,7 +36,7 @@ public enum DeviceKind: String, Codable, Hashable, Sendable, CaseIterable {
 
     public var displayName: String {
         switch self {
-        case .homePad: "HomePad"
+        case .homePad: "Airlie Home"
         case .iPhone: "iPhone"
         case .mac: "Mac"
         }

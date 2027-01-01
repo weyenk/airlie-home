@@ -18,7 +18,7 @@ struct MusicTileItem: Identifiable {
     var isActive = false
     /// Play, Play Next, Play Later and the item's page, for its menu.
     var menu = MusicItemMenu()
-    /// Why HomePad cannot play it, such as a song someone uploaded to their
+    /// Why Airlie Home cannot play it, such as a song someone uploaded to their
     /// own library. The tile then shows dimmed and takes no taps.
     var unavailableReason: String?
     let action: @MainActor () -> Void

@@ -2,14 +2,14 @@ import CoreBluetooth
 import Foundation
 import HomePadCore
 
-/// On a HomePad: offers `ProximityWake.service` over Bluetooth, so the phones
+/// On an Airlie Home: offers `ProximityWake.service` over Bluetooth, so the phones
 /// that share their photos, calendars or reminders with it stay connected and
 /// can be woken.
 ///
 /// It advertises only the service's UUID, never the room or anyone's name,
 /// and only while some linked phone shares something, so a household that
 /// never turns this on is never asked for Bluetooth. iOS advertises only
-/// while the app is in front, which a HomePad always is.
+/// while the app is in front, which an Airlie Home always is.
 @MainActor
 final class HomePadWakeBeacon: NSObject {
     /// Why phones cannot be woken, in words, or nil.
@@ -80,7 +80,7 @@ final class HomePadWakeBeacon: NSObject {
             problem = nil
             publish()
         case .unauthorized:
-            problem = "Allow Bluetooth for HomePad in the iPad's Settings, so it can wake people's iPhones."
+            problem = "Allow Bluetooth for Airlie Home in the iPad's Settings, so it can wake people's iPhones."
         case .poweredOff:
             problem = "Turn on Bluetooth on this iPad, so it can wake people's iPhones."
             wakeCharacteristic = nil

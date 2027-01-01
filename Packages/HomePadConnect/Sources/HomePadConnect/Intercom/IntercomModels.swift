@@ -1,6 +1,6 @@
 import Foundation
 
-/// Where an intercom message goes: every HomePad, or one room.
+/// Where an intercom message goes: every Airlie Home, or one room.
 public enum IntercomTarget: Codable, Hashable, Sendable {
     case everyone
     case device(id: String)

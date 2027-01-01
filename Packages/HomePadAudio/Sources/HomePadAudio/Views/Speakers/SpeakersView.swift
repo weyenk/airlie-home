@@ -61,7 +61,7 @@ struct SpeakersView: View {
     }
 
     private var musicAssistantHint: some View {
-        GlassBanner(systemImage: "hifispeaker.2.fill", tint: .pink, title: "Play on HomePods and Sonos from HomePad",
+        GlassBanner(systemImage: "hifispeaker.2.fill", tint: .pink, title: "Play on HomePods and Sonos from Airlie Home",
                     subtitle: "Add Music Assistant to Home Assistant and add your speakers as players there. They show up here, play on their own and group for multi-room.")
     }
 }

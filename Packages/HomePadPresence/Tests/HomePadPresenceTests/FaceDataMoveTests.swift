@@ -3,7 +3,7 @@ import HomePadCore
 import Testing
 @testable import HomePadPresence
 
-/// When this HomePad joins a household that already has a person, they take
+/// When this Airlie Home joins a household that already has a person, they take
 /// the household's ID, and their face data on this iPad moves with them.
 @MainActor @Suite struct FaceDataMoveTests {
     @Test func aPersonsFaceDataMovesToTheirNewIDOnThisIPad() throws {

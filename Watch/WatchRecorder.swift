@@ -23,7 +23,7 @@ final class WatchRecorder {
         defer { isStarting = false }
         error = nil
         guard await AVAudioApplication.requestRecordPermission() else {
-            error = "Allow microphone access for HomePad in Settings."
+            error = "Allow microphone access for Airlie Home in Settings."
             return
         }
         guard !stopRequested else { return }

@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import HomePadCore
 
-/// Same on All HomePads: a widget whose settings each HomePad keeps for itself,
+/// Same on All Airlie Homes: a widget whose settings each Airlie Home keeps for itself,
 /// and how a shared document carries it.
 @Suite struct WidgetSettingsOnEachHomePadTests {
     static let lights = WidgetSettingKey<[String]?>("accessories", default: nil)
@@ -79,7 +79,7 @@ import Testing
         #expect(kept.sharingWidgetSettings() == sent)
     }
 
-    /// Moved into a stack on one HomePad, the widget keeps each HomePad's own settings.
+    /// Moved into a stack on one Airlie Home, the widget keeps each Airlie Home's own settings.
     @Test func ownSettingsFollowTheWidgetWhereverItSits() throws {
         var kitchen = settings(["kitchen"])
         kitchen.setSameOnAllHomePads(false)
@@ -100,7 +100,7 @@ import Testing
         #expect(JSONValue.string("a layout").sharingWidgetSettings() == .string("a layout"))
     }
 
-    /// Turned back on elsewhere, the other HomePad's settings arrive like any change.
+    /// Turned back on elsewhere, the other Airlie Home's settings arrive like any change.
     @Test func turnedBackOnElsewhereTheirSettingsArrive() throws {
         var bedroom = settings(["kitchen"])
         bedroom.setSameOnAllHomePads(false)

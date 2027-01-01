@@ -55,8 +55,8 @@ struct SlotsPage: View {
         return slot.automaticTitle.map { SlotItem(id: "", title: $0, systemImage: "wand.and.stars") }
     }
 
-    /// The slot's value as this HomePad knows it, since the face may have been
-    /// set up on another HomePad.
+    /// The slot's value as this Airlie Home knows it, since the face may have been
+    /// set up on another Airlie Home.
     private func currentValue(_ slot: FaceSlot) -> String? {
         if let value = face.slots[slot.id] {
             return value.isEmpty ? nil : SlotItem.localID(value, gallery: gallery, home: services.smartHome)

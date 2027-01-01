@@ -7,7 +7,7 @@ import HomePadCore
 struct RadioBrowserClient: Sendable {
     /// Public mirrors, tried in order.
     static let mirrors = ["de1.api.radio-browser.info", "de2.api.radio-browser.info"]
-    private static let userAgent = "HomePad/0.1 (iPad smart display)"
+    private static let userAgent = "Airlie Home/0.1 (iPad smart display)"
 
     var session: URLSession = .shared
 

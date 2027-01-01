@@ -2,7 +2,7 @@ import Foundation
 import HomePadCore
 import Observation
 
-/// Music Assistant inside Home Assistant, as one of HomePad's two music sources.
+/// Music Assistant inside Home Assistant, as one of Airlie Home's two music sources.
 /// It finds the integration, lists its players (HomePods, Sonos and groups), keeps
 /// the speaker the person plays on, remembers which player was active last, and
 /// loads the library and search results that the Music app shows.
@@ -57,7 +57,7 @@ final class MusicAssistantService {
         trackPlayers()
     }
 
-    /// The Music Assistant user requests go to, for the member HomePad
+    /// The Music Assistant user requests go to, for the member Airlie Home
     /// recognizes. Another user has another library and other music sources,
     /// so what showed is read again.
     func use(user: String?) {

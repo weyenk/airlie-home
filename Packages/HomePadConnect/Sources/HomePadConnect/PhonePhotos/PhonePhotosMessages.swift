@@ -6,12 +6,12 @@ import HomePadCore
 // visit's hello, challenge and close). Inside an open visit:
 //
 //   phone   photos.offer      shares or stops sharing, with its wake tag
-//   HomePad photos.request    albums, an album's photos, or images
+//   Airlie Home photos.request    albums, an album's photos, or images
 //   phone   photos.reply      albums or photos, and photos.image per image
 extension PeerMessageType {
-    /// A phone shares its photos with a HomePad, or stops (`PhotoShareOffer`).
+    /// A phone shares its photos with an Airlie Home, or stops (`PhotoShareOffer`).
     public static let photosOffer = PeerMessageType("photos.offer")
-    /// The HomePad asks for albums, photos or images (`PhotosRequest`).
+    /// The Airlie Home asks for albums, photos or images (`PhotosRequest`).
     public static let photosRequest = PeerMessageType("photos.request")
     /// The phone's answer with albums or photos (`PhotosReply`).
     public static let photosReply = PeerMessageType("photos.reply")
@@ -32,8 +32,8 @@ enum PhonePhotosPolicy {
 }
 
 /// Body of `photos.offer`: whether this phone shares its photos with the
-/// HomePad, and the tag it writes over Bluetooth so the HomePad knows whom
-/// to wake. The tag is random, made for this HomePad, and means nothing else.
+/// Airlie Home, and the tag it writes over Bluetooth so the Airlie Home knows whom
+/// to wake. The tag is random, made for this Airlie Home, and means nothing else.
 public struct PhotoShareOffer: Codable, Equatable, Sendable {
     public var isSharing: Bool
     public var wakeTag: Data?
@@ -44,7 +44,7 @@ public struct PhotoShareOffer: Codable, Equatable, Sendable {
     }
 }
 
-/// How big an image the HomePad wants.
+/// How big an image the Airlie Home wants.
 public enum PhotoImageSize: String, Codable, Sendable {
     case thumbnail, screen
 

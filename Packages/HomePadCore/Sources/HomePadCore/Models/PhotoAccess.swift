@@ -4,7 +4,7 @@ import Foundation
 public enum PhotoSource: Hashable, Sendable {
     /// Anything from the iPad's own photo library: the whole library, Favorites,
     /// the albums in it, videos, recents, the system photo picker and the sheet
-    /// that chooses which photos HomePad may see. It belongs to the Apple
+    /// that chooses which photos Airlie Home may see. It belongs to the Apple
     /// Account the iPad is signed in to, so it is one person's.
     case library
     /// iCloud Shared Albums the iPad's account joined. Family far away add to

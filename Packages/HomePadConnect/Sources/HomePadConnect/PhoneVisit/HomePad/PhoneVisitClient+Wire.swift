@@ -1,7 +1,7 @@
 import Foundation
 import HomePadCore
 
-// The HomePad's side of the visit handshake, and the plumbing every kind's
+// The Airlie Home's side of the visit handshake, and the plumbing every kind's
 // requests share: one session, answers matched by request ID.
 extension PhoneVisitClient {
     func registerHandlers() {
@@ -107,7 +107,7 @@ extension PhoneVisitClient {
         waiters.values.forEach { $0.resume(returning: false) }
     }
 
-    /// Tells the phone the HomePad needs nothing more for now, so it can stop.
+    /// Tells the phone the Airlie Home needs nothing more for now, so it can stop.
     func closeSession(of visit: PhoneVisit) {
         guard let session = visit.grantedSession, let close = try? link.message(.visitClose, PhoneVisitClose()) else { return }
         visit.grantedSession = nil

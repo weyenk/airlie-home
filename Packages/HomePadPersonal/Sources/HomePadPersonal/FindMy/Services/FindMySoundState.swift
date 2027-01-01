@@ -32,7 +32,7 @@ enum FindMySoundState: Equatable, Sendable {
         case SmartHomeError.notConnected:
             "Home Assistant is not connected right now."
         case SmartHomeError.requiresRecognizedMember:
-            "Look at the screen so HomePad recognizes you first."
+            "Look at the screen so Airlie Home recognizes you first."
         case SmartHomeError.backend(let message):
             message.hasSuffix(".") ? message : message + "."
         default:

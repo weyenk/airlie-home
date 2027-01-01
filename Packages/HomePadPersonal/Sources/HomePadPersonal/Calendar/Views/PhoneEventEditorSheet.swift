@@ -2,7 +2,7 @@ import HomePadCore
 import HomePadUI
 import SwiftUI
 
-/// HomePad's event editor, for the recognized person's own iPhone calendars,
+/// Airlie Home's event editor, for the recognized person's own iPhone calendars,
 /// which Apple's editor cannot see: a title, a place, all day or not, when,
 /// and the calendar. A change is sent to the phone and saved there, waking it
 /// if needed. Until it is, the event shows as saving, waiting or not saved,
@@ -121,7 +121,7 @@ struct PhoneEventEditorSheet: View {
         guard let chosen = choices.first(where: { $0.id == calendarID }), let phone = chosen.phone else {
             return "Saved on this iPad's calendar."
         }
-        var sentences = ["Saved on \(phone.deviceName). HomePad wakes it if needed, and the event shows as saving until it is."]
+        var sentences = ["Saved on \(phone.deviceName). Airlie Home wakes it if needed, and the event shows as saving until it is."]
         if case .edit(let event) = mode, event.isRecurring { sentences.append("This changes this day's event only.") }
         return sentences.joined(separator: " ")
     }

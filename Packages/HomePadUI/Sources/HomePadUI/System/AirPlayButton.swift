@@ -2,7 +2,7 @@
 import AVKit
 import SwiftUI
 
-/// The system AirPlay button (`AVRoutePickerView`) for any HomePad screen.
+/// The system AirPlay button (`AVRoutePickerView`) for any Airlie Home screen.
 /// Tapping it shows Apple's own route picker, including AirPlay 2 groups of
 /// several HomePods and Bluetooth headphones.
 ///

@@ -4,9 +4,9 @@ import Foundation
 /// Signing in to Spotify with Authorization Code and PKCE, which needs no
 /// client secret (https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow).
 ///
-/// It is in Core because two devices use it. The HomePad signs in on the iPad
+/// It is in Core because two devices use it. The Airlie Home signs in on the iPad
 /// and exchanges codes (the Audio module), and a member's iPhone signs in on
-/// the phone and hands its code to the HomePad (the Connect module). Both use
+/// the phone and hands its code to the Airlie Home (the Connect module). Both use
 /// the household's one developer app, so the redirect URI and scopes match.
 public enum SpotifyPKCE {
     /// The redirect URI to register in the Spotify developer dashboard. Spotify
@@ -89,7 +89,7 @@ public enum SpotifyPKCE {
     }
 }
 
-/// One member's Spotify on a HomePad, as their own iPhone sees it.
+/// One member's Spotify on an Airlie Home, as their own iPhone sees it.
 public struct SpotifyMemberAccount: Codable, Equatable, Sendable {
     /// Spotify is turned on there and has the household's client ID.
     public var isSetUp: Bool
@@ -98,7 +98,7 @@ public struct SpotifyMemberAccount: Codable, Equatable, Sendable {
     public var clientID: String?
     /// The member's signed-in Spotify account, by its display name.
     public var accountName: String?
-    /// A refresh token for the member is kept on that HomePad.
+    /// A refresh token for the member is kept on that Airlie Home.
     public var isSignedIn: Bool
     /// The member had signed in, and Spotify ended it (six months, or a new client ID).
     public var needsSignInAgain: Bool
@@ -116,17 +116,17 @@ public struct SpotifyMemberAccount: Codable, Equatable, Sendable {
     }
 }
 
-/// Each household member's own Spotify account on a HomePad, for the sign-in
+/// Each household member's own Spotify account on an Airlie Home, for the sign-in
 /// on their own iPhone. The Audio module's media service adopts it. Callers
 /// check `services.media as? any SpotifyMemberAccounts`, as `MediaSeeking` is.
 @MainActor
 public protocol SpotifyMemberAccounts: AnyObject {
-    /// Where the member's Spotify stands on this HomePad.
+    /// Where the member's Spotify stands on this Airlie Home.
     func spotifyAccount(for member: UUID) -> SpotifyMemberAccount
     /// Exchanges a sign-in code made on the member's own iPhone for their
-    /// tokens, and keeps them on this HomePad for that member only.
+    /// tokens, and keeps them on this Airlie Home for that member only.
     /// `deviceName` says where they signed in, for Settings.
     func linkSpotify(code: String, verifier: String, for member: UUID, from deviceName: String) async throws -> SpotifyMemberAccount
-    /// Forgets the member's Spotify sign-in on this HomePad.
+    /// Forgets the member's Spotify sign-in on this Airlie Home.
     func signOutSpotify(for member: UUID)
 }

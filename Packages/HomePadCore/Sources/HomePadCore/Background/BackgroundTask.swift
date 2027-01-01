@@ -15,7 +15,7 @@ public struct BackgroundConditions: OptionSet, Hashable, Sendable {
     public static let onPower = BackgroundConditions(rawValue: 1 << 2)
 }
 
-/// The launches iOS may give HomePad while it is in the background
+/// The launches iOS may give Airlie Home while it is in the background
 /// (`BGTaskScheduler`), which a task may run in.
 public struct SystemBackgroundLaunches: OptionSet, Hashable, Sendable {
     public let rawValue: Int
@@ -64,11 +64,11 @@ public enum BackgroundTrigger: Equatable, Sendable {
     case request(String)
     /// Someone tapped Run Now in Settings, which skips its conditions.
     case runNow
-    /// iOS launched HomePad in the background for it.
+    /// iOS launched Airlie Home in the background for it.
     case system
 }
 
-/// Work a module wants done while HomePad runs and nobody needs the screen,
+/// Work a module wants done while Airlie Home runs and nobody needs the screen,
 /// and while it is in the background when iOS allows. Register it with
 /// `AppServices.backgroundWork.register(_:)` during `register`:
 ///
@@ -97,7 +97,7 @@ public struct BackgroundTaskDescriptor: Identifiable {
     public let retryInterval: TimeInterval?
     public let conditions: BackgroundConditions
     public let systemLaunches: SystemBackgroundLaunches
-    /// Runs once when background work starts on the iPad that shows HomePad,
+    /// Runs once when background work starts on the iPad that shows Airlie Home,
     /// for something long-lived such as a change observer. Never on the
     /// iPhone and Mac companions.
     public let prepare: (@MainActor () -> Void)?

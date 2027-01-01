@@ -2,17 +2,17 @@ import HomePadCore
 import HomePadUI
 import SwiftUI
 
-/// A HomePad's music on the phone, like the HomePod player in Apple's Home and
+/// An Airlie Home's music on the phone, like the HomePod player in Apple's Home and
 /// Music apps: the cover, title, the speakers it plays on, progress, transport
 /// and volume, then the speakers to move it to and a search to start something.
-/// It updates live while open, from the HomePad's pushes.
+/// It updates live while open, from the Airlie Home's pushes.
 struct HomePadMusicView: View {
     @Environment(ConnectRuntime.self) private var connect
     let peer: PeerDevice
 
     private var homePad: HomePadStatus? { connect.remote.status(of: peer.id) }
     private var status: RemoteMediaStatus? { connect.music.status(of: peer.id) }
-    /// False only once the HomePad said it speaks an older protocol.
+    /// False only once the Airlie Home said it speaks an older protocol.
     private var supportsMusic: Bool { homePad?.supportsMusic ?? true }
 
     var body: some View {
@@ -42,15 +42,15 @@ struct HomePadMusicView: View {
     }
 }
 
-/// Shown for a HomePad whose app is older than music control.
+/// Shown for an Airlie Home whose app is older than music control.
 private struct UpdateHomePadNotice: View {
     let name: String
     let nowPlaying: String?
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.s) {
-            Label("Update HomePad", systemImage: "arrow.down.app.fill").font(.headline)
-            Text("Update HomePad on \(name) to control its music from here. Until then, the search below asks its assistant to play.")
+            Label("Update Airlie Home", systemImage: "arrow.down.app.fill").font(.headline)
+            Text("Update Airlie Home on \(name) to control its music from here. Until then, the search below asks its assistant to play.")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
             if let nowPlaying {

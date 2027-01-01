@@ -60,7 +60,7 @@ public final class AppStateStore {
     }
 
     /// A store that keeps everything in memory, for previews and views shown
-    /// outside HomePad's environment.
+    /// outside Airlie Home's environment.
     public static func inMemory() -> AppStateStore {
         AppStateStore(settings: nil, household: nil)
     }

@@ -1,6 +1,6 @@
 import Foundation
 
-/// Something sent to a HomePad: a link, a recipe, some text or a photo.
+/// Something sent to an Airlie Home: a link, a recipe, some text or a photo.
 /// Photos travel as the message attachment (JPEG), not inside this body.
 public struct SharedItem: Codable, Equatable, Identifiable, Sendable {
     public enum Kind: String, Codable, CaseIterable, Sendable {
@@ -34,7 +34,7 @@ public struct SharedItem: Codable, Equatable, Identifiable, Sendable {
     public var title: String?
     /// Who sent it, for example "Kyle's iPhone".
     public var senderName: String
-    /// One HomePad, or nil for every HomePad in the household.
+    /// One Airlie Home, or nil for every Airlie Home in the household.
     public var targetID: String?
     public var sentAt: Date
 

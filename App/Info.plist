@@ -10,7 +10,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>HomePad</string>
+	<string>Airlie Home</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -49,7 +49,7 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSAlarmKitUsageDescription</key>
-	<string>HomePad uses alarms so your wake-up alarms and kitchen timers ring even when the app is in the background.</string>
+	<string>Airlie Home uses alarms so your wake-up alarms and kitchen timers ring even when the app is in the background.</string>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsArbitraryLoads</key>
@@ -58,9 +58,9 @@
 		<true/>
 	</dict>
 	<key>NSAppleMusicUsageDescription</key>
-	<string>HomePad plays Apple Music from your library and the catalog.</string>
+	<string>Airlie Home plays Apple Music from your library and the catalog.</string>
 	<key>NSBluetoothAlwaysUsageDescription</key>
-	<string>HomePad uses Bluetooth so a HomePad that recognizes you can wake HomePad on your iPhone and show your photos and calendars. Nothing personal goes over Bluetooth.</string>
+	<string>Airlie Home uses Bluetooth so an Airlie Home that recognizes you can wake Airlie Home on your iPhone and show your photos and calendars. Nothing personal goes over Bluetooth.</string>
 	<key>NSBonjourServices</key>
 	<array>
 		<string>_homepad._tcp</string>
@@ -69,29 +69,29 @@
 		<string>_raop._tcp</string>
 	</array>
 	<key>NSCalendarsFullAccessUsageDescription</key>
-	<string>HomePad shows your upcoming events and lets you add new ones by voice. On iPhone, it shows the calendars you choose on your HomePads while they recognize you, and saves the events you add there, over your home network only.</string>
+	<string>Airlie Home shows your upcoming events and lets you add new ones by voice. On iPhone, it shows the calendars you choose on your Airlie Homes while they recognize you, and saves the events you add there, over your home network only.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>HomePad uses the cameras to notice when someone is nearby, recognize household members on this device, make video calls, and power camera features you turn on. Video never leaves the iPad unless you start a call or enable Security Camera mode.</string>
+	<string>Airlie Home uses the cameras to notice when someone is nearby, recognize household members on this device, make video calls, and power camera features you turn on. Video never leaves the iPad unless you start a call or enable Security Camera mode.</string>
 	<key>NSFaceIDUsageDescription</key>
-	<string>HomePad uses Face ID to unlock settings for household admins.</string>
+	<string>Airlie Home uses Face ID to unlock settings for household admins.</string>
 	<key>NSHomeKitUsageDescription</key>
-	<string>HomePad shows and controls your Apple Home accessories, scenes and cameras.</string>
+	<string>Airlie Home shows and controls your Apple Home accessories, scenes and cameras.</string>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>HomePad finds Home Assistant, other HomePads and AirPlay speakers on your network.</string>
+	<string>Airlie Home finds Home Assistant, other Airlie Homes and AirPlay speakers on your network.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>HomePad uses your location for local weather.</string>
+	<string>Airlie Home uses your location for local weather.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>HomePad listens for your voice requests, intercom messages and alarm sounds such as smoke detectors.</string>
+	<string>Airlie Home listens for your voice requests, intercom messages and alarm sounds such as smoke detectors.</string>
 	<key>NSMotionUsageDescription</key>
-	<string>HomePad reads your AirPods head motion so you can nod or shake your head to answer yes or no prompts.</string>
+	<string>Airlie Home reads your AirPods head motion so you can nod or shake your head to answer yes or no prompts.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>HomePad saves photos and videos from Messages to your photo library when you tap Save to Photos.</string>
+	<string>Airlie Home saves photos and videos from Messages to your photo library when you tap Save to Photos.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>HomePad shows your photo library, favorites and shared albums in the Photos app, the Photo widget and the Photos face. On iPhone, it shows your photos on the HomePads you choose while they recognize you, over your home network only.</string>
+	<string>Airlie Home shows your photo library, favorites and shared albums in the Photos app, the Photo widget and the Photos face. On iPhone, it shows your photos on the Airlie Homes you choose while they recognize you, over your home network only.</string>
 	<key>NSRemindersFullAccessUsageDescription</key>
-	<string>HomePad shows your reminders and grocery lists and adds items by voice. On iPhone, it shows the lists you choose on your HomePads while they recognize you, and saves what you add or check off there, over your home network only.</string>
+	<string>Airlie Home shows your reminders and grocery lists and adds items by voice. On iPhone, it shows the lists you choose on your Airlie Homes while they recognize you, and saves what you add or check off there, over your home network only.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
-	<string>HomePad turns your voice requests into text on this device.</string>
+	<string>Airlie Home turns your voice requests into text on this device.</string>
 	<key>NSSupportsLiveActivities</key>
 	<true/>
 	<key>NSUserActivityTypes</key>

@@ -6,8 +6,8 @@ import Observation
 import UIKit
 #endif
 
-/// "Send to HomePad". Companions send links, recipes, notes and photos.
-/// HomePads receive them, hand recipes to Kitchen through events, and show
+/// "Send to Airlie Home". Companions send links, recipes, notes and photos.
+/// Airlie Homes receive them, hand recipes to Kitchen through events, and show
 /// everything else in a glass card.
 @MainActor
 @Observable
@@ -22,7 +22,7 @@ public final class ShareCenter {
     /// The newest arrival, shown by the share overlay until dismissed.
     public private(set) var latest: Received?
     public private(set) var history: [Received] = []
-    /// Items from the Share extension still waiting for a reachable HomePad.
+    /// Items from the Share extension still waiting for a reachable Airlie Home.
     public private(set) var waitingInOutbox = 0
 
     @ObservationIgnored private let services: AppServices
@@ -42,7 +42,7 @@ public final class ShareCenter {
 
     // MARK: Sending
 
-    /// Sends to one HomePad, or all HomePads when `targetID` is nil. True when at least one got it.
+    /// Sends to one Airlie Home, or all Airlie Homes when `targetID` is nil. True when at least one got it.
     @discardableResult
     public func send(_ item: SharedItem, image: Data?, to targetID: String?) async -> Bool {
         guard let message = try? link.message(.share, item, attachment: image) else { return false }
@@ -67,7 +67,7 @@ public final class ShareCenter {
         waitingInOutbox = outbox.pending().count
     }
 
-    /// Lets the Share extension offer the HomePads this device knows.
+    /// Lets the Share extension offer the Airlie Homes this device knows.
     public func publishTargets() {
         outbox?.saveTargets(link.homePads.map { ShareOutbox.Target(id: $0.id, name: $0.name) })
     }

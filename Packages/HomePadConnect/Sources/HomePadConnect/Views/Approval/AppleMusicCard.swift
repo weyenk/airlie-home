@@ -2,8 +2,8 @@ import HomePadCore
 import HomePadUI
 import SwiftUI
 
-/// On an iPhone, in a HomePad's remote, once the iPhone is linked to someone
-/// there: Use My Apple Music. While that HomePad recognizes them, its Music
+/// On an iPhone, in an Airlie Home's remote, once the iPhone is linked to someone
+/// there: Use My Apple Music. While that Airlie Home recognizes them, its Music
 /// app shows their own library, playlists, recently played and recommendations.
 struct AppleMusicCard: View {
     @Environment(ConnectRuntime.self) private var connect
@@ -22,7 +22,7 @@ struct AppleMusicCard: View {
                     if homePad.supportsMemberAppleMusic {
                         content(member)
                     } else {
-                        Text("Update HomePad on \(peer.name) to show your Apple Music there.")
+                        Text("Update Airlie Home on \(peer.name) to show your Apple Music there.")
                             .foregroundStyle(.secondary)
                     }
                 }
@@ -67,7 +67,7 @@ struct AppleMusicCard: View {
                 .font(.footnote)
                 .foregroundStyle(.secondary)
         } else if let state = sharing.states[peer.id], state.needsToken {
-            Label("\(peer.name) needs a new Apple Music token. It gets one the next time HomePad is open on this iPhone.",
+            Label("\(peer.name) needs a new Apple Music token. It gets one the next time Airlie Home is open on this iPhone.",
                   systemImage: "arrow.clockwise")
                 .font(.footnote)
                 .foregroundStyle(.orange)

@@ -3,25 +3,25 @@ import Foundation
 import HomePadCore
 import Observation
 
-/// On an iPhone: shares its owner's Apple Music with the HomePads they turned
-/// it on for, so those HomePads show their library while they recognize them.
+/// On an iPhone: shares its owner's Apple Music with the Airlie Homes they turned
+/// it on for, so those Airlie Homes show their library while they recognize them.
 ///
 /// What leaves the phone is a Music User Token, never the Apple Account. It
-/// goes only to a HomePad this phone is linked to (Use Personal Device), only
-/// after that HomePad signed a fresh nonce with the key the phone kept when it
+/// goes only to an Airlie Home this phone is linked to (Use Personal Device), only
+/// after that Airlie Home signed a fresh nonce with the key the phone kept when it
 /// linked, and only on the session that signature came in on.
 @MainActor
 @Observable
 public final class AppleMusicSharing {
-    /// The HomePads this phone shares with, by HomePad ID.
+    /// The Airlie Homes this phone shares with, by Airlie Home ID.
     public private(set) var sharing: [String: AppleMusicShareChoice]
-    /// What each HomePad last said, by HomePad ID.
+    /// What each Airlie Home last said, by Airlie Home ID.
     public private(set) var states: [String: MusicLinkState] = [:]
-    /// Why sharing could not turn on, by HomePad ID.
+    /// Why sharing could not turn on, by Airlie Home ID.
     public private(set) var errors: [String: String] = [:]
     /// Something to know that is not an error, such as Sync Library being off.
     public private(set) var notes: [String: String] = [:]
-    /// HomePads a token is on its way to.
+    /// Airlie Homes a token is on its way to.
     public private(set) var busy: Set<String> = []
 
     @ObservationIgnored private let services: AppServices
@@ -30,13 +30,13 @@ public final class AppleMusicSharing {
     @ObservationIgnored var tokens: any MusicUserTokenSource = MusicKitUserTokens()
     /// Answers on the session a message came in on. Tests keep it in memory.
     @ObservationIgnored var reply: @MainActor (PeerMessage, PeerDevice) throws -> Void
-    /// Sends to a HomePad on whatever session is open, dialing if needed.
+    /// Sends to an Airlie Home on whatever session is open, dialing if needed.
     @ObservationIgnored var transmit: @MainActor (PeerMessage, String) async throws -> Void
     @ObservationIgnored var now: () -> Date = Date.init
-    /// How long to wait for the HomePad's proof and its answer. Tests shorten it.
+    /// How long to wait for the Airlie Home's proof and its answer. Tests shorten it.
     @ObservationIgnored var answerTimeout = AppleMusicLinkPolicy.proofLifetime
     @ObservationIgnored private var book = AppleMusicShareBook()
-    /// Tokens waiting for their HomePad's proof, by request, in memory only.
+    /// Tokens waiting for their Airlie Home's proof, by request, in memory only.
     @ObservationIgnored private var heldTokens: [UUID: String] = [:]
     /// Each handoff waits for its outcome: nil once linked, else why not.
     @ObservationIgnored private var waiters: [UUID: CheckedContinuation<String?, Never>] = [:]
@@ -44,7 +44,7 @@ public final class AppleMusicSharing {
     @ObservationIgnored private let log = Log.make("AppleMusicSharing")
 
     static let sharingKey = SettingKey<[String: AppleMusicShareChoice]>("connect.music.sharing", default: [:])
-    /// Turn-offs that did not reach their HomePad yet, by HomePad ID, sent when it is next reachable.
+    /// Turn-offs that did not reach their Airlie Home yet, by Airlie Home ID, sent when it is next reachable.
     static let pendingUnlinksKey = SettingKey<[String: UUID]>("connect.music.pendingUnlinks", default: [:])
 
     init(services: AppServices, link: PeerLink, approvals: ApprovalResponder) {
@@ -88,7 +88,7 @@ public final class AppleMusicSharing {
 
     public func isSharing(with homePadID: String) -> Bool { sharing[homePadID] != nil }
 
-    /// Turns sharing on or off for one HomePad. Turning it on may ask for
+    /// Turns sharing on or off for one Airlie Home. Turning it on may ask for
     /// Apple Music access first, then sends the token.
     public func setSharing(_ isOn: Bool, with homePadID: String) async {
         errors[homePadID] = nil
@@ -101,7 +101,7 @@ public final class AppleMusicSharing {
             return
         }
         guard let member = approvals.linkedMember(on: homePadID) else {
-            errors[homePadID] = "Link this iPhone to yourself on that HomePad first."
+            errors[homePadID] = "Link this iPhone to yourself on that Airlie Home first."
             return
         }
         guard services.settings[PhoneVisitServer.homePadKeysKey][homePadID] != nil else {
@@ -114,8 +114,8 @@ public final class AppleMusicSharing {
 
     // MARK: Handoff
 
-    /// Gets the token from MusicKit, asks the HomePad to prove itself, and
-    /// sends the token once it has. True when the HomePad kept it.
+    /// Gets the token from MusicKit, asks the Airlie Home to prove itself, and
+    /// sends the token once it has. True when the Airlie Home kept it.
     @discardableResult
     func handOff(to homePadID: String, member: UUID, interactive: Bool, refresh: Bool) async -> Bool {
         guard !busy.contains(homePadID) else { return false }
@@ -153,10 +153,10 @@ public final class AppleMusicSharing {
         return true
     }
 
-    /// Sends the share request and waits for the HomePad to keep the token or say why not.
+    /// Sends the share request and waits for the Airlie Home to keep the token or say why not.
     private func outcome(of request: MusicShareRequest, to homePadID: String) async -> String? {
         let name = name(of: homePadID)
-        guard let message = try? link.message(.musicShare, request) else { return "HomePad could not ask \(name)." }
+        guard let message = try? link.message(.musicShare, request) else { return "Airlie Home could not ask \(name)." }
         let timeout = answerTimeout
         return await withCheckedContinuation { continuation in
             waiters[request.requestID] = continuation
@@ -178,7 +178,7 @@ public final class AppleMusicSharing {
         waiters.removeValue(forKey: requestID)?.resume(returning: outcome)
     }
 
-    /// The HomePad's proof. The token goes back only if the proof checks out,
+    /// The Airlie Home's proof. The token goes back only if the proof checks out,
     /// and only on the session it came in on.
     func receive(_ proof: MusicShareProof, from peer: PeerDevice) {
         guard peer.kind == .homePad, peer.sessionID != nil else { return }
@@ -204,7 +204,7 @@ public final class AppleMusicSharing {
             log.info("Kept Apple Music from \(peer.name, privacy: .public): \(reason.rawValue, privacy: .public)")
             finish(proof.requestID, with: reason == .notLinked
                 ? "This iPhone isn't linked to you on \(peer.name) anymore."
-                : "\(peer.name) couldn't prove it is the HomePad you linked to, so your Apple Music stayed on this iPhone.")
+                : "\(peer.name) couldn't prove it is the Airlie Home you linked to, so your Apple Music stayed on this iPhone.")
         }
     }
 
@@ -218,7 +218,7 @@ public final class AppleMusicSharing {
         Task { await renewIfNeeded(peer.id) }
     }
 
-    // MARK: Keeping the HomePad's token current
+    // MARK: Keeping the Airlie Home's token current
 
     private func homePadConnected(_ homePadID: String) async {
         if let member = services.settings[Self.pendingUnlinksKey][homePadID] {
@@ -227,13 +227,13 @@ public final class AppleMusicSharing {
         await requestMusicState(of: homePadID)
     }
 
-    /// Asks a HomePad this phone shares with what it holds now.
+    /// Asks an Airlie Home this phone shares with what it holds now.
     private func requestMusicState(of homePadID: String) async {
         guard sharing[homePadID] != nil, let message = try? link.message(.musicStateRequest, [String: String]()) else { return }
         try? await transmit(message, homePadID)
     }
 
-    /// Sends a new token when the HomePad needs one, lost it, or MusicKit has
+    /// Sends a new token when the Airlie Home needs one, lost it, or MusicKit has
     /// made a new one since. Never asks the person anything, and sends on its
     /// own at most every few hours, so a token the API keeps turning down is
     /// not sent over and over.
@@ -251,9 +251,9 @@ public final class AppleMusicSharing {
         await handOff(to: homePadID, member: choice.memberID, interactive: false, refresh: false)
     }
 
-    /// Stops sharing with a HomePad once this phone is no longer linked there
-    /// to the same person. The HomePad forgets the token on its own then.
-    /// A person who only took a new ID there, as that HomePad joined a
+    /// Stops sharing with an Airlie Home once this phone is no longer linked there
+    /// to the same person. The Airlie Home forgets the token on its own then.
+    /// A person who only took a new ID there, as that Airlie Home joined a
     /// household's setup, is the same person: sharing goes on under the new ID.
     func noteLinkState(_ state: ApprovalLinkState, from homePadID: String) {
         guard var choice = sharing[homePadID], state.linkedMemberID != choice.memberID else { return }
@@ -272,7 +272,7 @@ public final class AppleMusicSharing {
 
     // MARK: Plumbing
 
-    /// Tells the HomePad to forget the token, now or when it is next reachable.
+    /// Tells the Airlie Home to forget the token, now or when it is next reachable.
     private func sendUnlink(_ member: UUID, to homePadID: String) async {
         var unlinks = services.settings[Self.pendingUnlinksKey]
         unlinks[homePadID] = member
@@ -293,7 +293,7 @@ public final class AppleMusicSharing {
     }
 
     private func name(of homePadID: String) -> String {
-        link.peer(homePadID)?.name ?? "That HomePad"
+        link.peer(homePadID)?.name ?? "That Airlie Home"
     }
 
     /// A short fingerprint of a token, so the phone knows when MusicKit made a
@@ -303,7 +303,7 @@ public final class AppleMusicSharing {
     }
 }
 
-/// On a phone: sharing Apple Music with one HomePad.
+/// On a phone: sharing Apple Music with one Airlie Home.
 public struct AppleMusicShareChoice: Codable, Equatable, Sendable {
     /// The member this phone was linked to there when it shared.
     public var memberID: UUID

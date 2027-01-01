@@ -2,7 +2,7 @@ import HomePadCore
 import HomePadUI
 import SwiftUI
 
-/// The Music section of a HomePad's remote, as the Home app shows a HomePod:
+/// The Music section of an Airlie Home's remote, as the Home app shows a HomePod:
 /// the cover, what plays and where, play and pause, and the way into the player.
 struct HomePadMusicCard: View {
     @Environment(ConnectRuntime.self) private var connect
@@ -58,7 +58,7 @@ struct HomePadMusicCard: View {
 
     private var detail: String {
         if homePad?.supportsMusic == false {
-            return homePad?.nowPlaying ?? "Update HomePad to control music."
+            return homePad?.nowPlaying ?? "Update Airlie Home to control music."
         }
         if let track { return track.subtitle ?? (track.isPlaying ? "Playing" : "Paused") }
         return status == nil ? "Connecting" : "Choose something to play."

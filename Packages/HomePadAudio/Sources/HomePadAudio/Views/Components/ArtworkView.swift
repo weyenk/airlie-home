@@ -3,7 +3,7 @@ import MediaPlayer
 import MusicKit
 import SwiftUI
 
-/// Album art, station logo or a generated cover, with HomePad's card radius.
+/// Album art, station logo or a generated cover, with Airlie Home's card radius.
 /// MusicKit artwork renders through `ArtworkImage` and library artwork through
 /// `MPMediaItemArtwork`, since neither has a web URL.
 struct ArtworkView: View {

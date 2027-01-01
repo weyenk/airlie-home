@@ -4,7 +4,7 @@ import HomePadUI
 import Testing
 @testable import HomePadShell
 
-/// The Home Screens and wallpapers HomePads share, and how one layout lands on
+/// The Home Screens and wallpapers Airlie Homes share, and how one layout lands on
 /// each iPad size.
 @MainActor @Suite struct HomeScreenSharingTests {
     private func makeSettings() -> SettingsStore {
@@ -51,7 +51,7 @@ import Testing
         settings[ShellSettings.wallpaper(for: nil)] = .photo
         #expect(HomeScreenSharing.readWallpaper(.household, settings: settings) == .onlyThisHomePad)
 
-        // A gradient chosen on another HomePad later replaces the photo, and a photo never arrives.
+        // A gradient chosen on another Airlie Home later replaces the photo, and a photo never arrives.
         HomeScreenSharing.applyWallpaper("dusk", for: .household, settings: settings)
         #expect(settings[ShellSettings.wallpaper(for: nil)] == .dusk)
         HomeScreenSharing.applyWallpaper("photo", for: .household, settings: settings)

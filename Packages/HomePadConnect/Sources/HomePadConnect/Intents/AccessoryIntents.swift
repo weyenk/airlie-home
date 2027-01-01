@@ -2,7 +2,7 @@ import AppIntents
 import Foundation
 import HomePadCore
 
-/// A light, lock, fan, shade or other accessory HomePad controls.
+/// A light, lock, fan, shade or other accessory Airlie Home controls.
 public struct AccessoryEntity: AppEntity, Identifiable {
     public static let typeDisplayRepresentation: TypeDisplayRepresentation = "Accessory"
     public static let defaultQuery = AccessoryQuery()
@@ -20,8 +20,8 @@ public struct AccessoryEntity: AppEntity, Identifiable {
         self.init(accessory, savedID: accessory.id)
     }
 
-    /// This HomePad's accessory under the ID a shortcut saved, which may be
-    /// another HomePad's HomeKit ID (`SmartHomeService.localID(for:)`).
+    /// This Airlie Home's accessory under the ID a shortcut saved, which may be
+    /// another Airlie Home's HomeKit ID (`SmartHomeService.localID(for:)`).
     init(_ accessory: HomeAccessory, savedID: String) {
         id = savedID
         name = accessory.name
@@ -33,8 +33,8 @@ public struct AccessoryEntity: AppEntity, Identifiable {
 public struct AccessoryQuery: EntityStringQuery {
     public init() {}
 
-    /// A shortcut made on another HomePad names that HomePad's HomeKit IDs.
-    /// Each answers under the ID asked for, with this HomePad's accessory.
+    /// A shortcut made on another Airlie Home names that Airlie Home's HomeKit IDs.
+    /// Each answers under the ID asked for, with this Airlie Home's accessory.
     @MainActor
     public func entities(for identifiers: [AccessoryEntity.ID]) async throws -> [AccessoryEntity] {
         guard let smartHome = AppServices.current?.smartHome else { return [] }
@@ -92,7 +92,7 @@ public enum AccessoryAction: String, AppEnum {
     }
 }
 
-/// "Turn on Kitchen Lights with HomePad." Needs an unlocked device, since it can unlock doors.
+/// "Turn on Kitchen Lights with Airlie Home." Needs an unlocked device, since it can unlock doors.
 public struct ControlAccessoryIntent: AppIntent {
     public static let title: LocalizedStringResource = "Control Accessory"
     public static let description = IntentDescription("Turn an accessory on or off, lock or unlock it, or open or close it.")

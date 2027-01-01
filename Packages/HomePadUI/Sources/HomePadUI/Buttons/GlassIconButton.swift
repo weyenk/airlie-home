@@ -2,7 +2,7 @@ import HomePadCore
 import SwiftUI
 
 /// A round Liquid Glass button with one SF Symbol: close, add, play, talk,
-/// previous and next. It is the one round icon button in HomePad, so headers,
+/// previous and next. It is the one round icon button in Airlie Home, so headers,
 /// banners, camera screens and media controls all match.
 ///
 /// Pick the size from the curated tokens:

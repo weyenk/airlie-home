@@ -2,7 +2,7 @@ import CryptoKit
 import Foundation
 import HomePadCore
 
-/// What a HomePad keeps of one person's phone library between visits, so it
+/// What an Airlie Home keeps of one person's phone library between visits, so it
 /// shows the moment their phone answers instead of after every thumbnail.
 struct PhoneLibraryIndex: Codable, Equatable, Sendable {
     var deviceName: String
@@ -12,7 +12,7 @@ struct PhoneLibraryIndex: Codable, Equatable, Sendable {
     var savedAt: Date
 }
 
-/// On a HomePad: each person's phone photos, sealed per member
+/// On an Airlie Home: each person's phone photos, sealed per member
 /// (`SealedMemberFiles`): one index, and one file per image. Thumbnails and
 /// full images are capped, and the oldest go first.
 struct PhonePhotosCache: Sendable {

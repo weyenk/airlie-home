@@ -4,11 +4,11 @@ import Foundation
 import HomePadCore
 
 /// On a phone: its owner's calendars and reminders, read and written for a
-/// HomePad. EventKit on a device, made-up calendars in the simulator.
+/// Airlie Home. EventKit on a device, made-up calendars in the simulator.
 ///
 /// Every write names the calendars or lists the person shares with the
-/// HomePad that asked, and is refused (`PhoneChangeFailure.notShared`) for
-/// anything outside them, so a HomePad never changes a calendar it cannot see.
+/// Airlie Home that asked, and is refused (`PhoneChangeFailure.notShared`) for
+/// anything outside them, so an Airlie Home never changes a calendar it cannot see.
 @MainActor
 protocol PhoneCalendarStore: AnyObject {
     var hasEventAccess: Bool { get }
@@ -62,7 +62,7 @@ final class EventKitPhoneCalendars: PhoneCalendarStore {
     var isEventAccessDenied: Bool { Self.isDenied(EKEventStore.authorizationStatus(for: .event)) }
     var isReminderAccessDenied: Bool { Self.isDenied(EKEventStore.authorizationStatus(for: .reminder)) }
 
-    /// Write-only access counts as denied: the HomePad needs to read events to show them.
+    /// Write-only access counts as denied: the Airlie Home needs to read events to show them.
     private static func isDenied(_ status: EKAuthorizationStatus) -> Bool {
         status == .denied || status == .restricted || status == .writeOnly
     }
@@ -226,7 +226,7 @@ final class EventKitPhoneCalendars: PhoneCalendarStore {
                       isDefault: isDefault)
     }
 
-    /// Notes stay on the phone: the HomePad shows titles, places and times.
+    /// Notes stay on the phone: the Airlie Home shows titles, places and times.
     private static func event(_ event: EKEvent) -> PhoneEvent {
         PhoneEvent(id: event.calendarItemIdentifier + "|" + String(event.startDate.timeIntervalSinceReferenceDate),
                    itemID: event.calendarItemIdentifier, externalID: event.calendarItemExternalIdentifier,

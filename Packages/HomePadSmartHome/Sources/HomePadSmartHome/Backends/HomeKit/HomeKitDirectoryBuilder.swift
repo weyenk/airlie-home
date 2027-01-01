@@ -2,7 +2,7 @@ import Foundation
 @preconcurrency import HomeKit
 import HomePadCore
 
-/// Builds this HomePad's `HomeKitDirectory` from every home, with the same IDs,
+/// Builds this Airlie Home's `HomeKitDirectory` from every home, with the same IDs,
 /// names and rooms the backend gives its accessories, groups, cameras and scenes.
 @MainActor
 enum HomeKitDirectoryBuilder {

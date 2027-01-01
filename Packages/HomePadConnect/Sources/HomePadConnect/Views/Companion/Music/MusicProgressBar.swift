@@ -2,8 +2,8 @@ import HomePadCore
 import HomePadUI
 import SwiftUI
 
-/// Progress through what plays on a HomePad, moved on locally from the last
-/// status once a second while it plays. A scrubber when the HomePad can seek,
+/// Progress through what plays on an Airlie Home, moved on locally from the last
+/// status once a second while it plays. A scrubber when the Airlie Home can seek,
 /// a plain bar when it cannot, and a Live badge for a stream with no end.
 ///
 /// The scrubber is a bar like Apple Music's rather than a `Slider`. A finger
@@ -16,11 +16,11 @@ struct MusicProgressBar: View {
     let receivedAt: Date
     let canSeek: Bool
     let onSeek: (Double) -> Void
-    /// The position under the finger, kept after release until a status shows the HomePad there.
+    /// The position under the finger, kept after release until a status shows the Airlie Home there.
     @State private var scrubbing: Double?
     /// The position the drag began at. Nil while no finger is on the bar.
     @State private var dragStart: Double?
-    /// When the seek went, so a HomePad that never reports the new position does not hold the bar for good.
+    /// When the seek went, so an Airlie Home that never reports the new position does not hold the bar for good.
     @State private var seekSentAt: Date?
     /// True while a finger is on the bar. It goes false by itself when the system takes the touch away.
     @GestureState private var isTouching = false
@@ -119,7 +119,7 @@ struct MusicProgressBar: View {
     }
 
     /// A drag the system took away (a scroll, a swipe back) ends without
-    /// `onEnded`. It seeks nothing, and the bar follows the HomePad again.
+    /// `onEnded`. It seeks nothing, and the bar follows the Airlie Home again.
     private func dropCancelledDrag() {
         guard let start = dragStart else { return }
         RemoteMediaTrace.trace.log("phone drag cancelled, began at \(Int(start)) s")
@@ -127,7 +127,7 @@ struct MusicProgressBar: View {
         scrubbing = nil
     }
 
-    /// Lets the bar follow the HomePad again once it reports the position the drag asked for, or a few
+    /// Lets the bar follow the Airlie Home again once it reports the position the drag asked for, or a few
     /// seconds after the seek if it never does. Never while the finger is still on the bar.
     private func releaseScrubbing(duration: Double) {
         let reported = track.position(after: 0) ?? 0

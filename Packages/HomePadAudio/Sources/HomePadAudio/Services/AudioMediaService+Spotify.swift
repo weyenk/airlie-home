@@ -6,7 +6,7 @@ import UIKit
 /// Spotify as the music source: playing, queueing, waking the Spotify app on
 /// this iPad, and the error the screens show.
 extension AudioMediaService {
-    /// How long HomePad waits for the Spotify app it opened to join Connect,
+    /// How long Airlie Home waits for the Spotify app it opened to join Connect,
     /// and keeps the music that was asked for. Long enough to look around in
     /// Spotify before coming back.
     static let spotifyWakeLifetime: TimeInterval = 120
@@ -18,7 +18,7 @@ extension AudioMediaService {
         spotify.otherAppPlaysHere = { AVAudioSession.sharedInstance().secondaryAudioShouldBeSilencedHint }
     }
 
-    /// Reads Spotify again each time HomePad comes back to the front, such as
+    /// Reads Spotify again each time Airlie Home comes back to the front, such as
     /// from the Spotify app, so a device that just joined and what it plays show at once.
     func refreshSpotifyWhenActive() {
         NotificationCenter.default.addObserver(forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main) { [weak self] _ in
@@ -58,7 +58,7 @@ extension AudioMediaService {
     }
 
     /// Plays on the target device. When that is this iPad and Spotify is not
-    /// open here, HomePad opens it and plays once it is up, or says why it cannot.
+    /// open here, Airlie Home opens it and plays once it is up, or says why it cannot.
     func playSpotify(uri: String, in context: String? = nil, recent: RecentMusicItem?) async {
         await useSpotifyAccountForNewMusic()
         do {
@@ -87,7 +87,7 @@ extension AudioMediaService {
     // MARK: Waking Spotify on this iPad
 
     /// Opens the Spotify app here so it joins Spotify Connect, then runs `then`
-    /// once it has. Guided Access blocks opening another app, and HomePad says
+    /// once it has. Guided Access blocks opening another app, and Airlie Home says
     /// so instead (`spotifyNotice`).
     func wakeSpotifyHere(then: (@MainActor () async -> Void)? = nil) {
         let advice = SpotifyWake.advice(isInstalled: SpotifyLinks.isInstalled, isGuidedAccess: UIAccessibility.isGuidedAccessEnabled)
@@ -111,9 +111,9 @@ extension AudioMediaService {
     }
 
     /// Reads the device list every two seconds until the Spotify app here is
-    /// in it. When iPadOS keeps HomePad running while Spotify is in front, the
+    /// in it. When iPadOS keeps Airlie Home running while Spotify is in front, the
     /// music starts before the person comes back. Otherwise it starts once
-    /// HomePad is back.
+    /// Airlie Home is back.
     private func waitForSpotifyHere() async {
         let deadline = Date().addingTimeInterval(Self.spotifyWakeLifetime)
         repeat {

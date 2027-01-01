@@ -3,7 +3,7 @@ import HomePadCore
 import Testing
 @testable import HomePadConnect
 
-/// Intercom reopens on the room it was set to while that HomePad is reachable.
+/// Intercom reopens on the room it was set to while that Airlie Home is reachable.
 @MainActor
 @Suite struct IntercomTargetStateTests {
     @Test func aRoomOutOfReachFallsBackToEverywhere() {

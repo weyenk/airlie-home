@@ -34,7 +34,7 @@ struct TalkButton: View {
     private func start() {
         Task {
             guard await AVAudioApplication.requestRecordPermission() else {
-                message = "HomePad needs the microphone to talk through the camera. You can allow it in the iPad's Settings app."
+                message = "Airlie Home needs the microphone to talk through the camera. You can allow it in the iPad's Settings app."
                 return
             }
             services.audioSession.claim(.record, owner: Self.audioOwner)

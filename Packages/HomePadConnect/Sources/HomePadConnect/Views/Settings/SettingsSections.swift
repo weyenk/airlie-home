@@ -19,10 +19,10 @@ struct HouseholdSection: View {
             }
             NavigationLink {
                 // A page pushed onto Settings' stack takes the stack's environment, not this section's,
-                // so the module's runtime goes with it. Without it, Join a Household crashed on a HomePad.
+                // so the module's runtime goes with it. Without it, Join a Household crashed on an Airlie Home.
                 JoinHouseholdView().environment(connect)
             } label: {
-                Label(connect.link.household == nil ? "Join a HomePad Household" : "Join a Different Household",
+                Label(connect.link.household == nil ? "Join an Airlie Home Household" : "Join a Different Household",
                       systemImage: "person.badge.plus")
             }
             if connect.link.household != nil {
@@ -40,7 +40,7 @@ struct HouseholdSection: View {
         } header: {
             Text(connect.link.household.map { "Household: \($0.name)" } ?? "Household")
         } footer: {
-            Text("Paired devices share intercom, Send to HomePad, the Family Board and alerts. Devices signed in to the same Apple Account pair through iCloud Keychain automatically.")
+            Text("Paired devices share intercom, Send to Airlie Home, the Family Board and alerts. Devices signed in to the same Apple Account pair through iCloud Keychain automatically.")
         }
     }
 }
@@ -81,7 +81,7 @@ struct AlertRelaySettingsSection: View {
         } header: {
             Text("Alerts on iPhone and Mac")
         } footer: {
-            Text("When this HomePad hears an alarm or the doorbell rings, paired iPhones and Macs get a notification. Add a Home Assistant notify service to also reach phones that are away or asleep. Do not rely on HomePad in an emergency.")
+            Text("When this Airlie Home hears an alarm or the doorbell rings, paired iPhones and Macs get a notification. Add a Home Assistant notify service to also reach phones that are away or asleep. Do not rely on Airlie Home in an emergency.")
         }
     }
 

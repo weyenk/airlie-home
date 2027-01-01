@@ -21,7 +21,7 @@ import Testing
         let record = try #require(loop.visits.sharedPhones[loop.phoneDevice.id])
         #expect(record.kinds == [.photos, .calendars, .reminders])
         #expect(loop.calendarServer.sharing[loop.pad.id]?.wakeTag == loop.server.sharing[loop.pad.id]?.wakeTag,
-                "one tag per HomePad, whatever is shared")
+                "one tag per Airlie Home, whatever is shared")
 
         // The phone is asleep: one wake on recognition.
         loop.session = nil
@@ -54,7 +54,7 @@ import Testing
                                                 readable: [.calendars, .photos], homePadKey: key.publicKey.rawRepresentation)
         var book = PhoneGrantBook()
 
-        // A HomePad from before calendars asks for photos only, which this phone does not share.
+        // An Airlie Home from before calendars asks for photos only, which this phone does not share.
         #expect(book.hello(PhoneVisitHello(memberID: kyle), on: session, trust: trust, now: now) == .failure(.notSharing))
         #expect(book.hello(PhoneVisitHello(memberID: kyle, kinds: ["reminders"]), on: session, trust: trust, now: now)
                 == .failure(.noReminderAccess))
@@ -136,7 +136,7 @@ import Testing
         #expect(loop.calendars.snapshot?.events.map(\.title) == ["Dentist"])
         await loop.eventually { loop.calendars.cache.load(member: loop.kyle.id)?.events.map(\.title) == ["Dentist"] }
 
-        // Turning everything off leaves nothing on the HomePad.
+        // Turning everything off leaves nothing on the Airlie Home.
         await loop.calendarServer.setShared(false, try #require(calendars.first { $0.id == "home" }), kind: .calendars, with: loop.pad.id)
         await loop.calendarServer.setShared(false, try #require(loop.store.lists().first), kind: .reminders, with: loop.pad.id)
         await loop.settle()
@@ -149,7 +149,7 @@ import Testing
     @Test func thePhoneOpensAndSavesOnlyWhatItShares() async throws {
         let loop = PhoneLoop()
         try await loop.shareCalendars(["home"], lists: [])
-        // The HomePad opens a session for calendars, signed with its own key.
+        // The Airlie Home opens a session for calendars, signed with its own key.
         var pad = loop.pad
         pad.sessionID = UUID()
         let hello = PhoneVisitHello(memberID: loop.kyle.id, kinds: ["calendars", "reminders"])
@@ -216,8 +216,8 @@ import Testing
         try loop.calendars.addEvent(EventDraft(title: "Climbing", start: start, end: start + 3600, calendarID: "home"))
         #expect(event(loop, "Climbing")?.status?.state == .sending)
         await loop.eventually { event(loop, "Climbing")?.status?.state == .waiting }
-        #expect(event(loop, "Climbing")?.status?.message == "Kyle's iPhone isn't reachable. HomePad sends this when it is.")
-        #expect(!loop.waker.woken.isEmpty, "the HomePad tried to wake it")
+        #expect(event(loop, "Climbing")?.status?.message == "Kyle's iPhone isn't reachable. Airlie Home sends this when it is.")
+        #expect(!loop.waker.woken.isEmpty, "the Airlie Home tried to wake it")
 
         // It waits, sealed, across visits.
         loop.padServices.household.recognize(loop.sam.id)

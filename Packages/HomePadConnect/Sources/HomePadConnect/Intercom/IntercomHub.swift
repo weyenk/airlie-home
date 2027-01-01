@@ -4,10 +4,10 @@ import Foundation
 import HomePadCore
 import Observation
 
-/// HomePad's intercom, installed as `services.intercom`.
+/// Airlie Home's intercom, installed as `services.intercom`.
 ///
 /// Push to talk records a short AAC clip from the shared microphone and sends
-/// it to one room or every HomePad. Arriving clips play with an
+/// it to one room or every Airlie Home. Arriving clips play with an
 /// "Intercom from Kitchen" overlay. Typed announcements are spoken aloud.
 @MainActor
 @Observable
@@ -44,7 +44,7 @@ public final class IntercomHub: IntercomService {
 
     // MARK: IntercomService
 
-    /// Room names of the household's HomePads.
+    /// Room names of the household's Airlie Homes.
     public var peers: [String] { link.homePads.map(\.name) }
 
     public func announce(text: String, audio: Data?, to peer: String?) async throws {
@@ -137,14 +137,14 @@ public final class IntercomHub: IntercomService {
         if case .device(let id) = target { peerID = id }
         if peerID == nil, link.household == nil { throw PeerLinkError.notPaired }
         if try await link.send(message, toHomePad: peerID).isEmpty {
-            throw PeerLinkError.peerUnavailable("No other HomePad")
+            throw PeerLinkError.peerUnavailable("No other Airlie Home")
         }
     }
 
     private func name(of target: IntercomTarget) -> String {
         switch target {
         case .everyone: "Everywhere"
-        case .device(let id): link.peer(id)?.name ?? "HomePad"
+        case .device(let id): link.peer(id)?.name ?? "Airlie Home"
         }
     }
 

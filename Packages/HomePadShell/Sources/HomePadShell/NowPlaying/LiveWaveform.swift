@@ -6,7 +6,7 @@ import UIKit
 /// The Now Playing pill's waveform: four bars that move while music plays.
 ///
 /// Nothing here hears the music. Apple Music plays in Apple's own process and
-/// Music Assistant plays on speakers elsewhere, so HomePad gets no samples,
+/// Music Assistant plays on speakers elsewhere, so Airlie Home gets no samples,
 /// and reading the microphone instead tracked the room, not the song. The bars
 /// keep their own rhythms, like the playing indicator in Apple's Music app.
 ///

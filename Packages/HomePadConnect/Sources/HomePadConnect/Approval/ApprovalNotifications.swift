@@ -14,14 +14,14 @@ protocol ApprovalNotifying {
 ///
 /// This reaches the phone only while the app still runs, such as just after
 /// it went to the background. A closed or suspended app has no session, so
-/// the HomePad cannot reach it without push notifications (APNs).
+/// the Airlie Home cannot reach it without push notifications (APNs).
 struct ApprovalNotifications: ApprovalNotifying {
     func show(_ prompt: ApprovalResponder.Prompt) {
         guard UIApplication.shared.applicationState != .active else { return }
         let request = prompt.request
         let content = UNMutableNotificationContent()
         content.title = "Unlock \(request.appTitle) on \(request.homePadName)?"
-        content.body = "Open HomePad to approve with Face ID or your passcode."
+        content.body = "Open Airlie Home to approve with Face ID or your passcode."
         content.sound = .default
         content.interruptionLevel = .timeSensitive
         content.threadIdentifier = "homepad.approvals"

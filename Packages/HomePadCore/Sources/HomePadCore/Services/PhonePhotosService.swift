@@ -1,7 +1,7 @@
 import Foundation
 
 /// The recognized person's own iPhone photo library, read on their phone and
-/// sent to this HomePad over the local peer link. The Connect module installs
+/// sent to this Airlie Home over the local peer link. The Connect module installs
 /// the real service and the Personal module's Photos app shows it.
 ///
 /// `library` is nil unless a member is recognized here (not just picked in
@@ -10,7 +10,7 @@ import Foundation
 /// person stops being recognized.
 @MainActor
 public protocol PhonePhotosService: AnyObject {
-    /// The library of the person at the HomePad, or nil.
+    /// The library of the person at the Airlie Home, or nil.
     var library: PhoneLibrary? { get }
 
     /// The photos of one of the library's albums, newest first. Empty when
@@ -25,9 +25,9 @@ public protocol PhonePhotosService: AnyObject {
     func fullImage(of photo: PhonePhoto.ID) async -> Data?
 }
 
-/// A person's phone library as one HomePad sees it during a visit.
+/// A person's phone library as one Airlie Home sees it during a visit.
 public struct PhoneLibrary: Equatable, Sendable {
-    /// Whose phone it is. Always the member recognized at the HomePad.
+    /// Whose phone it is. Always the member recognized at the Airlie Home.
     public var memberID: UUID
     /// The phone's name, such as "Kyle's iPhone".
     public var deviceName: String

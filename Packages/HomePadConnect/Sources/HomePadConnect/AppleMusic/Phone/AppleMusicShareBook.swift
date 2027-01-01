@@ -1,18 +1,18 @@
 import Foundation
 
-/// On a phone: which HomePad may receive the person's Music User Token. A
+/// On a phone: which Airlie Home may receive the person's Music User Token. A
 /// pure state machine with no sockets or MusicKit, so every rule is unit tested.
 ///
-/// The phone sends a fresh nonce, and the token goes only to the HomePad that
+/// The phone sends a fresh nonce, and the token goes only to the Airlie Home that
 /// signs it with the key the phone kept when it linked, on the session that
 /// signature came in on, for the member the phone is linked to there. Another
-/// household device can say it is the HomePad, but it cannot make that signature.
+/// household device can say it is the Airlie Home, but it cannot make that signature.
 struct AppleMusicShareBook {
-    /// What the phone knows about the HomePad that answers.
+    /// What the phone knows about the Airlie Home that answers.
     struct HomePadTrust {
-        /// The member this phone is linked to on that HomePad.
+        /// The member this phone is linked to on that Airlie Home.
         var linkedMemberID: UUID?
-        /// The HomePad's public key, kept when the phone linked.
+        /// The Airlie Home's public key, kept when the phone linked.
         var homePadKey: Data?
     }
 
@@ -25,7 +25,7 @@ struct AppleMusicShareBook {
 
     private var pending: [UUID: Pending] = [:]
 
-    /// A share request for one HomePad, with a fresh nonce.
+    /// A share request for one Airlie Home, with a fresh nonce.
     mutating func begin(homePadID: String, memberID: UUID, now: Date) -> MusicShareRequest {
         prune(now: now)
         let request = MusicShareRequest(memberID: memberID)
@@ -33,12 +33,12 @@ struct AppleMusicShareBook {
         return request
     }
 
-    /// Checks the HomePad's proof. Returns the member the token is for. Each
-    /// request is answered once, by the HomePad it was sent to, within its lifetime.
+    /// Checks the Airlie Home's proof. Returns the member the token is for. Each
+    /// request is answered once, by the Airlie Home it was sent to, within its lifetime.
     mutating func verify(_ proof: MusicShareProof, from homePadID: String, phoneID: String, trust: HomePadTrust,
                          now: Date) -> Result<UUID, MusicShareRefusal> {
         prune(now: now)
-        // A proof from another device leaves the request open for the real HomePad.
+        // A proof from another device leaves the request open for the real Airlie Home.
         guard let request = pending[proof.requestID], request.homePadID == homePadID else { return .failure(.expired) }
         pending[proof.requestID] = nil
         // The link may have changed while the request was out.
@@ -55,7 +55,7 @@ struct AppleMusicShareBook {
         pending[requestID] = nil
     }
 
-    /// True while a request to that HomePad waits for its proof.
+    /// True while a request to that Airlie Home waits for its proof.
     func isWaiting(for homePadID: String, now: Date) -> Bool {
         pending.values.contains { $0.homePadID == homePadID && now.timeIntervalSince($0.issuedAt) < AppleMusicLinkPolicy.proofLifetime }
     }

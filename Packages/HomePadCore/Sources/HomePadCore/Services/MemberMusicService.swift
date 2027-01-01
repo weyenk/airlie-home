@@ -4,15 +4,15 @@ import Foundation
 ///
 /// The iPad plays Apple Music only through its own Apple Account, and an app
 /// cannot sign in to another one. What a member can bring is a Music User
-/// Token, made by MusicKit on their own iPhone and handed to this HomePad over
-/// the encrypted peer link. With it the HomePad reads that person's library,
+/// Token, made by MusicKit on their own iPhone and handed to this Airlie Home over
+/// the encrypted peer link. With it the Airlie Home reads that person's library,
 /// recently played and recommendations from the Apple Music API. Playback
 /// still goes through the iPad's own account.
 ///
 /// The Connect module installs the real service and the Audio module reads it.
 @MainActor
 public protocol MemberMusicService: AnyObject {
-    /// Members whose Apple Music is linked on this HomePad, by member ID. Nothing secret.
+    /// Members whose Apple Music is linked on this Airlie Home, by member ID. Nothing secret.
     var links: [UUID: MemberMusicLink] { get }
 
     /// The member's Music User Token, nil when there is none. It is a secret:
@@ -24,7 +24,7 @@ public protocol MemberMusicService: AnyObject {
     func tokenRejected(for member: UUID)
 }
 
-/// What a HomePad knows about one member's linked Apple Music.
+/// What an Airlie Home knows about one member's linked Apple Music.
 public struct MemberMusicLink: Codable, Equatable, Sendable {
     /// The peer link ID of the phone that sent the token.
     public var deviceID: String

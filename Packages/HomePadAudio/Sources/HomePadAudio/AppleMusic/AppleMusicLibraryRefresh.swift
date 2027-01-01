@@ -3,7 +3,7 @@ import HomePadCore
 
 /// The Music library background task. Library's lists load the first time
 /// they are shown and were never read again, so an album added on an iPhone
-/// stayed missing until HomePad restarted. Loading every list while nobody
+/// stayed missing until Airlie Home restarted. Loading every list while nobody
 /// uses the screen keeps them current and opens Library at once.
 @MainActor
 enum AppleMusicLibraryRefresh {

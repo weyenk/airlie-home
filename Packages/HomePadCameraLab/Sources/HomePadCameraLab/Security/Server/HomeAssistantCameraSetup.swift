@@ -16,7 +16,7 @@ struct HomeAssistantCameraSetup: Equatable {
     /// Field and value pairs in the order Home Assistant's form asks for them.
     var fields: [(label: String, value: String)] {
         [
-            ("Name", "HomePad Camera"),
+            ("Name", "Airlie Home Camera"),
             ("MJPEG URL", streamURL ?? "Connect to Wi-Fi first"),
             ("Still Image URL", snapshotURL ?? "Connect to Wi-Fi first"),
             ("Username", "Leave empty"),

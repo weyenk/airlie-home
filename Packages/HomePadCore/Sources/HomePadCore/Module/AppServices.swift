@@ -50,17 +50,17 @@ public final class AppServices {
     public let appState: AppStateStore
     public let keychain: KeychainStore
     public let capture: CaptureCoordinator
-    /// What each widget stack remembers while HomePad runs: the widget the
+    /// What each widget stack remembers while Airlie Home runs: the widget the
     /// person flipped to and what Smart Rotate shows. The Home Screen and the
     /// faces share it, so a stack drawn in two places shows the same widget.
     public let widgetStacks = WidgetStackMemory()
-    /// How many other HomePads share the household's setup with this one, as
-    /// Settings > Devices & Sharing counts them ("Synced with 2 HomePads").
-    /// Owned by Connect. Zero on a HomePad on its own, which shows no Same on
-    /// All HomePads switch on Edit Widget.
+    /// How many other Airlie Homes share the household's setup with this one, as
+    /// Settings > Devices & Sharing counts them ("Synced with 2 Airlie Homes").
+    /// Owned by Connect. Zero on an Airlie Home on its own, which shows no Same on
+    /// All Airlie Homes switch on Edit Widget.
     public var homePadsSharingSetup = 0
     /// Tasks modules run while nobody needs the screen, and in the background.
-    /// The shell starts and drives it on the iPad that shows HomePad.
+    /// The shell starts and drives it on the iPad that shows Airlie Home.
     public let backgroundWork: BackgroundWork
     #if os(iOS)
     public let audioSession: AudioSessionCoordinator

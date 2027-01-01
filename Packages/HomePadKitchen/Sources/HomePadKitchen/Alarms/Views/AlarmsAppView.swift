@@ -28,7 +28,7 @@ struct AlarmsAppView: View {
                 }
             } else {
                 EmptyStateView("Alarms Are Personal",
-                               message: "Look at the screen so HomePad recognizes you, and your alarms show here.",
+                               message: "Look at the screen so Airlie Home recognizes you, and your alarms show here.",
                                systemImage: "person.crop.circle.badge.questionmark")
             }
         }

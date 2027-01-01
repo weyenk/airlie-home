@@ -2,7 +2,7 @@ import HomePadUI
 import SwiftUI
 
 /// The battery's charge in the top right corner, where the iPadOS status bar
-/// shows it, since HomePad hides the status bar. Small and above the people
+/// shows it, since Airlie Home hides the status bar. Small and above the people
 /// button, on every screen but the sleeping one. Hidden where the battery
 /// level is unknown (the simulator).
 struct BatteryIndicator: View {

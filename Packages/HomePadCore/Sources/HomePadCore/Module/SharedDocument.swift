@@ -36,23 +36,23 @@ public enum SharedDocumentOwner: Hashable, Sendable {
 /// What a module reads for one shared document on this iPad.
 public enum SharedDocumentValue: Equatable, Sendable {
     /// Nothing saved, so the default shows. When the document was shared
-    /// before, this spreads to the other HomePads as a deletion.
+    /// before, this spreads to the other Airlie Homes as a deletion.
     case none
-    /// What every HomePad in the household shows.
+    /// What every Airlie Home in the household shows.
     case content(JSONValue)
     /// Saved, but it belongs to this iPad for now, such as a wallpaper photo
     /// from this iPad's library. Nothing is shared, and a change made on
-    /// another HomePad still applies here.
+    /// another Airlie Home still applies here.
     case onlyThisHomePad
 }
 
 /// A piece of the household's setup that a module shares with the other
-/// HomePads in the household, such as each person's Home Screen or saved
+/// Airlie Homes in the household, such as each person's Home Screen or saved
 /// faces. Connect carries the documents over the peer link, versions them and
 /// resolves conflicts. The module only says how to read and apply one.
 ///
 /// Rules a descriptor keeps:
-/// - `read` returns only what every HomePad should show. What belongs to one
+/// - `read` returns only what every Airlie Home should show. What belongs to one
 ///   iPad (a photo from its library, its screen, its hardware) stays out.
 /// - Reading right after applying returns what was applied, so a document
 ///   that arrives is never sent back as a change of this iPad's own.
@@ -74,7 +74,7 @@ public struct SharedDocumentDescriptor: Identifiable {
     public let owners: Owners
     /// The document as this iPad has it now.
     public let read: @MainActor (SharedDocumentOwner) -> SharedDocumentValue
-    /// Shows a document from another HomePad. Nil content means it was
+    /// Shows a document from another Airlie Home. Nil content means it was
     /// deleted there, and this iPad goes back to the default.
     public let apply: @MainActor (SharedDocumentOwner, JSONValue?) -> Void
 

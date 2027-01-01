@@ -6,11 +6,11 @@ Everything below builds, passes its unit tests, and was checked in the iPad simu
 
 1. **Install** with `make device DEVICE=<id>` (see the README). Confirm the app launches into onboarding.
 2. **Onboarding**: name the household, add yourself as an admin, then skip or fill the rest.
-3. **AI**: Settings > AI Assistant. Add one API key, tap Test, then pull down from the top and ask "what's the weather". Try "Hey HomePad".
+3. **AI**: Settings > AI Assistant. Add one API key, tap Test, then pull down from the top and ask "what's the weather". Try "Hey Airlie Home".
 4. **Home Assistant**: Settings > Smart Home. Your instance should appear under Discovered. Paste a long-lived token. Check that the Home app fills with rooms and that a light toggles.
 5. **AirPlay**: play a radio station in Music, then pick a HomePod with the AirPlay button. Try two HomePods at once. Then turn on "Keep Microphone On" and confirm the wake word still works with one speaker.
 6. **Presence**: Settings > Presence & Privacy > Live Status. Walk toward and away from the iPad. Distance and proximity should follow, including with the lights off. Then enroll your face and check that "Hello, <name>" appears when you walk up.
-7. **Kiosk**: turn on Guided Access, triple-click inside HomePad, and leave it for an hour. Check that the screen dims, that night mode turns red after dark, and that it wakes when you approach.
+7. **Kiosk**: turn on Guided Access, triple-click inside Airlie Home, and leave it for an hour. Check that the screen dims, that night mode turns red after dark, and that it wakes when you approach.
 
 ## By area
 
@@ -35,7 +35,7 @@ Everything below builds, passes its unit tests, and was checked in the iPad simu
 ### Assistant
 - Speech recognition accuracy, end-of-speech timing, and the first-use speech model download.
 - Wake phrase false triggers and power use.
-- Saying "stop" over HomePad's own voice.
+- Saying "stop" over Airlie Home's own voice.
 - Handoffs between speaking, listening and AirPlay music.
 - Personal Voice, Apple Intelligence on supported iPads, and every cloud provider with a real key.
 - AirPods nod and shake to confirm unlocking.
@@ -47,7 +47,7 @@ Everything below builds, passes its unit tests, and was checked in the iPad simu
 
 ### Audio
 - Multi-room AirPlay 2 with first and second generation HomePods, HomePod minis and Sonos.
-- Apple Music following HomePad's AirPlay route. Requires turning on MusicKit for `com.kruswicki.homepad` in the Developer portal first.
+- Apple Music following Airlie Home's AirPlay route. Requires turning on MusicKit for `com.kruswicki.homepad` in the Developer portal first.
 - Sleep sounds to AirPods and AirPlay, and their behavior when AirPods disconnect.
 - Shazam from the shared microphone.
 - Playing on a HomePod or Sonos through Music Assistant.
@@ -62,7 +62,7 @@ Everything below builds, passes its unit tests, and was checked in the iPad simu
 - 24 hours on the stand: heat and battery.
 
 ### Kitchen
-- AlarmKit: timers ring with HomePad in the background or the iPad locked, and stop from the Lock Screen.
+- AlarmKit: timers ring with Airlie Home in the background or the iPad locked, and stop from the Lock Screen.
 - Live Activities on iPad and on the iPhone companion.
 - The timer chime while music plays to AirPlay speakers.
 - Importing from real recipe sites.
@@ -80,20 +80,20 @@ Everything below builds, passes its unit tests, and was checked in the iPad simu
 - Long-running timelapse.
 
 ### Across devices
-- Pairing a HomePad and an iPhone with the 6-digit code, then intercom both ways.
+- Pairing an Airlie Home and an iPhone with the 6-digit code, then intercom both ways.
 - Handoff of a recipe to the iPhone or Mac.
 - Family Board sync over iCloud.
-- Siri phrases ("Ask HomePad ...", "Run Good Night with HomePad").
-- The Send to HomePad share extension from Safari on iPhone.
+- Siri phrases ("Ask Airlie Home ...", "Run Good Night with Airlie Home").
+- The Send to Airlie Home share extension from Safari on iPhone.
 - The Apple Watch app: install, microphone permission, intercom.
 - Doorbell and smoke alerts on the iPhone.
-- Two HomePads sharing their setup: after both update, the one installed first keeps its people, Home Screens and faces, and the other matches its people by name. On the second, a matched person is still recognized, and their Messages and alarms are still theirs. Settings > Devices & Sharing says "Synced with 1 HomePad" on both.
-- A Home Screen edit, a widget added to a face, and a swipe to another face on one HomePad show on the other within a few seconds. A photo wallpaper stays where it was picked. Turn one HomePad off, edit on the other, turn it back on, and it catches up.
+- Two Airlie Homes sharing their setup: after both update, the one installed first keeps its people, Home Screens and faces, and the other matches its people by name. On the second, a matched person is still recognized, and their Messages and alarms are still theirs. Settings > Devices & Sharing says "Synced with 1 Airlie Home" on both.
+- A Home Screen edit, a widget added to a face, and a swipe to another face on one Airlie Home show on the other within a few seconds. A photo wallpaper stays where it was picked. Turn one Airlie Home off, edit on the other, turn it back on, and it catches up.
 
 ## Known limits (by design or by iOS)
 
-- iOS does not let apps choose an AirPlay speaker silently, so HomePad shows the system picker.
+- iOS does not let apps choose an AirPlay speaker silently, so Airlie Home shows the system picker.
 - AirPlay 2 multi-room needs an audio mode without the microphone. While music plays to several speakers, the wake word pauses. Pull down from the top to talk instead, or turn on "Keep Microphone On" to use one speaker.
-- Security Camera and every camera feature run only while HomePad is on screen. Guided Access keeps it there.
+- Security Camera and every camera feature run only while Airlie Home is on screen. Guided Access keeps it there.
 - Face recognition uses Vision feature prints, because iOS has no face identity API. It is good enough to switch Home Screens, but it is not Face ID. The Use Face ID fallback stays available.
 - Pairing codes are 6 digits, valid for three minutes, and five wrong guesses close the window. Someone on the network guessing gets about a 1 in 200,000 chance, so open the pairing window only while you pair.

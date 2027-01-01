@@ -3,7 +3,7 @@ import HomePadCore
 
 /// The music source choice: This iPad, Music Assistant or Spotify.
 extension AudioMediaService {
-    /// What the person picked: their own choice while they use HomePad, else the household's.
+    /// What the person picked: their own choice while they use Airlie Home, else the household's.
     var preferredMusicSource: MusicSource {
         if let member = services.household.activeMember,
            let raw = member.preferences[AudioSettings.musicSourcePreference]?.stringValue,
@@ -15,7 +15,7 @@ extension AudioMediaService {
 
     /// The source in use. Music Assistant only counts while Home Assistant has it
     /// running, and Spotify while it is turned on in Settings with an account
-    /// for whoever uses HomePad (`SpotifyService.isOffered`), so HomePad falls
+    /// for whoever uses Airlie Home (`SpotifyService.isOffered`), so Airlie Home falls
     /// back to This iPad on its own.
     var musicSource: MusicSource {
         switch preferredMusicSource {
@@ -39,7 +39,7 @@ extension AudioMediaService {
     /// The switch shows only when there is a choice to make.
     var canChooseMusicSource: Bool { availableMusicSources.count > 1 }
 
-    /// Remembers the choice for the person using HomePad, or for the household when nobody is recognized.
+    /// Remembers the choice for the person using Airlie Home, or for the household when nobody is recognized.
     func setMusicSource(_ source: MusicSource) {
         if var member = services.household.activeMember {
             member.preferences[AudioSettings.musicSourcePreference] = .string(source.rawValue)

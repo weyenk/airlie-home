@@ -1,6 +1,6 @@
 import Foundation
 
-/// What a scanned QR code means. HomePad only displays these. It never joins
+/// What a scanned QR code means. Airlie Home only displays these. It never joins
 /// networks or pairs accessories by itself.
 enum QRPayload: Equatable {
     case wifi(WiFiNetwork)

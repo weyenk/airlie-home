@@ -1,7 +1,7 @@
 import Foundation
 import HomePadCore
 
-/// What a HomePad keeps of one person's phone calendars and lists between
+/// What an Airlie Home keeps of one person's phone calendars and lists between
 /// visits, so they show the moment the person is recognized and while their
 /// phone is asleep, and the changes made here that the phone has not saved yet.
 struct PhoneCalendarsIndex: Codable, Equatable, Sendable {
@@ -14,7 +14,7 @@ struct PhoneCalendarsIndex: Codable, Equatable, Sendable {
     var lists: [PhoneCalendar] = []
     var reminders: [PhoneReminder] = []
     var remindersFetchedAt: Date?
-    /// Changes made on this HomePad, oldest first, until the phone saved them.
+    /// Changes made on this Airlie Home, oldest first, until the phone saved them.
     var outbox: [PhoneCalendarWrite] = []
 
     /// Keeps only the calendars and lists the phone still shares, with their
@@ -37,7 +37,7 @@ struct PhoneCalendarsIndex: Codable, Equatable, Sendable {
     }
 }
 
-/// A change made on the HomePad to a person's phone calendar or list,
+/// A change made on the Airlie Home to a person's phone calendar or list,
 /// kept until the phone saved it or the person discards it.
 struct PhoneCalendarWrite: Codable, Equatable, Identifiable, Sendable {
     /// The change's ID, the same the phone saves it under.
@@ -69,7 +69,7 @@ struct PhoneCalendarWrite: Codable, Equatable, Identifiable, Sendable {
     }
 }
 
-/// On a HomePad: each person's phone calendars, sealed per member
+/// On an Airlie Home: each person's phone calendars, sealed per member
 /// (`SealedMemberFiles`), in one index file with its own key, apart from
 /// their photos.
 struct PhoneCalendarsCache: Sendable {

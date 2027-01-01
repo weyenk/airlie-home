@@ -3,7 +3,7 @@ import HomePadCore
 import os
 import WebRTC
 
-/// WebRTC's sound, in and out, through HomePad's own audio instead of WebRTC's.
+/// WebRTC's sound, in and out, through Airlie Home's own audio instead of WebRTC's.
 ///
 /// WebRTC's built-in device opens a voice processing I/O unit and sets the audio
 /// session itself. That would take the one microphone input from `MicrophoneHub`

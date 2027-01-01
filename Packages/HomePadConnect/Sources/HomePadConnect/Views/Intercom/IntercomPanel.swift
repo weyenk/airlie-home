@@ -3,8 +3,8 @@ import HomePadUI
 import SwiftUI
 
 /// Push to talk, a room picker and a typed announcement field. Used by the
-/// HomePad Intercom app and the iPhone and Mac companion. It reopens on the
-/// room it was set to, or Everywhere once that HomePad is out of reach.
+/// Airlie Home Intercom app and the iPhone and Mac companion. It reopens on the
+/// room it was set to, or Everywhere once that Airlie Home is out of reach.
 struct IntercomPanel: View {
     @Environment(AppServices.self) private var services
     @Environment(ConnectRuntime.self) private var connect
@@ -32,7 +32,7 @@ struct IntercomPanel: View {
             + connect.link.homePads.map { .init(id: .device(id: $0.id), title: $0.name, systemImage: "speaker.wave.2.fill") }
     }
 
-    /// The room picked last while that HomePad is reachable, otherwise Everywhere.
+    /// The room picked last while that Airlie Home is reachable, otherwise Everywhere.
     private var target: IntercomTarget {
         savedTarget.reachable(among: connect.link.homePads.map(\.id))
     }

@@ -77,7 +77,7 @@ enum AudioError: LocalizedError, Equatable {
     var errorDescription: String? {
         switch self {
         case .musicNotAuthorized:
-            "HomePad needs permission to use Apple Music. Open the Music app on HomePad to allow it."
+            "Airlie Home needs permission to use Apple Music. Open the Music app on Airlie Home to allow it."
         case .noSubscription:
             "Playing songs from the catalog needs an Apple Music subscription."
         case .nothingFound(let query):
@@ -91,7 +91,7 @@ enum AudioError: LocalizedError, Equatable {
         case .microphoneUnavailable(let reason):
             reason
         case .microphoneDenied:
-            "HomePad doesn't have microphone access. Turn it on in Settings to identify songs."
+            "Airlie Home doesn't have microphone access. Turn it on in Settings to identify songs."
         case .invalidStreamURL:
             "That doesn't look like a stream address. Use a link that starts with http or https."
         case .recognitionFailed(let reason):

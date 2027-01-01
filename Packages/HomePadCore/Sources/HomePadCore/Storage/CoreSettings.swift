@@ -19,10 +19,10 @@ public enum CoreSettings {
 
     // Assistant.
     public static let wakeWordEnabled = SettingKey<Bool>("core.assistant.wakeWord", default: true)
-    public static let wakePhrase = SettingKey<String>("core.assistant.wakePhrase", default: "Hey HomePad", syncsWithICloud: true)
+    public static let wakePhrase = SettingKey<String>("core.assistant.wakePhrase", default: "Hey Airlie Home", syncsWithICloud: true)
 
     // Display and kiosk.
-    /// The kind of the household's current face. Each HomePad sets it from the
+    /// The kind of the household's current face. Each Airlie Home sets it from the
     /// faces the household shares (the Faces module), so it is not synced itself.
     public static let defaultFaceID = SettingKey<String>("core.display.defaultFace", default: "faces.modular")
     public static let nightModeAutomatic = SettingKey<Bool>("core.display.nightModeAuto", default: true)
@@ -33,7 +33,7 @@ public enum CoreSettings {
 
     // Household identity for the local-network peer link (intercom, sharing).
     public static let householdName = SettingKey<String>("core.household.name", default: "Home", syncsWithICloud: true)
-    /// Seconds HomePad stays in a person's profile after it last detected them
+    /// Seconds Airlie Home stays in a person's profile after it last detected them
     /// (`MemberSession`). Set in Settings > Presence & Privacy.
     public static let signOutAfter = SettingKey<Double>("core.household.signOutAfter", default: 30)
     /// The choices Settings offers for `signOutAfter`.

@@ -1,8 +1,8 @@
 import SwiftUI
 
 extension View {
-    /// Watches a HomePad's music while this view is on screen and the app is in
-    /// the foreground, so the HomePad pushes every change only while someone looks.
+    /// Watches an Airlie Home's music while this view is on screen and the app is in
+    /// the foreground, so the Airlie Home pushes every change only while someone looks.
     func watchesMusic(of peerID: String) -> some View {
         modifier(MusicWatchModifier(peerID: peerID))
     }

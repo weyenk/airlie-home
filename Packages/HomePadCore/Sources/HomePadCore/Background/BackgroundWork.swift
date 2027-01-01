@@ -1,14 +1,14 @@
 import Foundation
 import Observation
 
-/// Background work: tasks modules register, which HomePad runs while it is on
+/// Background work: tasks modules register, which Airlie Home runs while it is on
 /// screen and nobody needs it, and in the launches iOS gives it in the
-/// background. HomePad runs as a kiosk all day, so most of its background work
+/// background. Airlie Home runs as a kiosk all day, so most of its background work
 /// happens while the app is in front but the screen is idle.
 ///
 /// Modules register tasks in `register` (`register(_:)`) and ask for an early
 /// run when something changed (`requestRun(_:reason:)`). Nothing runs until
-/// a host starts it: the shell does on the iPad that shows HomePad
+/// a host starts it: the shell does on the iPad that shows Airlie Home
 /// (`start()`), and reports what the iPad is doing every second
 /// (`update(_:)`), so the companions on iPhone and Mac never run any.
 ///

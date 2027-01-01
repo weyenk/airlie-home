@@ -29,7 +29,7 @@ final class TimelapseController {
     var interval: TimelapseInterval { services.settings[CameraLabSettings.timelapseInterval] }
     var albumName: String { services.settings[CameraLabSettings.timelapseAlbum] }
 
-    /// Resumes a timelapse that was running when HomePad last quit.
+    /// Resumes a timelapse that was running when Airlie Home last quit.
     func restoreIfNeeded() {
         guard services.settings[CameraLabSettings.timelapseRunning], PhotoAlbumLibrary.hasAccess else { return }
         begin()

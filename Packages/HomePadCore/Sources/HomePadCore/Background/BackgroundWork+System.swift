@@ -3,7 +3,7 @@ import BackgroundTasks
 import Foundation
 import UIKit
 
-/// The launches iOS gives HomePad while it is in the background, through
+/// The launches iOS gives Airlie Home while it is in the background, through
 /// `BGTaskScheduler`. There are two identifiers, not one per task, so the
 /// Info.plist list stays fixed as modules add tasks: each launch runs every
 /// due task that allows that kind of launch, one after another.
@@ -26,7 +26,7 @@ public extension BackgroundWork {
     }
 
     /// Asks iOS for the next launches, from the soonest due task of each
-    /// kind. The shell calls it as HomePad leaves the screen, and each launch
+    /// kind. The shell calls it as Airlie Home leaves the screen, and each launch
     /// asks again when it ends. iOS decides when they actually come.
     func scheduleSystemLaunches() {
         guard let bundleID = Bundle.main.bundleIdentifier else { return }
@@ -39,7 +39,7 @@ public extension BackgroundWork {
         if let date = soonestRun(allowing: .processing) {
             let request = BGProcessingTaskRequest(identifier: bundleID + Self.processingSuffix)
             request.earliestBeginDate = date
-            // Every task HomePad has reads from the network: iCloud photos, calendars, weather, music.
+            // Every task Airlie Home has reads from the network: iCloud photos, calendars, weather, music.
             request.requiresNetworkConnectivity = true
             request.requiresExternalPower = tasks.contains { $0.systemLaunches.contains(.processing) && $0.conditions.contains(.onPower) }
             submit(request, to: scheduler)

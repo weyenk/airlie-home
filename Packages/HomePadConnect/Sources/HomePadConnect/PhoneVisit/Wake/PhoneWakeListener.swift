@@ -2,7 +2,7 @@ import CoreBluetooth
 import Foundation
 import HomePadCore
 
-/// On a phone: stays connected over Bluetooth to the HomePads nearby that
+/// On a phone: stays connected over Bluetooth to the Airlie Homes nearby that
 /// offer `ProximityWake.service`, and wakes the app when one notifies `wake`.
 ///
 /// The central manager has a restore identifier, so iOS keeps scanning and
@@ -17,11 +17,11 @@ final class PhoneWakeListener: NSObject, WakeListening {
 
     private var central: CBCentralManager?
     private var tags: [Data] = []
-    /// HomePads found or restored, by Core Bluetooth's identifier.
+    /// Airlie Homes found or restored, by Core Bluetooth's identifier.
     private var peripherals: [UUID: CBPeripheral] = [:]
-    /// Each HomePad's `hello`, once found, so new tags reach it.
+    /// Each Airlie Home's `hello`, once found, so new tags reach it.
     private var helloCharacteristics: [UUID: CBCharacteristic] = [:]
-    /// A HomePad's address changes now and then, so the same iPad can turn up
+    /// An Airlie Home's address changes now and then, so the same iPad can turn up
     /// under a new identifier. Old ones are let go past this many.
     private let maxPeripherals = 8
     private let log = Log.make("PhoneVisit")
@@ -51,8 +51,8 @@ final class PhoneWakeListener: NSObject, WakeListening {
         self.central = nil
     }
 
-    /// Scans for HomePads and keeps a connection waiting for each one known.
-    /// A waiting connection never times out, so a HomePad that comes back in
+    /// Scans for Airlie Homes and keeps a connection waiting for each one known.
+    /// A waiting connection never times out, so an Airlie Home that comes back in
     /// range connects by itself.
     private func resume() {
         guard let central, central.state == .poweredOn else { return }
@@ -86,11 +86,11 @@ final class PhoneWakeListener: NSObject, WakeListening {
             problem = nil
             resume()
         case .unauthorized:
-            problem = "Allow Bluetooth for HomePad in Settings, so your HomePad can wake it."
+            problem = "Allow Bluetooth for Airlie Home in Settings, so your Airlie Home can wake it."
         case .poweredOff:
-            problem = "Turn on Bluetooth so your HomePad can reach this iPhone when HomePad is closed."
+            problem = "Turn on Bluetooth so your Airlie Home can reach this iPhone when Airlie Home is closed."
         case .unsupported:
-            problem = "This device has no Bluetooth, so your HomePad reaches it only while HomePad is open."
+            problem = "This device has no Bluetooth, so your Airlie Home reaches it only while Airlie Home is open."
         default:
             break
         }
@@ -107,7 +107,7 @@ extension PhoneWakeListener: CBCentralManagerDelegate {
         MainActor.assumeIsolated {
             let restored = dict[CBCentralManagerRestoredStatePeripheralsKey] as? [CBPeripheral] ?? []
             restored.forEach(adopt)
-            log.info("Restored \(restored.count) HomePad connections")
+            log.info("Restored \(restored.count) Airlie Home connections")
         }
     }
 
@@ -135,8 +135,8 @@ extension PhoneWakeListener: CBCentralManagerDelegate {
         MainActor.assumeIsolated { reconnect(peripheral) }
     }
 
-    /// Waits for the HomePad to come back, and scans again in case it comes
-    /// back under a new address. A scan reports each HomePad once.
+    /// Waits for the Airlie Home to come back, and scans again in case it comes
+    /// back under a new address. A scan reports each Airlie Home once.
     private func reconnect(_ peripheral: CBPeripheral) {
         helloCharacteristics[peripheral.identifier] = nil
         guard let central, central.state == .poweredOn, peripherals[peripheral.identifier] != nil else { return }

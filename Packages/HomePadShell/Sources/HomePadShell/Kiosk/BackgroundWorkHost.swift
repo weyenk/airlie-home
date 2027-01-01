@@ -4,8 +4,8 @@ import HomePadUI
 import UIKit
 
 /// The shell hosts background work (`AppServices.backgroundWork`) on the iPad
-/// that shows HomePad: it starts it, reports what the iPad is doing on every
-/// kiosk tick, and asks iOS for background launches as HomePad leaves the screen.
+/// that shows Airlie Home: it starts it, reports what the iPad is doing on every
+/// kiosk tick, and asks iOS for background launches as Airlie Home leaves the screen.
 @MainActor
 enum BackgroundWorkHost {
     /// True on the iPad that runs the shell. The iPhone and Mac companions run

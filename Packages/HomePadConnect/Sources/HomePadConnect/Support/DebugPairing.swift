@@ -4,15 +4,15 @@ import Foundation
 /// Pairs two simulators through the real pairing flow, with no typing. Debug
 /// builds only, and only with a launch argument on each side:
 ///
-///     -ConnectPairingCode 123456   on the HomePad: shows this code at launch
-///     -ConnectJoinCode 123456      on an iPhone, or a second HomePad: joins the first HomePad showing a code
-///     -ConnectJoinHomePad Kitchen  with -ConnectJoinCode: joins only the HomePad of that room,
+///     -ConnectPairingCode 123456   on the Airlie Home: shows this code at launch
+///     -ConnectJoinCode 123456      on an iPhone, or a second Airlie Home: joins the first Airlie Home showing a code
+///     -ConnectJoinHomePad Kitchen  with -ConnectJoinCode: joins only the Airlie Home of that room,
 ///                                  so simulators of other checkouts on this Mac, on the same network, are left alone
 ///
 /// One simulator can also act as if it shared its setup, to see what that
-/// shows, such as Same on All HomePads on Edit Widget:
+/// shows, such as Same on All Airlie Homes on Edit Widget:
 ///
-///     -ConnectDemoSyncedHomePads 2 on the HomePad: counts as synced with that many HomePads
+///     -ConnectDemoSyncedHomePads 2 on the Airlie Home: counts as synced with that many Airlie Homes
 @MainActor
 enum DebugPairing {
     static func start(_ runtime: ConnectRuntime) {
@@ -33,7 +33,7 @@ enum DebugPairing {
         }
     }
 
-    /// Waits up to a minute for a HomePad that shows a code, then joins it.
+    /// Waits up to a minute for an Airlie Home that shows a code, then joins it.
     private static func join(_ link: PeerLink, code: String) async {
         let room = UserDefaults.standard.string(forKey: "ConnectJoinHomePad")
         for _ in 0..<60 where link.household == nil {

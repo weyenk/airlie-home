@@ -2,7 +2,7 @@ import Foundation
 import HomePadCore
 import Observation
 
-/// HomePad's sensing layer: TrueDepth or front-camera presence, distance,
+/// Airlie Home's sensing layer: TrueDepth or front-camera presence, distance,
 /// gaze, people count, ambient light, recognition, gestures and sounds.
 ///
 /// Installed into `services.presence`. Posts `.presenceChanged` when presence
@@ -75,7 +75,7 @@ public final class LivePresenceService: PresenceService {
 
     // MARK: PresenceService
 
-    /// Starts sensing. Only on a HomePad: a companion iPhone or Mac never runs
+    /// Starts sensing. Only on an Airlie Home: a companion iPhone or Mac never runs
     /// the camera or listens for sounds (`AppRole`).
     public func start() {
         guard !isStarted, AppRole.current == .homePad else { return }

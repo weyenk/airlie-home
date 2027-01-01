@@ -34,7 +34,7 @@ public struct FaceQuery: EntityStringQuery {
         await faces()
     }
 
-    /// The registry's faces on a HomePad. On a companion, faces the HomePads reported.
+    /// The registry's faces on an Airlie Home. On a companion, faces the Airlie Homes reported.
     @MainActor
     private func faces() async -> [FaceEntity] {
         guard let runtime = ConnectRuntime.current else { return [] }
@@ -52,10 +52,10 @@ public struct FaceQuery: EntityStringQuery {
     }
 }
 
-/// "Show the Photos face on HomePad."
+/// "Show the Photos face on Airlie Home."
 public struct SetFaceIntent: AppIntent {
     public static let title: LocalizedStringResource = "Set Face"
-    public static let description = IntentDescription("Switch HomePad to one of its faces.")
+    public static let description = IntentDescription("Switch Airlie Home to one of its faces.")
 
     public init() {}
 

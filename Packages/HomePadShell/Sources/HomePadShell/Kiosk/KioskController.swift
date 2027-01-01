@@ -24,7 +24,7 @@ final class KioskController {
     private(set) var faceProximity: ProximityLevel = .far
     /// Offset to apply to ambient content (burn-in protection).
     private(set) var burnInOffset: CGSize = .zero
-    /// The sun is up where HomePad is, for the Automatic appearance (`Daylight`).
+    /// The sun is up where Airlie Home is, for the Automatic appearance (`Daylight`).
     private(set) var isDaylight = true
     private(set) var isRunning = false
     let health: DeviceHealthMonitor
@@ -141,7 +141,7 @@ final class KioskController {
         brightness.setManual(value, condition: state.condition)
     }
 
-    /// The brightness slider was let go: HomePad's auto-brightness learns the level picked.
+    /// The brightness slider was let go: Airlie Home's auto-brightness learns the level picked.
     func finishManualBrightness() {
         brightness.learnManual(state: state, presence: dependencies.presence?() ?? services.presence.snapshot,
                                settings: services.settings)
@@ -289,7 +289,7 @@ final class KioskController {
     }
 
     /// Critical heat pauses presence sensing (the camera is the biggest heat source
-    /// HomePad controls). It resumes once the iPad cools down.
+    /// Airlie Home controls). It resumes once the iPad cools down.
     private func reactToHeat() {
         if health.thermalState == .critical, !pausedPresenceForHeat, services.presence.isRunning {
             services.presence.stop()

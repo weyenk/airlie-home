@@ -3,23 +3,23 @@ import SwiftUI
 import UIKit
 #endif
 
-/// The one way HomePad asks for a permission: a friendly explanation before
+/// The one way Airlie Home asks for a permission: a friendly explanation before
 /// the system prompt, and a way to the Settings app once someone said no.
 ///
 /// `.page` fills a screen like `EmptyStateView`. `.row` fits in a `Form` section.
 ///
 ///     PermissionPrompt(feature: "Calendar", systemImage: "calendar",
-///                      reason: "See the household's events on this HomePad.",
+///                      reason: "See the household's events on this Airlie Home.",
 ///                      isDenied: calendar.isDenied) { await calendar.requestAccess() }
 ///
 ///     PermissionPrompt("Hear Alarms and Doorbells", message: "Audio is analyzed on this iPad.",
 ///                      systemImage: "mic.fill", state: .ask, style: .row) { await requestMic() }
 public struct PermissionPrompt: View {
-    /// Whether HomePad still has to ask, or the person already said no.
+    /// Whether Airlie Home still has to ask, or the person already said no.
     public enum State: Sendable {
         /// Not asked yet. The button reads "Continue" and runs `request`.
         case ask
-        /// Denied. The button reads "Open Settings" and opens HomePad's page in the Settings app.
+        /// Denied. The button reads "Open Settings" and opens Airlie Home's page in the Settings app.
         case denied
     }
 
@@ -58,7 +58,7 @@ public struct PermissionPrompt: View {
         self.request = request
     }
 
-    /// Builds the standard wording for a feature: "Show Calendar on HomePad"
+    /// Builds the standard wording for a feature: "Show Calendar on Airlie Home"
     /// before asking and "Calendar Access Is Off" after a no.
     ///
     /// - Parameters:
@@ -75,11 +75,11 @@ public struct PermissionPrompt: View {
     ) {
         if isDenied {
             self.init("\(feature) Access Is Off",
-                      message: "\(reason) Turn on access for HomePad in the Settings app, then come back.",
+                      message: "\(reason) Turn on access for Airlie Home in the Settings app, then come back.",
                       systemImage: systemImage, state: .denied, style: style, request: request)
         } else {
-            self.init("Show \(feature) on HomePad",
-                      message: "\(reason) HomePad asks iPadOS for access next.",
+            self.init("Show \(feature) on Airlie Home",
+                      message: "\(reason) Airlie Home asks iPadOS for access next.",
                       systemImage: systemImage, state: .ask, style: style, request: request)
         }
     }

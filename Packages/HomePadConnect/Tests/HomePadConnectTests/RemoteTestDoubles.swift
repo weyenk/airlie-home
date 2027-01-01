@@ -35,7 +35,7 @@ final class RecordingMediaService: MediaSeeking {
     }
 }
 
-/// A phone and a HomePad joined in memory. Every message is encoded and
+/// A phone and an Airlie Home joined in memory. Every message is encoded and
 /// decoded with `MessageCodec` on the way, as on the network, and reaches the
 /// same handlers a sealed session would call. No sockets, no pairing.
 @MainActor
@@ -49,7 +49,7 @@ final class RemoteLoop {
     let music: RemoteMusic
     let pad = PeerDevice(id: "pad-kitchen", name: "Kitchen", kind: .homePad, isConnected: true)
     let phone = PeerDevice(id: "phone-kyle", name: "Kyle's iPhone", kind: .iPhone, isConnected: true)
-    /// What reached the HomePad and the phone, after the wire.
+    /// What reached the Airlie Home and the phone, after the wire.
     private(set) var toPadLog: [PeerMessage] = []
     private(set) var toPhoneLog: [PeerMessage] = []
 
@@ -73,7 +73,7 @@ final class RemoteLoop {
         remote.transmit = { [unowned self] message, _ in await self.toPad(message) }
     }
 
-    /// The HomePad reports its status, as it does when a session opens.
+    /// The Airlie Home reports its status, as it does when a session opens.
     func connect(remoteVersion: Int? = RemoteProtocol.current) throws {
         var status = server.status()
         status.name = pad.name
@@ -97,7 +97,7 @@ final class RemoteLoop {
         phoneLink.dispatch(received, from: pad)
     }
 
-    /// Lets queued tasks run, then waits for the HomePad's pushes to go out.
+    /// Lets queued tasks run, then waits for the Airlie Home's pushes to go out.
     func settle() async {
         for _ in 0..<20 { await Task.yield() }
         await server.music.waitUntilSent()
@@ -124,7 +124,7 @@ struct SilentApprovalNotifications: ApprovalNotifying {
     func remove(_ id: UUID) {}
 }
 
-/// A HomePad and a member's phone joined in memory for personal device
+/// An Airlie Home and a member's phone joined in memory for personal device
 /// approval, like `RemoteLoop`: every message crosses `MessageCodec` and
 /// reaches the handlers a sealed session would call. The phone's key is a
 /// software key and its Face ID always passes. Each side has its own clock.
@@ -145,7 +145,7 @@ final class ApprovalLoop {
     /// What the iPad's Face ID sheet answers when someone allows a link.
     var ownerPasses = true
     private(set) var ownerAsked = 0
-    /// Devices the HomePad cannot reach.
+    /// Devices the Airlie Home cannot reach.
     var unreachable: Set<String> = []
     private(set) var toPadLog: [PeerMessage] = []
     private(set) var toPhoneLog: [PeerMessage] = []
@@ -196,7 +196,7 @@ final class ApprovalLoop {
         for _ in 0..<30 { await Task.yield() }
     }
 
-    /// Links the phone to `member` and allows it on the HomePad.
+    /// Links the phone to `member` and allows it on the Airlie Home.
     func linkPhone(to member: HouseholdMember) async throws {
         await phone.requestState(of: pad.id)
         await settle()

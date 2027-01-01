@@ -23,7 +23,7 @@ struct HomeScreenItem: Codable, Hashable, Identifiable, Sendable {
     var settings: WidgetSettings? = nil
     /// The widgets of a stack (`WidgetStack`), nil for a single widget. A
     /// stack keeps `.widget` as its kind and its first widget in `targetID`
-    /// and `settings`, so a HomePad from before stacks shows that widget in
+    /// and `settings`, so an Airlie Home from before stacks shows that widget in
     /// its place rather than losing the layout.
     var stack: WidgetStack? = nil
 
